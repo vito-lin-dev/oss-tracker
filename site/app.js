@@ -16,6 +16,7 @@ const STATUS = {
   behind: { text: "稍慢", tone: "warning" },
   off_track: { text: "落後", tone: "critical" },
   open: { text: "未完成", tone: "" },
+  upcoming: { text: "未開始", tone: "" },
   unknown: { text: "無法判定", tone: "" },
 };
 
@@ -108,7 +109,7 @@ function targetRow(t, required) {
     statusBadge(t.status),
     el("div", { class: "meter", role: "img", "aria-label": `${t.value} / ${t.target}，應到 ${should}`, title: `現在應到 ${should}` }, [
       el("div", { class: "fill", style: `width:${targetRatio(t) * 100}%; background: var(--${tone || "neutral"})` }),
-      el("div", { class: "expected", style: `left: calc(${Math.min(100, (t.expected / t.target) * 100)}% - 1px)` }),
+      t.status === "upcoming" ? null : el("div", { class: "expected", style: `left: calc(${Math.min(100, (t.expected / t.target) * 100)}% - 1px)` }),
     ]),
   ]);
 }
@@ -203,6 +204,94 @@ function renderOverview(summary) {
   }
   document.getElementById("todo-count").textContent = items.length;
   document.getElementById("todo").replaceChildren(...(items.length ? items : [el("li", { class: "empty", text: "沒有" })]));
+}
+
+// ---- 目標：年 / 季 / 週 ----
+
+// 同一層級的目標依專案分組，每組一張卡。
+function groupByProject(summary, targets) {
+  const cards = [];
+  for (const [key, p] of Object.entries(summary.projects)) {
+    const mine = targets.filter((t) => t.project === key);
+    if (!mine.length) continue;
+    const done = mine.filter((t) => t.status === "done").length;
+    cards.push(el("section", {}, [
+      el("h2", { class: "group-title" }, [
+        el("i", { class: "dot", style: `background:${PROJECT_COLOR[key] || "var(--neutral)"}` }),
+        p.name,
+        el("span", { class: "pill", text: `${done}/${mine.length}` }),
+      ]),
+      el("div", { class: "targets" }, mine.map((t) => targetRow(t, t.required))),
+    ]));
+  }
+  return cards;
+}
+
+function weekCard(title, sub, items) {
+  return el("section", {}, [
+    el("h2", {}, [title, el("span", { class: "sub-date", text: ` ${sub}` })]),
+    el("ul", { class: "check" }, items),
+  ]);
+}
+
+function renderGoals(summary) {
+  const current = (summary.roadmap.find((q) => q.state === "current") || summary.roadmap[0] || {}).id;
+  const state = { level: "quarter", quarter: current };
+  const levels = [["year", "年"], ["quarter", "季"], ["week", "週"]];
+  const bar = document.getElementById("goal-levels");
+  const body = document.getElementById("goal-body");
+
+  function draw() {
+    bar.replaceChildren(...levels.map(([value, text]) => {
+      const button = el("button", { "aria-pressed": String(state.level === value), text: `${text}目標` });
+      button.addEventListener("click", () => { state.level = value; draw(); });
+      return button;
+    }));
+
+    if (state.level === "year") {
+      const done = summary.annual.filter((t) => t.status === "done").length;
+      body.replaceChildren(
+        el("p", { class: "caption", text: `${summary.period.start} – ${summary.period.end} · 完成 ${done}/${summary.annual.length}` }),
+        ...groupByProject(summary, summary.annual),
+      );
+    }
+
+    if (state.level === "quarter") {
+      const quarter = summary.roadmap.find((q) => q.id === state.quarter);
+      const chips = el("div", { class: "seg small" }, summary.roadmap.map((q) => {
+        const button = el("button", { "aria-pressed": String(q.id === state.quarter), text: q.state === "current" ? `${q.id} 本季` : q.id });
+        button.addEventListener("click", () => { state.quarter = q.id; draw(); });
+        return button;
+      }));
+      const done = quarter.targets.filter((t) => t.status === "done").length;
+      body.replaceChildren(
+        chips,
+        el("p", { class: "caption", text: `${quarter.start} – ${quarter.end} · 完成 ${done}/${quarter.targets.length}` }),
+        ...groupByProject(summary, quarter.targets),
+      );
+    }
+
+    if (state.level === "week") {
+      const w = summary.week;
+      const items = [
+        ...w.auto.map((i) => el("li", {}, [
+          el("span", { class: `mark ${i.ok ? "ok" : ""}`, text: i.ok ? "✓" : "○" }),
+          el("span", {}, [i.text, el("span", { class: "detail", text: ` ${i.note}` })]),
+        ])),
+        ...w.manual.map((text) => el("li", {}, [el("span", { class: "mark", text: "☐" }), el("span", { text })])),
+      ];
+      const done = w.auto.filter((i) => i.ok).length;
+      const cards = [weekCard(`本週 ${w.label || w.id}`, `${w.start.slice(5)} – ${w.end.slice(5)} · 自動 ${done}/${w.auto.length}`,
+        items.length ? items : [el("li", { class: "empty", text: "這週沒有排目標" })])];
+      if (w.issue_url) cards[0].append(el("p", { id: "week-link" }, [link("到週 Issue 勾選 ☐ 項目 →", w.issue_url)]));
+      for (const next of summary.upcoming_weeks) {
+        cards.push(weekCard(next.label || next.id, `${next.start.slice(5)} – ${next.end.slice(5)}${next.reduced ? " · 降載" : ""}`,
+          next.items.map((text) => el("li", {}, [el("span", { class: "mark", text: "·" }), el("span", { text })]))));
+      }
+      body.replaceChildren(el("p", { class: "caption", text: "✓ 已完成　○ 程式會自動判定　☐ 要自己勾" }), ...cards);
+    }
+  }
+  draw();
 }
 
 // ---- PR ----
@@ -480,11 +569,12 @@ async function main() {
   }
   renderHeader(summary);
   renderOverview(summary);
+  renderGoals(summary);
   renderPR(summary);
   renderReview(summary);
   renderWeek(summary, weeks);
 
-  const tabs = ["overview", "pr", "review", "week"];
+  const tabs = ["overview", "goals", "pr", "review", "week"];
   const current = () => (tabs.includes(location.hash.slice(1)) ? location.hash.slice(1) : "overview");
   function show() {
     const tab = current();

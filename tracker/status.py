@@ -10,6 +10,7 @@ from . import metrics as m
 from .plan import find_quarter, find_week
 
 ON_TRACK, BEHIND, OFF_TRACK, DONE, OPEN, UNKNOWN = "on_track", "behind", "off_track", "done", "open", "unknown"
+UPCOMING = "upcoming"
 STATUS_LABEL = {
     ON_TRACK: "達標", BEHIND: "稍落後", OFF_TRACK: "落後",
     DONE: "完成", OPEN: "未完成", UNKNOWN: "無法判定",
@@ -93,6 +94,8 @@ def metric_value(target, plan, data, confirmed, until=None):
             if pr is None or pr["state"] == "OPEN":
                 unresolved.append(number)
         return not unresolved, unresolved
+    if metric == "manual":
+        return bool(target.get("done")), []
     if metric == "owner_listed":
         return m.owner_status(project_data), list(m.owner_hits(project_data))
     raise ValueError(f"未知的 metric {metric}")
@@ -163,6 +166,46 @@ def evaluate_quarter(plan, data, confirmed, today):
         "gates": gates,
         "milestones": milestones,
     }
+
+
+def evaluate_annual(plan, data, confirmed, today):
+    """年目標：把整個計畫期間當成一個大季度來算進度。"""
+    period = {"start": plan["period"]["start"], "end": plan["period"]["end"]}
+    return [evaluate_target(t, plan, period, data, confirmed, today) for t in plan.get("annual", [])]
+
+
+def evaluate_roadmap(plan, data, confirmed, today):
+    """每一季的目標清單。還沒開始的季度只列目標與目前數字，狀態是「未開始」。"""
+    roadmap = []
+    for quarter in plan["quarters"]:
+        state = "future" if today < quarter["start"] else "past" if today > quarter["end"] else "current"
+        targets = []
+        for required, group in ((True, quarter.get("gates", [])), (False, quarter.get("milestones", []))):
+            for target in group:
+                result = evaluate_target(target, plan, quarter, data, confirmed, today)
+                result["required"] = required
+                if state == "future" and result["status"] != DONE:
+                    result["status"] = UPCOMING
+                targets.append(result)
+        roadmap.append({
+            "id": quarter["id"], "start": quarter["start"].isoformat(), "end": quarter["end"].isoformat(),
+            "state": state, "targets": targets,
+        })
+    return roadmap
+
+
+def upcoming_weeks(plan, today, count=3):
+    """本週之後已經排好的幾週，只列項目文字。"""
+    current = week_id(today)
+    later = [w for w in plan["weeks"] if w["id"] > current][:count]
+    result = []
+    for week in later:
+        monday, sunday = week_range(week["id"])
+        result.append({
+            "id": week["id"], "label": week.get("label"), "start": monday.isoformat(), "end": sunday.isoformat(),
+            "reduced": bool(week.get("reduced")), "items": [item["text"] for item in week["items"]],
+        })
+    return result
 
 
 # ---- 週目標 ----
@@ -324,6 +367,9 @@ def build_summary(plan, data, confirmed, today):
         "generated_at": data["generated_at"],
         "today": today.isoformat(),
         "period": {"start": plan["period"]["start"].isoformat(), "end": plan["period"]["end"].isoformat()},
+        "annual": evaluate_annual(plan, data, confirmed, today),
+        "roadmap": evaluate_roadmap(plan, data, confirmed, today),
+        "upcoming_weeks": upcoming_weeks(plan, today),
         "quarter": evaluate_quarter(plan, data, confirmed, today),
         "week": evaluate_week(plan, data, confirmed, week_id(today)),
         "projects": project_overview(plan, data, confirmed, today),

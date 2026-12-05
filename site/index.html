@@ -16,6 +16,7 @@
     </div>
     <nav id="tabs" aria-label="分頁">
       <button data-tab="overview">總覽</button>
+      <button data-tab="goals">目標</button>
       <button data-tab="pr">PR</button>
       <button data-tab="review">Review</button>
       <button data-tab="week">每週</button>
@@ -39,6 +40,11 @@
         <h2>待處理 <span class="pill" id="todo-count"></span></h2>
         <ul class="todo" id="todo"></ul>
       </section>
+    </div>
+
+    <div class="tab" id="tab-goals" hidden>
+      <div class="seg" id="goal-levels" role="tablist" aria-label="目標層級"></div>
+      <div id="goal-body"></div>
     </div>
 
     <div class="tab" id="tab-pr" hidden>

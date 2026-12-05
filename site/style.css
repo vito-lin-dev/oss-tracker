@@ -95,6 +95,19 @@ h3 { font-size: 14px; margin: 0 0 8px; }
 .chip.good::before { background: var(--good); }
 .chip.critical::before { background: var(--critical); }
 
+/* 目標分頁：層級切換 */
+.seg { display: inline-flex; margin-top: 16px; border: 1px solid var(--axis); border-radius: 10px; overflow: hidden; }
+.seg button { font: inherit; font-size: 14px; min-height: 38px; padding: 6px 18px; background: var(--surface); color: var(--text-2); border: 0; border-left: 1px solid var(--axis); cursor: pointer; }
+.seg button:first-child { border-left: 0; }
+.seg button[aria-pressed="true"] { background: var(--series-1); color: #ffffff; font-weight: 600; }
+.seg.small { margin-top: 12px; }
+.seg.small button { min-height: 34px; padding: 4px 14px; font-size: 13px; }
+#goal-body { display: flex; flex-direction: column; }
+.caption { color: var(--text-2); font-size: 13px; margin: 12px 0 -4px; }
+.group-title { display: flex; align-items: center; gap: 8px; }
+.group-title .pill { margin-left: auto; font-weight: 400; }
+.sub-date { color: var(--text-2); font-size: 13px; font-weight: 400; }
+
 /* 數字卡 */
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 16px; }
 .tiles.inner { margin-top: 0; }
@@ -167,7 +180,9 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) {
   .brand { padding: 10px 14px 0; }
   #tabs { padding: 4px 6px 0; }
-  #tabs button { flex: 1; padding: 8px 4px; }
+  #tabs button { flex: 1; padding: 8px 2px; font-size: 14px; }
+  .seg { display: flex; }
+  .seg button { flex: 1; padding: 6px 4px; }
   main { padding: 4px 12px 48px; }
   section { padding: 16px 14px; margin-top: 12px; }
   .hero { grid-template-columns: 1fr; gap: 16px; }

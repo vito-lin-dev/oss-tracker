@@ -189,3 +189,15 @@ def test_baseline_guard(plan, data):
     for project in data["projects"].values():
         project["authored_prs"] = []
     assert len(check_against_baseline(plan, data)) == 3  # lmcache 基準是 0，不會報
+
+
+def test_annual_roadmap_and_upcoming(plan, data):
+    summary = status.build_summary(plan, data, set(), date(2026, 12, 9))
+    annual = {(t["project"], t["metric"]): t for t in summary["annual"]}
+    assert annual[("vllm", "merged")]["value"] == 1 and annual[("vllm", "merged")]["target"] == 10
+    assert annual[("lmcache", "owner_listed")]["status"] == status.OPEN
+    roadmap = {q["id"]: q for q in summary["roadmap"]}
+    assert [q["state"] for q in summary["roadmap"]] == ["current", "future", "future", "future"]
+    assert all(t["status"] == status.UPCOMING for t in roadmap["Q3"]["targets"])
+    assert roadmap["Q1"]["targets"][0]["required"] is True
+    assert [w["label"] for w in summary["upcoming_weeks"]] == ["W7", "W8", "W9"]

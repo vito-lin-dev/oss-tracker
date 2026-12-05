@@ -81,6 +81,19 @@ monthly:
 #   features          features 清單中已 merge 的數量
 #   prs_resolved      指定 PR 全部 merged 或 closed
 #   owner_listed      owner_files 中出現本人帳號
+#   manual            程式量不到的項目；完成後把 done 改成 true
+
+# 年目標：期末（2027-12-31）要成立的條件，計畫第 1 節。
+annual:
+  - {project: lmcache, metric: owner_listed, label: 名字列入 MAINTAINERS.md（Committer）}
+  - {project: lmcache, metric: features, min: 6, label: important feature 累計 6 個}
+  - {project: llm-d-router, metric: owner_listed, label: 列入 CODEOWNERS 的一個目錄}
+  - {project: llm-d-router, metric: merged_in_target, min: 8, label: 目標目錄內 merged PR 8 個}
+  - {project: llm-d-router, metric: reviews, min: 70, label: review 累計 70 則}
+  - {project: vllm, metric: merged, min: 10, label: merged PR 累計 10 個}
+  - {project: vllm, metric: reviews, min: 5, label: review 累計 5 則}
+  - {project: nvsentinel, metric: owner_listed, label: 列入 OWNERS 的 reviewer}
+
 quarters:
   # Q1 與 Q4 各四個月，Q2、Q3 各三個月：Q1 11–2 月、Q2 3–5 月、Q3 6–8 月、Q4 9–12 月。
   - id: Q1
@@ -103,6 +116,65 @@ quarters:
       - {project: vllm, metric: prs_resolved, prs: [64069, 64768, 64991, 64995, 68709, 70611], label: 計畫開始時的 6 個 open PR 全部有結論}
       - {project: vllm, metric: merged, min: 4, label: vLLM merged 累計 4 個}
       - {project: nvsentinel, metric: reviews, min: 3, label: NVSentinel review 累計 3 則}
+
+  - id: Q2
+    start: 2027-03-01
+    end: 2027-05-31
+    gates:
+      - project: lmcache
+        metric: features
+        min: 3
+        label: LMCache feature 累計 3 個
+        on_fail: 檢查是否卡在認定或 review 速度，必要時換落點目錄
+      - project: llm-d-router
+        metric: manual
+        done: false
+        label: 已提出加入 CODEOWNERS 的請求
+        on_fail: 問明差距，列為第三季目標，並把 pkg/kvevents 列為備選落點
+    milestones:
+      - {project: lmcache, metric: reviews, min: 6, label: LMCache review 累計 6 則}
+      - {project: llm-d-router, metric: reviews, min: 45, label: llm-d-router review 累計 45 則}
+      - {project: llm-d-router, metric: merged_in_target, min: 5, label: 目標目錄內 merged PR 5 個}
+      - {project: vllm, metric: merged, min: 6, label: vLLM merged 累計 6 個}
+      - {project: vllm, metric: reviews, min: 2, label: vLLM review 累計 2 則}
+      - {project: nvsentinel, metric: reviews, min: 6, label: NVSentinel review 累計 6 則}
+
+  - id: Q3
+    start: 2027-06-01
+    end: 2027-08-31
+    gates:
+      - project: lmcache
+        metric: features
+        min: 6
+        label: LMCache feature 累計 6 個
+        on_fail: 第四季停止 vLLM 的新 PR，時數全數投入未達成的那一項
+      - project: llm-d-router
+        metric: owner_listed
+        label: llm-d-router 已列入 CODEOWNERS
+        on_fail: 第四季停止 vLLM 的新 PR，時數全數投入未達成的那一項
+    milestones:
+      - {project: lmcache, metric: manual, done: false, label: 已請一位 committer 提名}
+      - {project: llm-d-router, metric: reviews, min: 70, label: llm-d-router review 累計 70 則}
+      - {project: vllm, metric: merged, min: 8, label: vLLM merged 累計 8 個}
+      - {project: vllm, metric: reviews, min: 4, label: vLLM review 累計 4 則}
+      - {project: nvsentinel, metric: manual, done: false, label: 已被提名為 Reviewer}
+
+  - id: Q4
+    start: 2027-09-01
+    end: 2027-12-31
+    gates:
+      - project: lmcache
+        metric: owner_listed
+        label: LMCache 列入 MAINTAINERS.md
+        on_fail: 計畫延長一季，延長期只做未成立的那一項
+      - project: llm-d-router
+        metric: owner_listed
+        label: llm-d-router 維持在 CODEOWNERS
+        on_fail: 計畫延長一季，延長期只做未成立的那一項
+    milestones:
+      - {project: vllm, metric: merged, min: 10, label: vLLM merged 累計 10 個}
+      - {project: vllm, metric: reviews, min: 5, label: vLLM review 累計 5 則}
+      - {project: nvsentinel, metric: owner_listed, label: NVSentinel 列入 OWNERS 的 reviewer}
 
 # 逐週目標（計畫第 6 節）。週次為 ISO 週，週一到週日；label 是季度內第幾週。
 # Q1 的第 1 週是 11/02–11/08；11/30 那週是 W5。
