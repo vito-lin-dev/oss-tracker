@@ -10,10 +10,15 @@ from tracker.plan import PlanError, validate
 # ---- plan.yaml ----
 
 def test_plan_week_ids_match_plan_calendar(plan):
-    # 計畫的 W1 是 11/30–12/06，W13 是 02/22–02/28。
+    # Q1 從 11/01（週日）開始，第 1 週是 11/02–11/08；11/30 那週是 W5，02/22 那週是 W17。
+    quarter = plan["quarters"][0]
+    assert status.first_monday(quarter) == date(2026, 11, 2)
     assert status.week_range(plan["weeks"][0]["id"])[0] == date(2026, 11, 30)
     assert status.week_range(plan["weeks"][-1]["id"]) == (date(2027, 2, 22), date(2027, 2, 28))
-    assert [w["label"] for w in plan["weeks"]] == [f"W{i}" for i in range(1, 14)]
+    assert [w["label"] for w in plan["weeks"]] == [f"W{i}" for i in range(5, 18)]
+    for week in plan["weeks"]:
+        monday = status.week_range(week["id"])[0]
+        assert f"W{(monday - status.first_monday(quarter)).days // 7 + 1}" == week["label"]
 
 
 def test_validate_rejects_unknown_check(plan):
@@ -90,11 +95,11 @@ def test_reduced_weeks_count_half(plan):
 
 def test_quarter_evaluation(plan, data):
     quarter = status.evaluate_quarter(plan, data, set(), date(2026, 12, 9))
-    assert quarter["week_number"] == 2
+    assert quarter["week_number"] == 6
     gates = {g["label"]: g for g in quarter["gates"]}
     reviews = gates["llm-d-router review 累計 20 則"]
     assert reviews["value"] == 1 and reviews["start"] == 0
-    assert reviews["status"] == status.BEHIND  # 應到 2.5，有 1
+    assert reviews["status"] == status.OFF_TRACK  # 11 月也算進季度時間，應到約 7，只有 1
     lmcache = gates["LMCache 第一個 merged PR（年資起算日）"]
     assert lmcache["value"] == 0 and lmcache["status"] == status.ON_TRACK  # 第 2 週還不要求
     milestones = {t["label"]: t for t in quarter["milestones"]}
@@ -148,7 +153,7 @@ def test_settle_and_reminders(plan, data):
 
 
 def test_issue_title():
-    assert weekly.issue_title("2026-W50", "W2") == "2026-W50 週檢核（W2，12/07–12/13）"
+    assert weekly.issue_title("2026-W50", "W6") == "2026-W50 週檢核（W6，12/07–12/13）"
 
 
 # ---- 網頁資料 ----

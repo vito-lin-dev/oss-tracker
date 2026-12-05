@@ -29,6 +29,14 @@ def week_range(week_id_text):
     return monday, monday + timedelta(days=6)
 
 
+def first_monday(quarter):
+    """季度第一週的週一。第一天是週一到週四時，含第一天的那週算第一週；
+    週五到週日開始的季度，那週大半在上一季，從下一個週一算起。"""
+    start = quarter["start"]
+    monday = start - timedelta(days=start.weekday())
+    return monday if start.weekday() <= 3 else monday + timedelta(days=7)
+
+
 def week_weight(plan, monday):
     week = find_week(plan, week_id(monday))
     return 0.5 if week and week.get("reduced") else 1.0
@@ -37,7 +45,7 @@ def week_weight(plan, monday):
 def elapsed_fraction(plan, quarter, today):
     """季度已過的比例，以週計，降載週權重 0.5。當週算一半，避免週一就要求整週的量。"""
     total = elapsed = 0.0
-    monday = quarter["start"] - timedelta(days=quarter["start"].weekday())
+    monday = first_monday(quarter)
     while monday <= quarter["end"]:
         weight = week_weight(plan, monday)
         total += weight
@@ -142,9 +150,8 @@ def evaluate_quarter(plan, data, confirmed, today):
         return None
     gates = [evaluate_target(t, plan, quarter, data, confirmed, today) for t in quarter.get("gates", [])]
     milestones = [evaluate_target(t, plan, quarter, data, confirmed, today) for t in quarter.get("milestones", [])]
-    first_monday = quarter["start"] - timedelta(days=quarter["start"].weekday())
     this_monday = today - timedelta(days=today.weekday())
-    week_number = (this_monday - first_monday).days // 7 + 1
+    week_number = max(1, (this_monday - first_monday(quarter)).days // 7 + 1)
     return {
         "id": quarter["id"],
         "start": quarter["start"].isoformat(),
