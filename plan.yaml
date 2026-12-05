@@ -1,0 +1,209 @@
+# 開源貢獻一年計畫的目標數字。這是唯一來源：tracker 只讀這份檔案判斷進度。
+# 目標的理由、治理規則與決策紀錄在計畫文件，不在這裡。
+# 公開 repo：不要寫入公司名稱、內部主機名稱、硬體採購等資訊。
+
+user: vito-lin-dev
+timezone: Asia/Taipei
+period:
+  start: 2026-12-01
+  end: 2027-11-30
+
+# 計畫第 3 節調整規則第 3 條的開關（硬體 bring-up 期間）。
+hardware_bringup: false
+
+projects:
+  lmcache:
+    name: LMCache
+    repo: LMCache/LMCache
+    role: maintainer
+    goal: 名字列入 MAINTAINERS.md
+    owner_files: [MAINTAINERS.md, .github/CODEOWNERS]
+    # 維護者確認屬於 important feature 的 PR 編號（人工填）。
+    features: []
+  llm-d-router:
+    name: llm-d-router
+    repo: llm-d/llm-d-router
+    role: maintainer
+    goal: CODEOWNERS 的一個目錄列入本人
+    owner_files: [CODEOWNERS, .github/CODEOWNERS]
+    # 三個候選落點。路徑前綴比對；C 以路徑中包含的字串比對。
+    target_dirs:
+      A:
+        label: datalayer 與 metrics
+        prefixes: [pkg/epp/datalayer/, pkg/epp/framework/plugins/datalayer/, pkg/epp/metrics/]
+      B:
+        label: kvevents 與 prefix cache
+        prefixes: [pkg/kvevents/]
+        contains: [prefix]
+      C:
+        label: latency 與 SLO plugin
+        contains: [sloheadroomtier, latencyslo, predictedlatency, latency-slo, slo-headroom, predicted-latency]
+  vllm:
+    name: vLLM
+    repo: vllm-project/vllm
+    role: depth
+    goal: Rust frontend 與 engine lifecycle 區域 owner 認得的貢獻者
+  nvsentinel:
+    name: NVSentinel
+    repo: NVIDIA/NVSentinel
+    role: depth
+    goal: 列入 OWNERS 或 OWNERS_ALIASES 的 reviewer
+    owner_files: [OWNERS, OWNERS_ALIASES]
+  agent-router:
+    name: Agent Router
+    repo: theagentrouter/agent-router
+    role: auxiliary
+
+# 列在 profile README 的其他專案（已停止，但保留紀錄）。
+profile:
+  extra_repos: [NVIDIA/cuda-rust, flashinfer-ai/flashinfer, apache/spark, NVlabs/cutile-rs]
+
+# 2026-12-01 基準，計畫第 7 節。僅供對帳；merged 由資料直接計算全期數量。
+baseline:
+  lmcache: {merged: 0, reviews: 0}
+  llm-d-router: {merged: 6, reviews: 0}
+  vllm: {merged: 1, reviews: 1}
+  nvsentinel: {merged: 5, reviews: 0}
+
+# 每月目標（計畫第 7 節）。只顯示當月進度，不影響季度判定。
+monthly:
+  lmcache: {merged: 1, reviews: 2}
+  llm-d-router: {merged: 1, reviews: 8}
+  vllm: {merged: 1}
+  nvsentinel: {reviews: 1}
+
+# 指標名稱：
+#   merged            全期 merged PR 數（含計畫前）
+#   reviews           計畫開始後對他人 PR 的實質 review（以 PR 計）
+#   merged_in_target  目標目錄內的 merged PR（不含只改文件），dir 省略時取 A/B/C 最多者
+#   features          features 清單中已 merge 的數量
+#   prs_resolved      指定 PR 全部 merged 或 closed
+#   owner_listed      owner_files 中出現本人帳號
+quarters:
+  - id: Q1
+    start: 2026-12-01
+    end: 2027-02-28
+    gates:
+      - project: lmcache
+        metric: merged
+        min: 1
+        label: LMCache 第一個 merged PR（年資起算日）
+        on_fail: 第二季把 vLLM 的時數全數移給 LMCache
+      - project: llm-d-router
+        metric: reviews
+        min: 20
+        label: llm-d-router review 累計 20 則
+        on_fail: 第二季每週 review 提高到 3 則
+    milestones:
+      - {project: llm-d-router, metric: merged_in_target, min: 2, label: 目標目錄內 merged PR 2 個}
+      - {project: llm-d-router, metric: prs_resolved, prs: [4765], label: "#4765 有結論"}
+      - {project: vllm, metric: prs_resolved, prs: [64069, 64768, 64991, 64995, 68709, 70611], label: 計畫開始時的 6 個 open PR 全部有結論}
+      - {project: vllm, metric: merged, min: 4, label: vLLM merged 累計 4 個}
+      - {project: nvsentinel, metric: reviews, min: 3, label: NVSentinel review 累計 3 則}
+
+# 逐週目標（計畫第 6 節）。週次為 ISO 週，週一到週日。
+# auto 檢查：
+#   reviews           本週實質 review 數 >= min
+#   merged            本週 merged PR 數 >= min
+#   pr_opened         本週新開 PR 數 >= min
+#   opened_in_target  本週在目標目錄新開的 PR 數 >= min（dir 必填）
+#   issue_opened      本週新開 issue 數 >= min
+#   pr_activity       本週在指定 PR 有 commit 或留言
+#   pr_merged         指定 PR 已 merge
+#   draft_for_issue   有本人 PR（含 draft）關聯到指定 issue
+#   ready_for_issue   關聯到指定 issue 的本人 PR 已不是 draft
+#   no_waiting        週末時沒有等待本人回覆的 PR（project 省略時為全部專案）
+#   feature_count     features 清單中已 merge 數 >= min
+weeks:
+  - id: 2026-W49
+    label: W1
+    items:
+      - {type: auto, check: pr_activity, project: llm-d-router, pr: 4765, text: "推進 llm-d-router #4765"}
+      - {type: auto, check: reviews, project: llm-d-router, min: 2, text: llm-d-router review 2 則}
+      - {type: manual, text: "LMCache #4698 確認無人認領後留言認領"}
+      - {type: manual, text: LMCache 建立開發環境（uv、pre-commit）}
+      - {type: manual, text: vLLM 6 個 open PR 逐一回覆未處理的意見}
+  - id: 2026-W50
+    label: W2
+    items:
+      - {type: auto, check: draft_for_issue, project: lmcache, issue: 4698, text: "LMCache #4698 開出 draft PR"}
+      - {type: auto, check: reviews, project: llm-d-router, min: 2, text: llm-d-router review 2 則}
+      - {type: auto, check: reviews, project: nvsentinel, min: 1, text: NVSentinel review 1 則}
+      - {type: manual, text: 讀 nixl_store_l2_adapter.py 與 NixlObjPool}
+      - {type: manual, text: "#4698 寫出會失敗的回歸測試"}
+      - {type: manual, text: 讀完 pkg/epp/datalayer 並整理架構筆記}
+  - id: 2026-W51
+    label: W3
+    items:
+      - {type: auto, check: ready_for_issue, project: lmcache, issue: 4698, text: "#4698 的 PR 完成 self-review 並標為 ready"}
+      - {type: auto, check: reviews, project: llm-d-router, min: 2, text: llm-d-router review 2 則}
+      - {type: auto, check: issue_opened, project: llm-d-router, min: 1, text: 在 datalayer 範圍開第 1 個 issue（附重現步驟）}
+      - {type: auto, check: pr_activity, project: vllm, pr: 64991, text: "推進 vLLM #64991"}
+      - {type: auto, check: pr_activity, project: vllm, pr: 68709, text: "推進 vLLM #68709"}
+  - id: 2026-W52
+    label: W4
+    items:
+      - {type: auto, check: no_waiting, project: lmcache, text: LMCache PR 上的 review 意見都已回覆}
+      - {type: auto, check: reviews, project: llm-d-router, min: 2, text: llm-d-router review 2 則}
+      - {type: auto, check: opened_in_target, project: llm-d-router, dir: A, min: 1, text: datalayer 第 1 個 PR 送出}
+      - {type: manual, text: 在 Slack 詢問 important feature 的認定方式，列出 3 個候選功能}
+      - {type: manual, text: llm-d 系列第 2 篇文章的大綱}
+  - id: 2026-W53
+    label: W5
+    reduced: true
+    items:
+      - {type: auto, check: no_waiting, text: 降載週：只回覆 PR 上的意見}
+      - {type: auto, check: reviews, project: llm-d-router, min: 2, text: llm-d-router review 2 則}
+  - id: 2027-W01
+    label: W6
+    items:
+      - {type: auto, check: issue_opened, project: lmcache, min: 1, text: 選定第 1 個 feature，開 issue 寫設計}
+      - {type: auto, check: reviews, project: llm-d-router, min: 2, text: llm-d-router review 2 則}
+      - {type: manual, text: 第 2 篇文章完稿}
+  - id: 2027-W02
+    label: W7
+    items:
+      - {type: auto, check: pr_opened, project: lmcache, min: 1, text: feature 1 實作，開 draft PR}
+      - {type: auto, check: reviews, project: llm-d-router, min: 2, text: llm-d-router review 2 則}
+      - {type: auto, check: opened_in_target, project: llm-d-router, dir: A, min: 1, text: datalayer 第 2 個 PR 送出}
+      - {type: auto, check: reviews, project: nvsentinel, min: 1, text: NVSentinel review 1 則}
+  - id: 2027-W03
+    label: W8
+    items:
+      - {type: manual, text: feature 1 完成 self-review，標為 ready}
+      - {type: auto, check: reviews, project: lmcache, min: 1, text: LMCache review 他人 PR 1 則}
+      - {type: auto, check: reviews, project: llm-d-router, min: 2, text: llm-d-router review 2 則}
+      - {type: manual, text: vLLM 收尾剩餘的 open PR，或送 1 個新 PR}
+  - id: 2027-W04
+    label: W9
+    items:
+      - {type: auto, check: no_waiting, project: lmcache, text: 回覆 feature 1 的 review}
+      - {type: auto, check: reviews, project: llm-d-router, min: 2, text: llm-d-router review 2 則}
+      - {type: manual, text: 月結算}
+      - {type: manual, text: 第 3 篇文章的大綱}
+  - id: 2027-W05
+    label: W10
+    reduced: true
+    items:
+      - {type: auto, check: no_waiting, project: lmcache, text: 春節降載週：只回覆 PR 上的意見}
+      - {type: auto, check: reviews, project: llm-d-router, min: 2, text: llm-d-router review 2 則}
+  - id: 2027-W06
+    label: W11
+    items:
+      - {type: auto, check: no_waiting, text: 春節收假：回覆所有 PR 上的意見}
+      - {type: auto, check: reviews, project: llm-d-router, min: 2, text: llm-d-router review 2 則}
+  - id: 2027-W07
+    label: W12
+    items:
+      - {type: auto, check: feature_count, project: lmcache, min: 1, text: feature 1 已 merge（記得把 PR 編號加進 features）}
+      - {type: auto, check: issue_opened, project: lmcache, min: 1, text: 第 2 個 feature 開 issue}
+      - {type: auto, check: reviews, project: llm-d-router, min: 2, text: llm-d-router review 2 則}
+      - {type: auto, check: opened_in_target, project: llm-d-router, dir: A, min: 1, text: datalayer 第 3 個 PR 送出}
+      - {type: auto, check: reviews, project: nvsentinel, min: 1, text: NVSentinel review 1 則}
+      - {type: manual, text: 第 3 篇文章完稿}
+  - id: 2027-W08
+    label: W13
+    items:
+      - {type: manual, text: 重讀各專案的治理文件，條件有變就改計畫}
+      - {type: manual, text: 依 dashboard 的季末判定，排定第二季逐週目標並寫進 plan.yaml}
+      - {type: manual, text: 依計畫第 4 節選定 llm-d-router 提出 CODEOWNERS 請求的目錄}

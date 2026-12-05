@@ -1,0 +1,153 @@
+"""每日執行的進入點：python -m tracker run
+
+步驟：
+1. 抓資料（全部成功才往下走，失敗就保留前一天的資料）
+2. 讀週 Issue 的勾選，結算已經過去的週次並關閉 Issue
+3. 計算進度，更新本週 Issue 的自動區塊（沒有就建立）
+4. 寫出 data/ 與 README.md
+"""
+
+import argparse
+import json
+import os
+import sys
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from . import denylist, render_readme, status, weekly
+from .collect import collect_all
+from .github import GitHub
+from .plan import find_week, load_plan
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+
+
+def read_json(path, default):
+    if not path.exists():
+        return default
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write_json(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2, default=str) + "\n", encoding="utf-8")
+
+
+def previous_week_records(limit=2):
+    files = sorted((DATA / "weeks").glob("*.json"))
+    return [read_json(f, {}) for f in files[-limit:]]
+
+
+def week_of_title(title):
+    return title.split(" ", 1)[0]
+
+
+def handle_issues(gh, repo, plan, data, confirmed, today, dry_run):
+    """結算過去週次、確保本週 Issue 存在並更新。回傳 (本週 Issue URL, 更新後的 confirmed)。"""
+    current = status.week_id(today)
+    open_issues = gh.list_issues(repo, weekly.LABEL) if gh else []
+
+    # 先把所有 Issue 裡勾選的 review 收進來，結算與本週計算都要用。
+    for issue in open_issues:
+        confirmed |= weekly.parse_issue(issue["body"])["confirmed_reviews"]
+
+    current_issue = None
+    for issue in sorted(open_issues, key=lambda i: week_of_title(i["title"])):
+        week_text = week_of_title(issue["title"])
+        if week_text == current:
+            current_issue = issue
+            continue
+        if week_text > current:
+            continue
+        past = dict(status.build_summary(plan, data, confirmed, today))
+        past["week"] = status.evaluate_week(plan, data, confirmed, week_text)
+        record = weekly.settle(issue["body"], past)
+        record["settled_on"] = today.isoformat()
+        record["settled_late"] = today > date.fromisoformat(record["end"]) + timedelta(days=1)
+        if dry_run:
+            print(f"[dry-run] 結算 {week_text}：{record['done']}/{record['total']}")
+            continue
+        write_json(DATA / "weeks" / f"{week_text}.json", record)
+        gh.comment_issue(repo, issue["number"], weekly.settle_comment(record))
+        gh.update_issue(repo, issue["number"], state="closed")
+
+    summary = status.build_summary(plan, data, confirmed, today)
+    if current_issue is None:
+        records = previous_week_records()
+        reminders = weekly.reminders_from_history(records)
+        carry = records[-1].get("unfinished_manual", []) if records else []
+        body = weekly.render_new_body(summary, find_week(plan, current), reminders, carry)
+        title = weekly.issue_title(current, summary["week"]["label"])
+        if dry_run or gh is None:
+            print(f"[dry-run] 建立 Issue：{title}\n{body}")
+            return None, confirmed, body
+        current_issue = gh.create_issue(repo, title, body, [weekly.LABEL])
+    else:
+        body = weekly.replace_auto_block(current_issue["body"], summary)
+        if body != current_issue["body"] and not dry_run:
+            gh.update_issue(repo, current_issue["number"], body=body)
+    return current_issue["html_url"], confirmed, body
+
+
+def run(args):
+    plan = load_plan()
+    tz = ZoneInfo(plan["timezone"])
+    today = date.fromisoformat(args.today) if args.today else datetime.now(tz).date()
+
+    token = os.environ.get("GITHUB_TOKEN")
+    gh = GitHub(token) if token else None
+
+    if args.offline:
+        data = read_json(DATA / "latest.json", None)
+        if data is None:
+            sys.exit("--offline 需要現有的 data/latest.json")
+    else:
+        if gh is None:
+            sys.exit("需要環境變數 GITHUB_TOKEN")
+        data = collect_all(gh, plan)
+
+    confirmed = set(read_json(DATA / "confirmed_reviews.json", []))
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    issue_url, issue_body = None, ""
+    if repo and gh and not args.offline:
+        issue_url, confirmed, issue_body = handle_issues(gh, repo, plan, data, confirmed, today, args.dry_run)
+
+    summary = status.build_summary(plan, data, confirmed, today)
+    summary["week"]["issue_url"] = issue_url
+
+    history = [row for row in read_json(DATA / "history.json", []) if row["date"] != today.isoformat()]
+    history.append(status.history_row(summary))
+    readme = render_readme.render(summary, plan)
+
+    if args.dry_run:
+        print(readme)
+        return
+
+    write_json(DATA / "latest.json", data)
+    write_json(DATA / "summary.json", summary)
+    write_json(DATA / "history.json", history)
+    write_json(DATA / "confirmed_reviews.json", sorted(confirmed))
+    (ROOT / "README.md").write_text(readme, encoding="utf-8")
+
+    # 週 Issue 是公開的，最後檢查一次有沒有公司資訊；命中就讓 job 失敗。
+    terms = denylist.load_terms()
+    if terms and issue_body and not denylist.check_text("週 Issue", issue_body, terms):
+        sys.exit(1)
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="tracker")
+    sub = parser.add_subparsers(dest="command", required=True)
+    run_parser = sub.add_parser("run", help="抓資料、更新週 Issue、寫出 data/ 與 README")
+    run_parser.add_argument("--today", help="以指定日期計算（YYYY-MM-DD），測試用")
+    run_parser.add_argument("--offline", action="store_true", help="不抓資料，用現有的 data/latest.json")
+    run_parser.add_argument("--dry-run", action="store_true", help="不寫檔、不改 Issue，只印出結果")
+    args = parser.parse_args()
+    if args.command == "run":
+        run(args)
+
+
+if __name__ == "__main__":
+    main()
