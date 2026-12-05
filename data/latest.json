@@ -1,0 +1,170 @@
+{
+  "generated_at": "2026-12-05T01:12:37+00:00",
+  "user": "vito-lin-dev",
+  "projects": {
+    "lmcache": {
+      "repo": "LMCache/LMCache",
+      "authored_prs": [],
+      "reviewed_prs": [],
+      "review_requests": [],
+      "assigned_issues": [],
+      "authored_issues": [],
+      "issues_commented": 0,
+      "owner_files": {
+        "MAINTAINERS.md": {
+          "lines": []
+        },
+        ".github/CODEOWNERS": {
+          "lines": []
+        }
+      }
+    },
+    "llm-d-router": {
+      "repo": "llm-d/llm-d-router",
+      "authored_prs": [],
+      "reviewed_prs": [],
+      "review_requests": [],
+      "assigned_issues": [
+        {
+          "number": 4970,
+          "title": "predicted-latency: TPOT divides by response chunks instead of output tokens",
+          "url": "https://github.com/llm-d/llm-d-router/issues/4970",
+          "created_at": "2026-12-04T22:02:37Z",
+          "assigned_at": "2026-12-05T00:00:38Z",
+          "linked_prs": []
+        }
+      ],
+      "authored_issues": [
+        {
+          "number": 4333,
+          "title": "predicted-latency-producer publishes predictions for endpoints whose metrics were never scraped",
+          "url": "https://github.com/llm-d/llm-d-router/issues/4333",
+          "state": "CLOSED",
+          "created_at": "2026-11-18T04:02:10Z"
+        },
+        {
+          "number": 4286,
+          "title": "slo-headroom-tier-filter trusts predictions for endpoints whose metrics were never scraped",
+          "url": "https://github.com/llm-d/llm-d-router/issues/4286",
+          "state": "CLOSED",
+          "created_at": "2026-11-16T12:55:41Z"
+        },
+        {
+          "number": 4246,
+          "title": "latency-slo-admitter: idle check reads RunningRequestsSize, README says DispatchedRequestCount",
+          "url": "https://github.com/llm-d/llm-d-router/issues/4246",
+          "state": "CLOSED",
+          "created_at": "2026-11-14T04:26:32Z"
+        }
+      ],
+      "issues_commented": 5,
+      "owner_files": {
+        "CODEOWNERS": {
+          "lines": []
+        },
+        ".github/CODEOWNERS": null
+      }
+    },
+    "vllm": {
+      "repo": "vllm-project/vllm",
+      "authored_prs": [],
+      "reviewed_prs": [],
+      "review_requests": [],
+      "assigned_issues": [],
+      "authored_issues": [
+        {
+          "number": 63656,
+          "title": "[Bug][Rust Frontend] Streaming chat chunks omit fields that Python emits as null, including finish_reason",
+          "url": "https://github.com/vllm-project/vllm/issues/63656",
+          "state": "OPEN",
+          "created_at": "2026-10-26T04:36:03Z"
+        },
+        {
+          "number": 63584,
+          "title": "[Bug][Rust Frontend] Tool requests return 500 on every request when the `auto` tool parser cannot resolve a parser for the model",
+          "url": "https://github.com/vllm-project/vllm/issues/63584",
+          "state": "OPEN",
+          "created_at": "2026-10-25T14:45:57Z"
+        }
+      ],
+      "issues_commented": 6,
+      "owner_files": {}
+    },
+    "nvsentinel": {
+      "repo": "NVIDIA/NVSentinel",
+      "authored_prs": [],
+      "reviewed_prs": [],
+      "review_requests": [],
+      "assigned_issues": [],
+      "authored_issues": [
+        {
+          "number": 2490,
+          "title": "[Bug]: local-custom-remediation-demo's step 3 times out and blames fault-quarantine if I started it after step 2's remediation completes",
+          "url": "https://github.com/NVIDIA/NVSentinel/issues/2490",
+          "state": "CLOSED",
+          "created_at": "2026-11-21T12:00:03Z"
+        },
+        {
+          "number": 2411,
+          "title": "[Bug]: demo 00-setup.sh hides the helm error when an install fails before creating any pods",
+          "url": "https://github.com/NVIDIA/NVSentinel/issues/2411",
+          "state": "CLOSED",
+          "created_at": "2026-11-16T04:33:43Z"
+        },
+        {
+          "number": 2410,
+          "title": "[Bug]: Percona MongoDB 8.0.26-11 refuses to start on Linux kernel >= 6.19, including Ubuntu kernels that already carry the 7.0.14 fix",
+          "url": "https://github.com/NVIDIA/NVSentinel/issues/2410",
+          "state": "CLOSED",
+          "created_at": "2026-11-16T02:12:18Z"
+        }
+      ],
+      "issues_commented": 1,
+      "owner_files": {
+        "OWNERS": {
+          "lines": []
+        },
+        "OWNERS_ALIASES": {
+          "lines": []
+        }
+      }
+    },
+    "agent-router": {
+      "repo": "theagentrouter/agent-router",
+      "authored_prs": [],
+      "reviewed_prs": [],
+      "review_requests": [],
+      "assigned_issues": [],
+      "authored_issues": [
+        {
+          "number": 3079,
+          "title": "Requests to an InferencePool hang when the endpoint picker's node fails abruptly",
+          "url": "https://github.com/theagentrouter/agent-router/issues/3079",
+          "state": "OPEN",
+          "created_at": "2026-11-24T14:39:40Z"
+        }
+      ],
+      "issues_commented": 1,
+      "owner_files": {}
+    }
+  },
+  "extra_repos": [
+    {
+      "repo": "NVIDIA/cuda-rust",
+      "authored_prs": []
+    },
+    {
+      "repo": "flashinfer-ai/flashinfer",
+      "authored_prs": []
+    },
+    {
+      "repo": "apache/spark",
+      "authored_prs": []
+    },
+    {
+      "repo": "NVlabs/cutile-rs",
+      "authored_prs": []
+    }
+  ],
+  "token_expiration": null
+}

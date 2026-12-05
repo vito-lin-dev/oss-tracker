@@ -1,0 +1,30 @@
+[
+  {
+    "date": "2026-12-05",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "vllm": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "nvsentinel": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    }
+  }
+]

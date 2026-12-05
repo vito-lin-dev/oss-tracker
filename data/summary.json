@@ -1,0 +1,262 @@
+{
+  "generated_at": "2026-12-05T01:12:37+00:00",
+  "today": "2026-12-05",
+  "quarter": {
+    "id": "Q1",
+    "start": "2026-12-01",
+    "end": "2027-02-28",
+    "week_number": 1,
+    "fraction": 0.042,
+    "is_last_day": false,
+    "gates_passed": false,
+    "gates": [
+      {
+        "project": "lmcache",
+        "metric": "merged",
+        "label": "LMCache 第一個 merged PR（年資起算日）",
+        "value": 0,
+        "detail": [],
+        "on_fail": "第二季把 vLLM 的時數全數移給 LMCache",
+        "start": 0,
+        "target": 1,
+        "expected": 0.0,
+        "status": "on_track"
+      },
+      {
+        "project": "llm-d-router",
+        "metric": "reviews",
+        "label": "llm-d-router review 累計 20 則",
+        "value": 0,
+        "detail": [],
+        "on_fail": "第二季每週 review 提高到 3 則",
+        "start": 0,
+        "target": 20,
+        "expected": 0.8,
+        "status": "on_track"
+      }
+    ],
+    "milestones": [
+      {
+        "project": "llm-d-router",
+        "metric": "merged_in_target",
+        "label": "目標目錄內 merged PR 2 個",
+        "value": 0,
+        "detail": [],
+        "on_fail": null,
+        "start": 0,
+        "target": 2,
+        "expected": 0.1,
+        "status": "on_track"
+      },
+      {
+        "project": "llm-d-router",
+        "metric": "prs_resolved",
+        "label": "#4765 有結論",
+        "value": false,
+        "detail": [
+          4765
+        ],
+        "on_fail": null,
+        "status": "open"
+      },
+      {
+        "project": "vllm",
+        "metric": "prs_resolved",
+        "label": "計畫開始時的 6 個 open PR 全部有結論",
+        "value": false,
+        "detail": [
+          64069,
+          64768,
+          64991,
+          64995,
+          68709,
+          70611
+        ],
+        "on_fail": null,
+        "status": "open"
+      },
+      {
+        "project": "vllm",
+        "metric": "merged",
+        "label": "vLLM merged 累計 4 個",
+        "value": 0,
+        "detail": [],
+        "on_fail": null,
+        "start": 0,
+        "target": 4,
+        "expected": 0.2,
+        "status": "on_track"
+      },
+      {
+        "project": "nvsentinel",
+        "metric": "reviews",
+        "label": "NVSentinel review 累計 3 則",
+        "value": 0,
+        "detail": [],
+        "on_fail": null,
+        "start": 0,
+        "target": 3,
+        "expected": 0.1,
+        "status": "on_track"
+      }
+    ]
+  },
+  "week": {
+    "id": "2026-W49",
+    "label": "W1",
+    "start": "2026-11-30",
+    "end": "2026-12-06",
+    "reduced": false,
+    "planned": true,
+    "auto": [
+      {
+        "text": "推進 llm-d-router #4765",
+        "ok": false,
+        "note": "找不到這個 PR"
+      },
+      {
+        "text": "llm-d-router review 2 則",
+        "ok": false,
+        "note": "0/2"
+      }
+    ],
+    "manual": [
+      "LMCache #4698 確認無人認領後留言認領",
+      "LMCache 建立開發環境（uv、pre-commit）",
+      "vLLM 6 個 open PR 逐一回覆未處理的意見"
+    ],
+    "issue_url": "https://github.com/vito-lin-dev/oss-tracker/issues/1"
+  },
+  "projects": {
+    "lmcache": {
+      "name": "LMCache",
+      "repo": "LMCache/LMCache",
+      "role": "maintainer",
+      "goal": "名字列入 MAINTAINERS.md",
+      "merged": 0,
+      "open": 0,
+      "reviews": 0,
+      "pending_reviews": [],
+      "owner": false,
+      "owner_hits": {},
+      "month": {
+        "merged": 0,
+        "reviews": 0,
+        "targets": {
+          "merged": 1,
+          "reviews": 2
+        }
+      },
+      "waiting": [],
+      "stale_claims": [],
+      "issues_commented": 0,
+      "features": [],
+      "unclassified": []
+    },
+    "llm-d-router": {
+      "name": "llm-d-router",
+      "repo": "llm-d/llm-d-router",
+      "role": "maintainer",
+      "goal": "CODEOWNERS 的一個目錄列入本人",
+      "merged": 0,
+      "open": 0,
+      "reviews": 0,
+      "pending_reviews": [],
+      "owner": false,
+      "owner_hits": {},
+      "month": {
+        "merged": 0,
+        "reviews": 0,
+        "targets": {
+          "merged": 1,
+          "reviews": 8
+        }
+      },
+      "waiting": [],
+      "stale_claims": [],
+      "issues_commented": 5,
+      "target_dirs": {
+        "A": {
+          "label": "datalayer 與 metrics",
+          "code": [],
+          "docs": []
+        },
+        "B": {
+          "label": "kvevents 與 prefix cache",
+          "code": [],
+          "docs": []
+        },
+        "C": {
+          "label": "latency 與 SLO plugin",
+          "code": [],
+          "docs": []
+        }
+      }
+    },
+    "vllm": {
+      "name": "vLLM",
+      "repo": "vllm-project/vllm",
+      "role": "depth",
+      "goal": "Rust frontend 與 engine lifecycle 區域 owner 認得的貢獻者",
+      "merged": 0,
+      "open": 0,
+      "reviews": 0,
+      "pending_reviews": [],
+      "owner": null,
+      "owner_hits": {},
+      "month": {
+        "merged": 0,
+        "reviews": 0,
+        "targets": {
+          "merged": 1
+        }
+      },
+      "waiting": [],
+      "stale_claims": [],
+      "issues_commented": 6
+    },
+    "nvsentinel": {
+      "name": "NVSentinel",
+      "repo": "NVIDIA/NVSentinel",
+      "role": "depth",
+      "goal": "列入 OWNERS 或 OWNERS_ALIASES 的 reviewer",
+      "merged": 0,
+      "open": 0,
+      "reviews": 0,
+      "pending_reviews": [],
+      "owner": false,
+      "owner_hits": {},
+      "month": {
+        "merged": 0,
+        "reviews": 0,
+        "targets": {
+          "reviews": 1
+        }
+      },
+      "waiting": [],
+      "stale_claims": [],
+      "issues_commented": 1
+    },
+    "agent-router": {
+      "name": "Agent Router",
+      "repo": "theagentrouter/agent-router",
+      "role": "auxiliary",
+      "goal": null,
+      "merged": 0,
+      "open": 0,
+      "reviews": 0,
+      "pending_reviews": [],
+      "owner": null,
+      "owner_hits": {},
+      "month": {
+        "merged": 0,
+        "reviews": 0,
+        "targets": {}
+      },
+      "waiting": [],
+      "stale_claims": [],
+      "issues_commented": 1
+    }
+  },
+  "token_expiration": null
+}
