@@ -1,10 +1,531 @@
 {
-  "generated_at": "2026-12-05T02:00:36+00:00",
+  "generated_at": "2026-12-05T02:20:06+00:00",
   "today": "2026-12-05",
   "period": {
     "start": "2026-11-01",
     "end": "2027-12-31"
   },
+  "annual": [
+    {
+      "project": "lmcache",
+      "metric": "owner_listed",
+      "label": "名字列入 MAINTAINERS.md（Committer）",
+      "value": false,
+      "detail": [],
+      "on_fail": null,
+      "status": "open"
+    },
+    {
+      "project": "lmcache",
+      "metric": "features",
+      "label": "important feature 累計 6 個",
+      "value": 0,
+      "detail": [],
+      "on_fail": null,
+      "start": 0,
+      "target": 6,
+      "expected": 0.4,
+      "status": "on_track"
+    },
+    {
+      "project": "llm-d-router",
+      "metric": "owner_listed",
+      "label": "列入 CODEOWNERS 的一個目錄",
+      "value": false,
+      "detail": [],
+      "on_fail": null,
+      "status": "open"
+    },
+    {
+      "project": "llm-d-router",
+      "metric": "merged_in_target",
+      "label": "目標目錄內 merged PR 8 個",
+      "value": 3,
+      "detail": [
+        "C:4433",
+        "C:4335",
+        "C:4293"
+      ],
+      "on_fail": null,
+      "start": 0,
+      "target": 8,
+      "expected": 0.6,
+      "status": "on_track"
+    },
+    {
+      "project": "llm-d-router",
+      "metric": "reviews",
+      "label": "review 累計 70 則",
+      "value": 0,
+      "detail": [],
+      "on_fail": null,
+      "start": 0,
+      "target": 70,
+      "expected": 5.2,
+      "status": "off_track"
+    },
+    {
+      "project": "vllm",
+      "metric": "merged",
+      "label": "merged PR 累計 10 個",
+      "value": 1,
+      "detail": [
+        63580
+      ],
+      "on_fail": null,
+      "start": 0,
+      "target": 10,
+      "expected": 0.8,
+      "status": "on_track"
+    },
+    {
+      "project": "vllm",
+      "metric": "reviews",
+      "label": "review 累計 5 則",
+      "value": 0,
+      "detail": [],
+      "on_fail": null,
+      "start": 0,
+      "target": 5,
+      "expected": 0.4,
+      "status": "on_track"
+    },
+    {
+      "project": "nvsentinel",
+      "metric": "owner_listed",
+      "label": "列入 OWNERS 的 reviewer",
+      "value": false,
+      "detail": [],
+      "on_fail": null,
+      "status": "open"
+    }
+  ],
+  "roadmap": [
+    {
+      "id": "Q1",
+      "start": "2026-11-01",
+      "end": "2027-02-28",
+      "state": "current",
+      "targets": [
+        {
+          "project": "lmcache",
+          "metric": "merged",
+          "label": "LMCache 第一個 merged PR（年資起算日）",
+          "value": 0,
+          "detail": [],
+          "on_fail": "第二季把 vLLM 的時數全數移給 LMCache",
+          "start": 0,
+          "target": 1,
+          "expected": 0.3,
+          "status": "on_track",
+          "required": true
+        },
+        {
+          "project": "llm-d-router",
+          "metric": "reviews",
+          "label": "llm-d-router review 累計 20 則",
+          "value": 0,
+          "detail": [],
+          "on_fail": "第二季每週 review 提高到 3 則",
+          "start": 0,
+          "target": 20,
+          "expected": 5.6,
+          "status": "off_track",
+          "required": true
+        },
+        {
+          "project": "llm-d-router",
+          "metric": "merged_in_target",
+          "label": "目標目錄內 merged PR 2 個",
+          "value": 3,
+          "detail": [
+            "C:4433",
+            "C:4335",
+            "C:4293"
+          ],
+          "on_fail": null,
+          "start": 0,
+          "target": 2,
+          "expected": 0.6,
+          "status": "done",
+          "required": false
+        },
+        {
+          "project": "llm-d-router",
+          "metric": "prs_resolved",
+          "label": "#4765 有結論",
+          "value": true,
+          "detail": [],
+          "on_fail": null,
+          "status": "done",
+          "required": false
+        },
+        {
+          "project": "vllm",
+          "metric": "prs_resolved",
+          "label": "計畫開始時的 6 個 open PR 全部有結論",
+          "value": false,
+          "detail": [
+            64069,
+            64768,
+            64991,
+            64995,
+            68709,
+            70611
+          ],
+          "on_fail": null,
+          "status": "open",
+          "required": false
+        },
+        {
+          "project": "vllm",
+          "metric": "merged",
+          "label": "vLLM merged 累計 4 個",
+          "value": 1,
+          "detail": [
+            63580
+          ],
+          "on_fail": null,
+          "start": 0,
+          "target": 4,
+          "expected": 1.1,
+          "status": "on_track",
+          "required": false
+        },
+        {
+          "project": "nvsentinel",
+          "metric": "reviews",
+          "label": "NVSentinel review 累計 3 則",
+          "value": 0,
+          "detail": [],
+          "on_fail": null,
+          "start": 0,
+          "target": 3,
+          "expected": 0.8,
+          "status": "on_track",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "start": "2027-03-01",
+      "end": "2027-05-31",
+      "state": "future",
+      "targets": [
+        {
+          "project": "lmcache",
+          "metric": "features",
+          "label": "LMCache feature 累計 3 個",
+          "value": 0,
+          "detail": [],
+          "on_fail": "檢查是否卡在認定或 review 速度，必要時換落點目錄",
+          "start": 0,
+          "target": 3,
+          "expected": 0.0,
+          "status": "upcoming",
+          "required": true
+        },
+        {
+          "project": "llm-d-router",
+          "metric": "manual",
+          "label": "已提出加入 CODEOWNERS 的請求",
+          "value": false,
+          "detail": [],
+          "on_fail": "問明差距，列為第三季目標，並把 pkg/kvevents 列為備選落點",
+          "status": "upcoming",
+          "required": true
+        },
+        {
+          "project": "lmcache",
+          "metric": "reviews",
+          "label": "LMCache review 累計 6 則",
+          "value": 0,
+          "detail": [],
+          "on_fail": null,
+          "start": 0,
+          "target": 6,
+          "expected": 0.0,
+          "status": "upcoming",
+          "required": false
+        },
+        {
+          "project": "llm-d-router",
+          "metric": "reviews",
+          "label": "llm-d-router review 累計 45 則",
+          "value": 0,
+          "detail": [],
+          "on_fail": null,
+          "start": 0,
+          "target": 45,
+          "expected": 0.0,
+          "status": "upcoming",
+          "required": false
+        },
+        {
+          "project": "llm-d-router",
+          "metric": "merged_in_target",
+          "label": "目標目錄內 merged PR 5 個",
+          "value": 3,
+          "detail": [
+            "C:4433",
+            "C:4335",
+            "C:4293"
+          ],
+          "on_fail": null,
+          "start": 3,
+          "target": 5,
+          "expected": 3.0,
+          "status": "upcoming",
+          "required": false
+        },
+        {
+          "project": "vllm",
+          "metric": "merged",
+          "label": "vLLM merged 累計 6 個",
+          "value": 1,
+          "detail": [
+            63580
+          ],
+          "on_fail": null,
+          "start": 1,
+          "target": 6,
+          "expected": 1.0,
+          "status": "upcoming",
+          "required": false
+        },
+        {
+          "project": "vllm",
+          "metric": "reviews",
+          "label": "vLLM review 累計 2 則",
+          "value": 0,
+          "detail": [],
+          "on_fail": null,
+          "start": 0,
+          "target": 2,
+          "expected": 0.0,
+          "status": "upcoming",
+          "required": false
+        },
+        {
+          "project": "nvsentinel",
+          "metric": "reviews",
+          "label": "NVSentinel review 累計 6 則",
+          "value": 0,
+          "detail": [],
+          "on_fail": null,
+          "start": 0,
+          "target": 6,
+          "expected": 0.0,
+          "status": "upcoming",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "start": "2027-06-01",
+      "end": "2027-08-31",
+      "state": "future",
+      "targets": [
+        {
+          "project": "lmcache",
+          "metric": "features",
+          "label": "LMCache feature 累計 6 個",
+          "value": 0,
+          "detail": [],
+          "on_fail": "第四季停止 vLLM 的新 PR，時數全數投入未達成的那一項",
+          "start": 0,
+          "target": 6,
+          "expected": 0.0,
+          "status": "upcoming",
+          "required": true
+        },
+        {
+          "project": "llm-d-router",
+          "metric": "owner_listed",
+          "label": "llm-d-router 已列入 CODEOWNERS",
+          "value": false,
+          "detail": [],
+          "on_fail": "第四季停止 vLLM 的新 PR，時數全數投入未達成的那一項",
+          "status": "upcoming",
+          "required": true
+        },
+        {
+          "project": "lmcache",
+          "metric": "manual",
+          "label": "已請一位 committer 提名",
+          "value": false,
+          "detail": [],
+          "on_fail": null,
+          "status": "upcoming",
+          "required": false
+        },
+        {
+          "project": "llm-d-router",
+          "metric": "reviews",
+          "label": "llm-d-router review 累計 70 則",
+          "value": 0,
+          "detail": [],
+          "on_fail": null,
+          "start": 0,
+          "target": 70,
+          "expected": 0.0,
+          "status": "upcoming",
+          "required": false
+        },
+        {
+          "project": "vllm",
+          "metric": "merged",
+          "label": "vLLM merged 累計 8 個",
+          "value": 1,
+          "detail": [
+            63580
+          ],
+          "on_fail": null,
+          "start": 1,
+          "target": 8,
+          "expected": 1.0,
+          "status": "upcoming",
+          "required": false
+        },
+        {
+          "project": "vllm",
+          "metric": "reviews",
+          "label": "vLLM review 累計 4 則",
+          "value": 0,
+          "detail": [],
+          "on_fail": null,
+          "start": 0,
+          "target": 4,
+          "expected": 0.0,
+          "status": "upcoming",
+          "required": false
+        },
+        {
+          "project": "nvsentinel",
+          "metric": "manual",
+          "label": "已被提名為 Reviewer",
+          "value": false,
+          "detail": [],
+          "on_fail": null,
+          "status": "upcoming",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "start": "2027-09-01",
+      "end": "2027-12-31",
+      "state": "future",
+      "targets": [
+        {
+          "project": "lmcache",
+          "metric": "owner_listed",
+          "label": "LMCache 列入 MAINTAINERS.md",
+          "value": false,
+          "detail": [],
+          "on_fail": "計畫延長一季，延長期只做未成立的那一項",
+          "status": "upcoming",
+          "required": true
+        },
+        {
+          "project": "llm-d-router",
+          "metric": "owner_listed",
+          "label": "llm-d-router 維持在 CODEOWNERS",
+          "value": false,
+          "detail": [],
+          "on_fail": "計畫延長一季，延長期只做未成立的那一項",
+          "status": "upcoming",
+          "required": true
+        },
+        {
+          "project": "vllm",
+          "metric": "merged",
+          "label": "vLLM merged 累計 10 個",
+          "value": 1,
+          "detail": [
+            63580
+          ],
+          "on_fail": null,
+          "start": 1,
+          "target": 10,
+          "expected": 1.0,
+          "status": "upcoming",
+          "required": false
+        },
+        {
+          "project": "vllm",
+          "metric": "reviews",
+          "label": "vLLM review 累計 5 則",
+          "value": 0,
+          "detail": [],
+          "on_fail": null,
+          "start": 0,
+          "target": 5,
+          "expected": 0.0,
+          "status": "upcoming",
+          "required": false
+        },
+        {
+          "project": "nvsentinel",
+          "metric": "owner_listed",
+          "label": "NVSentinel 列入 OWNERS 的 reviewer",
+          "value": false,
+          "detail": [],
+          "on_fail": null,
+          "status": "upcoming",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "upcoming_weeks": [
+    {
+      "id": "2026-W50",
+      "label": "W6",
+      "start": "2026-12-07",
+      "end": "2026-12-13",
+      "reduced": false,
+      "items": [
+        "LMCache #4698 開出 draft PR",
+        "llm-d-router review 2 則",
+        "NVSentinel review 1 則",
+        "讀 nixl_store_l2_adapter.py 與 NixlObjPool",
+        "#4698 寫出會失敗的回歸測試",
+        "讀完 pkg/epp/datalayer 並整理架構筆記"
+      ]
+    },
+    {
+      "id": "2026-W51",
+      "label": "W7",
+      "start": "2026-12-14",
+      "end": "2026-12-20",
+      "reduced": false,
+      "items": [
+        "#4698 的 PR 完成 self-review 並標為 ready",
+        "llm-d-router review 2 則",
+        "在 datalayer 範圍開第 1 個 issue（附重現步驟）",
+        "推進 vLLM #64991",
+        "推進 vLLM #68709"
+      ]
+    },
+    {
+      "id": "2026-W52",
+      "label": "W8",
+      "start": "2026-12-21",
+      "end": "2026-12-27",
+      "reduced": false,
+      "items": [
+        "LMCache PR 上的 review 意見都已回覆",
+        "llm-d-router review 2 則",
+        "datalayer 第 1 個 PR 送出",
+        "在 Slack 詢問 important feature 的認定方式，列出 3 個候選功能",
+        "llm-d 系列第 2 篇文章的大綱"
+      ]
+    }
+  ],
   "quarter": {
     "id": "Q1",
     "start": "2026-11-01",
