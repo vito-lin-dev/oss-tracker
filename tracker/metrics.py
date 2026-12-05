@@ -45,6 +45,18 @@ def open_prs(project_data):
     return [pr for pr in project_data["authored_prs"] if pr["state"] == "OPEN"]
 
 
+def open_prs_at(project_data, day):
+    """某一天結束時還開著的 PR：已建立，且當天還沒 merge 或關閉。"""
+    result = []
+    for pr in project_data["authored_prs"]:
+        if local_date(pr["created_at"]) > day:
+            continue
+        ended = local_date(pr["merged_at"]) or local_date(pr["closed_at"])
+        if ended is None or ended > day:
+            result.append(pr)
+    return result
+
+
 def find_pr(project_data, number):
     for pr in project_data["authored_prs"]:
         if pr["number"] == number:

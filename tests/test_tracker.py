@@ -153,6 +153,20 @@ def test_issue_title():
 
 # ---- 網頁資料 ----
 
+def test_history_is_backfilled_from_period_start(plan, data):
+    rows = status.history_rows(plan, data, set(), date(2026, 12, 9))
+    assert rows[0]["date"] == "2026-11-01" and rows[-1]["date"] == "2026-12-09"
+    by_date = {r["date"]: r for r in rows}
+    assert by_date["2026-11-16"]["llm-d-router"]["merged"] == 0
+    assert by_date["2026-11-17"]["llm-d-router"]["merged"] == 1   # 4293 在 11/17 merge
+    assert by_date["2026-11-28"]["llm-d-router"]["merged"] == 3
+    assert by_date["2026-12-07"]["llm-d-router"]["reviews"] == 0
+    assert by_date["2026-12-08"]["llm-d-router"]["reviews"] == 1   # 4801；4823 是空白 approve
+    assert by_date["2026-11-28"]["llm-d-router"]["open"] == 0
+    assert by_date["2026-11-29"]["llm-d-router"]["open"] == 1      # 4765 在 11/29 開
+
+
+
 def test_summary_lists_for_site(plan, data):
     summary = status.build_summary(plan, data, set(), date(2026, 12, 9))
     router = summary["projects"]["llm-d-router"]

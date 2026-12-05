@@ -324,9 +324,23 @@ def build_summary(plan, data, confirmed, today):
     }
 
 
-def history_row(summary):
-    """每天一列，用來畫趨勢；只存數字。"""
-    row = {"date": summary["today"]}
-    for key, project in summary["projects"].items():
-        row[key] = {"merged": project["merged"], "reviews": project["reviews"], "open": project["open"]}
-    return row
+def history_rows(plan, data, confirmed, today):
+    """從計畫開始到今天，每天一列的累計數字，畫趨勢用。
+
+    latest.json 每筆資料都有時間戳，所以每天都從原始資料重算，不必一天天累積；
+    tracker 晚一天才開始跑、或中間停過，趨勢線一樣完整。
+    """
+    start = plan["period"]["start"]
+    rows = []
+    day = start
+    while day <= today:
+        row = {"date": day.isoformat()}
+        for key, project_data in data["projects"].items():
+            row[key] = {
+                "merged": len(m.merged_prs(project_data, until=day)),
+                "reviews": len(m.counted_reviews(project_data, confirmed, start=start, until=day)),
+                "open": len(m.open_prs_at(project_data, day)),
+            }
+        rows.append(row)
+        day += timedelta(days=1)
+    return rows

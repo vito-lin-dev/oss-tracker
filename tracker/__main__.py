@@ -137,8 +137,7 @@ def run(args):
     summary = status.build_summary(plan, data, confirmed, today)
     summary["week"]["issue_url"] = issue_url
 
-    history = [row for row in read_json(DATA / "history.json", []) if row["date"] != today.isoformat()]
-    history.append(status.history_row(summary))
+    history = status.history_rows(plan, data, confirmed, today)
     weeks = [read_json(f, {}) for f in sorted((DATA / "weeks").glob("*.json"))]
 
     if args.dry_run:
