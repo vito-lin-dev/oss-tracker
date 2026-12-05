@@ -316,6 +316,7 @@ def build_summary(plan, data, confirmed, today):
     return {
         "generated_at": data["generated_at"],
         "today": today.isoformat(),
+        "period": {"start": plan["period"]["start"].isoformat(), "end": plan["period"]["end"].isoformat()},
         "quarter": evaluate_quarter(plan, data, confirmed, today),
         "week": evaluate_week(plan, data, confirmed, week_id(today)),
         "projects": project_overview(plan, data, confirmed, today),

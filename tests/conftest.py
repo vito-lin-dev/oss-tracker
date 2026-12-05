@@ -68,7 +68,7 @@ def data():
                 reviewed_prs=[
                     reviewed(4801, ("COMMENTED", "2026-12-08T01:00:00Z", True, 2)),
                     reviewed(4823, ("APPROVED", "2026-12-09T01:00:00Z", False, 0)),
-                    reviewed(4500, ("COMMENTED", "2026-11-20T01:00:00Z", True, 0)),
+                    reviewed(4500, ("COMMENTED", "2026-10-20T01:00:00Z", True, 0)),
                 ],
                 owner_files={"CODEOWNERS": {"lines": []}, ".github/CODEOWNERS": None},
             ),

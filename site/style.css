@@ -154,9 +154,55 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 ul.todo { margin: 0; padding-left: 20px; }
 ul.todo li { padding: 2px 0; }
 
+/* ---- 手機 ---- */
 @media (max-width: 640px) {
-  main { padding: 20px 12px 48px; }
-  section { padding: 16px; }
-  .target { grid-template-columns: minmax(0, 1fr) 80px; }
+  body { font-size: 15px; }
+  main { padding: 16px 12px 48px; }
+  h1 { font-size: 21px; line-height: 1.35; }
+  h2 { font-size: 17px; }
+  section { padding: 16px 14px; margin-top: 14px; border-radius: 10px; }
+  .sub { font-size: 13px; }
+  .sub a { margin: 0 12px 0 0; display: inline-block; }
+  .sub a:first-of-type { display: block; margin-top: 2px; }
+
+  .tiles { grid-template-columns: 1fr; gap: 10px; }
+  .tile { padding: 12px; }
+
+  .target { grid-template-columns: minmax(0, 1fr) auto; }
   .target .status { grid-column: 1 / -1; }
+
+  .charts { grid-template-columns: 1fr; }
+
+  .filters { gap: 8px; }
+  .filters label { flex: 1 1 140px; }
+  .filters select { flex: 1; min-width: 0; }
+
+  /* 表格改成一列一張卡：左邊欄名、右邊內容，不用左右捲動 */
+  .table-wrap { overflow-x: visible; }
+  table { min-width: 0; }
+  thead { display: none; }
+  tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--grid); }
+  td, td:nth-child(3) {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 2px 0;
+    border: 0;
+    white-space: normal;
+    text-align: right;
+    min-width: 0;
+  }
+  td::before {
+    content: attr(data-label);
+    flex: none;
+    color: var(--text-2);
+    font-size: 13px;
+    text-align: left;
+  }
+  td.num { text-align: right; }
+  td:empty { display: none; }  /* 沒有值的欄位（例如還沒 merge）不佔一行 */
+
+  /* 點擊目標至少 32px 高 */
+  select { min-height: 36px; }
+  ul.todo li, ul.check li { padding: 6px 0; }
 }

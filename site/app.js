@@ -61,7 +61,7 @@ function formatTaipei(iso) {
 function table(headers, rows) {
   const head = el("tr", {}, headers.map((h) => el("th", { class: h.num ? "num" : null, text: h.label })));
   const body = rows.map((cells) =>
-    el("tr", {}, cells.map((cell, i) => el("td", { class: headers[i].num ? "num" : null }, [cell])))
+    el("tr", {}, cells.map((cell, i) => el("td", { class: headers[i].num ? "num" : null, "data-label": headers[i].label }, [cell])))
   );
   return el("table", {}, [el("thead", {}, head), el("tbody", {}, body)]);
 }
@@ -85,6 +85,10 @@ async function loadJSON(path, fallback) {
 // ---- 各區塊 ----
 
 function renderHeader(summary) {
+  const { start, end } = summary.period;
+  document.getElementById("title").textContent = `OSS roadmap ${start.slice(0, 7)} 至 ${end.slice(0, 7)}`;
+  document.getElementById("trend-note").textContent =
+    `每天一個點。review 從 ${start} 起算，只計入有具體意見的 review；merged 含計畫開始前的數量。`;
   const meta = document.getElementById("meta");
   const parts = [
     `資料時間 ${formatTaipei(summary.generated_at)}（台北），每天 06:17 更新`,
@@ -219,13 +223,14 @@ function lineChart(container, title, series, dates) {
     const last = s.values.length - 1;
     root.append(svg("circle", { cx: x(last), cy: y(s.values[last]), r: 4, fill: s.color, stroke: "var(--surface)", "stroke-width": 2 }));
   }
-  // 終點標籤：依數值排序後往下推開，避免重疊。
-  const ends = series.map((s) => ({ s, value: s.values[s.values.length - 1], y: y(s.values[s.values.length - 1]) })).sort((a, b) => a.y - b.y);
-  let lastY = -Infinity;
+  // 終點標籤：先由上往下推開避免重疊，超出底部的再由下往上推回來。
+  const gap = 14, bottomLimit = H - 4;
+  const ends = series.map((s) => ({ s, value: s.values[s.values.length - 1], y: y(s.values[s.values.length - 1]) + 4 })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + gap);
+  if (ends.length) ends[ends.length - 1].y = Math.min(ends[ends.length - 1].y, bottomLimit);
+  for (let i = ends.length - 2; i >= 0; i--) ends[i].y = Math.min(ends[i].y, ends[i + 1].y - gap);
   for (const end of ends) {
-    const labelY = Math.max(end.y + 4, lastY + 14);
-    lastY = labelY;
-    const text = svg("text", { x: left + plotW + 10, y: labelY, class: "end-label" });
+    const text = svg("text", { x: left + plotW + 10, y: end.y, class: "end-label" });
     text.textContent = `${end.s.name} ${end.value}`;
     root.append(text);
   }
@@ -252,8 +257,11 @@ function lineChart(container, title, series, dates) {
     tip.style.left = `${Math.min(leftPx + 12, box.width - tip.offsetWidth)}px`;
     tip.style.top = "24px";
   }
+  const hide = () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); };
   hit.addEventListener("pointermove", (e) => show(e.clientX));
-  hit.addEventListener("pointerleave", () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); });
+  hit.addEventListener("pointerdown", (e) => show(e.clientX));
+  hit.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hide(); });
+  onOutsideTap(container, hide);
 
   const legend = el("div", { class: "legend-line" }, series.map((s) => el("span", { class: "key" }, [el("i", { style: `--c:${s.color}` }), s.name])));
   container.append(legend, root, tip);
@@ -287,14 +295,16 @@ function barChart(container, title, labels, values, format) {
       }));
     }
     const hit = svg("rect", { x: left + band * i, y: top, width: band, height: plotH, fill: "transparent" });
-    hit.addEventListener("pointermove", () => {
+    const showBar = () => {
       tip.replaceChildren(el("div", { class: "when", text: label }), el("strong", { text: v === null || v === undefined ? "未填" : format(v) }));
       tip.style.display = "block";
       const box = root.getBoundingClientRect();
       tip.style.left = `${Math.min((cx / W) * box.width + 12, box.width - tip.offsetWidth)}px`;
       tip.style.top = "24px";
-    });
-    hit.addEventListener("pointerleave", () => { tip.style.display = "none"; });
+    };
+    hit.addEventListener("pointermove", showBar);
+    hit.addEventListener("pointerdown", showBar);
+    hit.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") tip.style.display = "none"; });
     root.append(hit);
     if (labels.length <= 13 || i % 2 === 0) {
       const text = svg("text", { x: cx, y: H - 8, "text-anchor": "middle" });
@@ -302,8 +312,20 @@ function barChart(container, title, labels, values, format) {
       root.append(text);
     }
   });
+  onOutsideTap(container, () => { tip.style.display = "none"; });
   container.append(root, tip);
 }
+
+// 觸控裝置沒有「移出」，點到圖以外的地方才收起 tooltip。
+const outsideHandlers = new Map();
+function onOutsideTap(container, hide) {
+  outsideHandlers.set(container, hide);
+}
+document.addEventListener("pointerdown", (e) => {
+  for (const [container, hide] of outsideHandlers) {
+    if (!container.contains(e.target)) hide();
+  }
+});
 
 function renderTrends(summary, history) {
   const keys = Object.keys(PROJECT_COLOR).filter((k) => summary.projects[k]);
@@ -451,6 +473,14 @@ async function main() {
   renderWeek(summary);
   renderTrends(summary, history);
   renderWeeks(weeks);
+  let lastWidth = window.innerWidth;
+  let timer;
+  window.addEventListener("resize", () => {
+    if (window.innerWidth === lastWidth) return; // 手機捲動時網址列伸縮只改高度
+    lastWidth = window.innerWidth;
+    clearTimeout(timer);
+    timer = setTimeout(() => { renderTrends(summary, history); renderWeeks(weeks); }, 150);
+  });
   renderTodo(summary);
   renderDirs(summary);
   renderPRs(summary);

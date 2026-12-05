@@ -35,9 +35,11 @@ def test_blank_approve_is_pending_until_confirmed(data):
     assert [pr["number"] for pr, _ in counted] == [4801, 4823]
 
 
-def test_reviews_before_plan_start_are_not_counted(data):
+def test_reviews_before_plan_start_are_not_counted(plan, data):
     router = data["projects"]["llm-d-router"]
-    assert 4500 not in [pr["number"] for pr, _ in m.counted_reviews(router, start=date(2026, 12, 1))]
+    start = plan["period"]["start"]
+    assert start == date(2026, 11, 1)
+    assert 4500 not in [pr["number"] for pr, _ in m.counted_reviews(router, start=start)]
 
 
 def test_docs_only_pr_is_separated(plan, data):

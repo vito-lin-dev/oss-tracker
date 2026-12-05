@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OSS roadmap · vito-lin-dev</title>
+  <meta name="theme-color" content="#f9f9f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
     <header>
-      <h1>OSS roadmap 2026-12 至 2027-11</h1>
+      <h1 id="title">OSS roadmap</h1>
       <p class="sub" id="meta">載入中…</p>
       <div id="banners"></div>
     </header>
@@ -39,7 +41,7 @@
 
     <section>
       <h2>累計趨勢</h2>
-      <p class="note">每天一個點。review 從 2026-12-01 起算，只計入有具體意見的 review；merged 含計畫開始前的數量。</p>
+      <p class="note" id="trend-note">每天一個點。</p>
       <div class="charts">
         <div class="chart" id="chart-reviews"></div>
         <div class="chart" id="chart-merged"></div>

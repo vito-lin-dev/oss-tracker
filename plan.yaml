@@ -4,9 +4,11 @@
 
 user: vito-lin-dev
 timezone: Asia/Taipei
+# review 從 period.start 起算；merged 一律計全期數量。
+# 2026-11 沒有季度關卡，只計入數字。
 period:
-  start: 2026-12-01
-  end: 2027-11-30
+  start: 2026-11-01
+  end: 2027-12-31
 
 # 計畫第 3 節調整規則第 3 條的開關（硬體 bring-up 期間）。
 hardware_bringup: false
