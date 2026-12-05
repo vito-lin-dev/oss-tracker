@@ -9,100 +9,87 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="top">
+    <div class="brand">
+      <h1>OSS roadmap</h1>
+      <span class="meta" id="meta">載入中…</span>
+    </div>
+    <nav id="tabs" aria-label="分頁">
+      <button data-tab="overview">總覽</button>
+      <button data-tab="pr">PR</button>
+      <button data-tab="review">Review</button>
+      <button data-tab="week">每週</button>
+    </nav>
+  </header>
+
   <main>
-    <header>
-      <h1 id="title">OSS roadmap</h1>
-      <p class="sub" id="meta">載入中…</p>
-      <div id="banners"></div>
-    </header>
+    <div id="banners"></div>
 
-    <section>
-      <h2>年度目標</h2>
-      <div class="tiles" id="goals"></div>
-    </section>
+    <div class="tab" id="tab-overview">
+      <section class="hero">
+        <div id="ring"></div>
+        <div class="hero-side">
+          <h2 id="quarter-title">本季</h2>
+          <div class="chips" id="counts"></div>
+          <div class="targets" id="must"></div>
+        </div>
+      </section>
+      <div class="tiles" id="projects"></div>
+      <section>
+        <h2>待處理 <span class="pill" id="todo-count"></span></h2>
+        <ul class="todo" id="todo"></ul>
+      </section>
+    </div>
 
-    <section>
-      <h2 id="quarter-title">本季</h2>
-      <p class="note" id="quarter-note"></p>
-      <div class="hero" id="hero"></div>
-      <p class="note" id="hero-note"></p>
-    </section>
+    <div class="tab" id="tab-pr" hidden>
+      <section>
+        <h2>本季目標</h2>
+        <div class="targets" id="targets-pr"></div>
+      </section>
+      <div class="tiles" id="pr-tiles"></div>
+      <section><div class="chart" id="chart-merged"></div></section>
+      <section>
+        <h2>llm-d-router 候選落點</h2>
+        <div class="tiles inner" id="dirs"></div>
+      </section>
+      <section>
+        <h2>清單</h2>
+        <div class="filters" id="pr-filters"></div>
+        <div class="table-wrap" id="prs"></div>
+      </section>
+    </div>
 
-    <section>
-      <h2>PR 目標（本季）</h2>
-      <p class="note">我送出的 PR。數字是累計值，含計畫開始前已 merge 的。</p>
-      <div class="targets" id="targets-pr"></div>
-      <h3 class="sub-h">各專案 PR 數</h3>
-      <div class="table-wrap" id="pr-numbers"></div>
-    </section>
+    <div class="tab" id="tab-review" hidden>
+      <section>
+        <h2>本季目標</h2>
+        <div class="targets" id="targets-review"></div>
+      </section>
+      <div class="tiles" id="review-tiles"></div>
+      <section><div class="chart" id="chart-reviews"></div></section>
+      <section>
+        <h2>清單</h2>
+        <div class="filters" id="review-filters"></div>
+        <div class="table-wrap" id="reviews"></div>
+      </section>
+    </div>
 
-    <section>
-      <h2>Review 目標（本季）</h2>
-      <p class="note" id="review-note"></p>
-      <div class="targets" id="targets-review"></div>
-      <h3 class="sub-h">各專案 review 數</h3>
-      <div class="table-wrap" id="review-numbers"></div>
-    </section>
-
-    <section id="other-section">
-      <h2>其他目標（本季）</h2>
-      <div class="targets" id="targets-other"></div>
-    </section>
-
-    <section>
-      <h2 id="week-title">本週</h2>
-      <p class="note" id="week-note"></p>
-      <ul class="check" id="week"></ul>
-    </section>
-
-    <section>
-      <h2>累計趨勢</h2>
-      <p class="note" id="trend-note">每天一個點。</p>
-      <div class="charts">
-        <div class="chart" id="chart-reviews"></div>
-        <div class="chart" id="chart-merged"></div>
-      </div>
-      <details>
-        <summary>以表格檢視</summary>
-        <div class="table-wrap" id="history-table"></div>
-      </details>
-    </section>
-
-    <section>
-      <h2>每週紀錄</h2>
-      <div class="charts">
-        <div class="chart" id="chart-completion"></div>
-        <div class="chart" id="chart-hours"></div>
-      </div>
-      <details>
-        <summary>以表格檢視</summary>
+    <div class="tab" id="tab-week" hidden>
+      <section>
+        <h2 id="week-title">本週</h2>
+        <ul class="check" id="week"></ul>
+        <p id="week-link"></p>
+      </section>
+      <section>
+        <div class="charts">
+          <div class="chart" id="chart-completion"></div>
+          <div class="chart" id="chart-hours"></div>
+        </div>
+      </section>
+      <section>
+        <h2>紀錄</h2>
         <div class="table-wrap" id="weeks-table"></div>
-      </details>
-    </section>
-
-    <section>
-      <h2>待處理</h2>
-      <ul class="todo" id="todo"></ul>
-    </section>
-
-    <section>
-      <h2>llm-d-router 候選落點</h2>
-      <p class="note">第一季結束時依這張表選定提出 CODEOWNERS 請求的目錄。只改文件的 PR 不計入。</p>
-      <div class="table-wrap" id="dirs"></div>
-    </section>
-
-    <section>
-      <h2>PR 清單</h2>
-      <div class="filters" id="pr-filters"></div>
-      <div class="table-wrap" id="prs"></div>
-    </section>
-
-    <section>
-      <h2>Review 清單</h2>
-      <p class="note">只有空白 approve 的 review 是「待確認」：在週 Issue 勾選讀過 diff 後才計入。</p>
-      <div class="filters" id="review-filters"></div>
-      <div class="table-wrap" id="reviews"></div>
-    </section>
+      </section>
+    </div>
   </main>
   <script src="app.js"></script>
 </body>

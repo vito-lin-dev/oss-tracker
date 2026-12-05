@@ -11,9 +11,9 @@ const PROJECT_COLOR = {
   nvsentinel: "var(--series-4)",
 };
 const STATUS = {
-  on_track: { text: "進度正常", tone: "good" },
+  on_track: { text: "正常", tone: "good" },
   done: { text: "完成", tone: "good" },
-  behind: { text: "稍落後", tone: "warning" },
+  behind: { text: "稍慢", tone: "warning" },
   off_track: { text: "落後", tone: "critical" },
   open: { text: "未完成", tone: "" },
   unknown: { text: "無法判定", tone: "" },
@@ -69,7 +69,7 @@ function table(headers, rows) {
 function select(labelText, options, onChange) {
   const control = el("select", {}, options.map(([value, text]) => el("option", { value, text })));
   control.addEventListener("change", () => onChange(control.value));
-  return el("label", {}, [labelText, control]);
+  return el("label", {}, [labelText || null, control]);
 }
 
 async function loadJSON(path, fallback) {
@@ -82,163 +82,219 @@ async function loadJSON(path, fallback) {
   }
 }
 
-// ---- 各區塊 ----
+// ---- 共用元件 ----
 
-function renderHeader(summary) {
-  const { start, end } = summary.period;
-  document.getElementById("title").textContent = `OSS roadmap ${start.slice(0, 7)} 至 ${end.slice(0, 7)}`;
-  document.getElementById("trend-note").textContent =
-    `每天一個點。review 從 ${start} 起算，只計入有具體意見的 review；merged 含計畫開始前的數量。`;
-  const meta = document.getElementById("meta");
-  const parts = [
-    `資料時間 ${formatTaipei(summary.generated_at)}（台北），每天 06:17 更新`,
-    link("plan.yaml", "https://github.com/vito-lin-dev/oss-tracker/blob/main/plan.yaml"),
-  ];
-  if (summary.week.issue_url) parts.push(link("本週 Issue", summary.week.issue_url));
-  meta.replaceChildren(...parts);
-
-  const banners = document.getElementById("banners");
-  const ageHours = (Date.now() - new Date(summary.generated_at)) / 36e5;
-  if (ageHours > STALE_HOURS) {
-    banners.append(el("div", { class: "banner", text: `資料已超過 ${Math.round(ageHours)} 小時沒有更新，請檢查 Actions 的 tracker workflow 是否失敗或被停用。` }));
-  }
-  if (summary.token_expiration) {
-    const daysLeft = Math.floor((new Date(summary.token_expiration.slice(0, 10)) - Date.now()) / 864e5);
-    if (daysLeft <= 30) {
-      banners.append(el("div", { class: "banner", text: `TRACKER_TOKEN 將在 ${daysLeft} 天後到期，到期後每日更新會失敗，請換新 token。` }));
-    }
-  }
-}
-
-function renderGoals(summary) {
-  const tiles = Object.entries(summary.projects)
-    .filter(([, p]) => p.role !== "auxiliary")
-    .map(([, p]) => {
-      let state;
-      if (p.owner === true) state = el("span", { class: "status good", text: `已列入 ${Object.keys(p.owner_hits).join("、")}` });
-      else if (p.owner === false) state = el("span", { class: "status", text: "尚未列入" });
-      else if (p.role === "depth") state = el("span", { class: "status", text: `merged ${p.merged} · review ${p.reviews}` });
-      else state = el("span", { class: "status", text: "無法判定（owner 檔讀不到）" });
-      const role = p.role === "maintainer" ? "maintainer 目標" : "深度目標";
-      return el("div", { class: "tile" }, [
-        el("div", { class: "name" }, [link(p.name, `https://github.com/${p.repo}`)]),
-        el("div", { class: "goal", text: `${role}：${p.goal}` }),
-        state,
-      ]);
-    });
-  document.getElementById("goals").replaceChildren(...tiles);
-}
-
-// 目標分三組：PR、Review、其他。每一列都用同一種寫法：現在 / 目標、達成率、一句白話說明。
 const PR_METRICS = ["merged", "merged_in_target", "features", "prs_resolved"];
-const UNIT = { merged: "個", merged_in_target: "個", features: "個", reviews: "則" };
+const short = (repo) => repo.split("/")[1];
 
 function targetRatio(t) {
   if ("target" in t) return Math.min(1, t.value / t.target);
   return t.value === true ? 1 : 0;
 }
 
+// 一項目標一列：名稱、現在 / 目標、狀態、進度條（黑線 = 現在應到的位置）。
 function targetRow(t, required) {
   const tone = (STATUS[t.status] || {}).tone || "";
-  const percent = Math.round(targetRatio(t) * 100);
-  const head = el("div", { class: "label" }, [t.label, required ? el("span", { class: "badge", text: "必達" }) : null]);
-  const children = [head];
-  if ("target" in t) {
-    const unit = UNIT[t.metric] || "";
-    const should = Math.min(t.target, Math.floor(t.expected));
-    children.push(el("div", { class: "value" }, [el("strong", { text: `${t.value} / ${t.target}` }), ` ${unit}　${percent}%`]), statusBadge(t.status));
-    children.push(el("div", { class: "meter", role: "img", "aria-label": `${t.value} / ${t.target}` }, [
-      el("div", { class: "fill", style: `width:${percent}%; background: var(--${tone || "neutral"})` }),
+  const label = el("div", { class: "label", title: required && t.on_fail ? `季末沒達成：${t.on_fail}` : null },
+    [t.label, required ? el("span", { class: "badge", text: "必達" }) : null]);
+  if (!("target" in t)) {
+    const rest = t.value === false && t.detail.length ? el("div", { class: "detail", text: `剩 ${t.detail.map((n) => `#${n}`).join(" ")}` }) : null;
+    return el("div", { class: "target" }, [label, el("div", { class: "value" }), statusBadge(t.status), rest]);
+  }
+  const should = Math.min(t.target, Math.floor(t.expected));
+  return el("div", { class: "target" }, [
+    label,
+    el("div", { class: "value" }, [el("strong", { text: t.value }), ` / ${t.target}`]),
+    statusBadge(t.status),
+    el("div", { class: "meter", role: "img", "aria-label": `${t.value} / ${t.target}，應到 ${should}`, title: `現在應到 ${should}` }, [
+      el("div", { class: "fill", style: `width:${targetRatio(t) * 100}%; background: var(--${tone || "neutral"})` }),
       el("div", { class: "expected", style: `left: calc(${Math.min(100, (t.expected / t.target) * 100)}% - 1px)` }),
-    ]));
-    let words;
-    if (t.value >= t.target) words = "已達成本季目標。";
-    else if (t.value >= should) words = `照時間進度現在應該有 ${should} ${unit}，目前沒有落後。季末前還要 ${t.target - t.value} ${unit}。`;
-    else words = `照時間進度現在應該有 ${should} ${unit}，還差 ${should - t.value} ${unit}。季末前總共還要 ${t.target - t.value} ${unit}。`;
-    children.push(el("div", { class: "detail", text: words }));
-  } else {
-    const text = t.value === true ? "已完成" : t.value === false ? "還沒完成" : "無法判定";
-    children.push(el("div", { class: "value" }, [el("strong", { text })]), statusBadge(t.status));
-    if (t.value === false && t.detail.length) {
-      children.push(el("div", { class: "detail", text: `還沒有結論的 PR：${t.detail.map((n) => `#${n}`).join("、")}` }));
-    }
-  }
-  if (required && t.on_fail && t.status !== "done") {
-    children.push(el("div", { class: "detail", text: `季末沒達成的話：${t.on_fail}` }));
-  }
-  return el("div", { class: "target" }, children);
-}
-
-function renderQuarter(summary) {
-  const q = summary.quarter;
-  if (!q) {
-    document.getElementById("quarter-title").textContent = "本季";
-    document.getElementById("hero").replaceChildren(el("p", { class: "empty", text: "今天不在任何季度內，請在 plan.yaml 加上季度。" }));
-    return;
-  }
-  const all = [...q.gates.map((t) => ({ t, required: true })), ...q.milestones.map((t) => ({ t, required: false }))];
-  document.getElementById("quarter-title").textContent = `本季達成率 · ${q.id} 第 ${q.week_number} 週`;
-  document.getElementById("quarter-note").textContent = `${q.start} 至 ${q.end}`;
-
-  // 總達成率 = 每個目標的完成比例取平均；和「時間過了多少」放在一起比。
-  const done = Math.round((all.reduce((sum, x) => sum + targetRatio(x.t), 0) / Math.max(1, all.length)) * 100);
-  const time = Math.round(q.fraction * 100);
-  const bar = (label, percent, color) => el("div", { class: "hero-row" }, [
-    el("div", { class: "hero-label", text: label }),
-    el("div", { class: "hero-number", text: `${percent}%` }),
-    el("div", { class: "meter" }, [el("div", { class: "fill", style: `width:${percent}%; background:${color}` })]),
+    ]),
   ]);
-  document.getElementById("hero").replaceChildren(
-    bar("目標完成", done, "var(--series-1)"),
-    bar("時間已過", time, "var(--neutral)"),
-  );
-  const count = (statuses) => all.filter((x) => statuses.includes(x.t.status)).length;
-  const verdict = done >= time ? "完成比例跟得上時間。" : `完成比例比時間少 ${time - done} 個百分點。`;
-  let note = `${verdict}共 ${all.length} 項目標：已完成 ${count(["done"])} 項、進度正常 ${count(["on_track"])} 項、落後 ${count(["behind", "off_track"])} 項、還沒完成 ${count(["open", "unknown"])} 項。進度條上的黑線是照時間比例現在應該到的位置。`;
-  if (q.is_last_day) note += q.gates_passed ? " 季末判定：必達項目全部通過。" : " 季末判定：必達項目沒有全部通過。";
-  document.getElementById("hero-note").textContent = note;
-
-  const rows = (filter) => all.filter((x) => filter(x.t)).map((x) => targetRow(x.t, x.required));
-  const fill = (id, items) => document.getElementById(id).replaceChildren(...(items.length ? items : [el("p", { class: "empty", text: "本季沒有這一類的目標。" })]));
-  fill("targets-pr", rows((t) => PR_METRICS.includes(t.metric)));
-  fill("targets-review", rows((t) => t.metric === "reviews"));
-  const other = rows((t) => !PR_METRICS.includes(t.metric) && t.metric !== "reviews");
-  document.getElementById("other-section").hidden = other.length === 0;
-  fill("targets-other", other);
-
-  document.getElementById("review-note").textContent =
-    `我對別人 PR 做的 review，從 ${summary.period.start} 起算。有留下具體意見才算；只按 approve 的要在週 Issue 確認讀過 diff。`;
-  const projects = Object.values(summary.projects);
-  const monthly = (now, target) => (target === undefined ? `${now}` : `${now} / ${target}`);
-  document.getElementById("pr-numbers").replaceChildren(table(
-    [{ label: "專案" }, { label: "已 merge", num: true }, { label: "審查中", num: true }, { label: "本月 merge / 目標", num: true }],
-    projects.map((p) => [p.name, p.merged, p.open, monthly(p.month.merged, p.month.targets.merged)]),
-  ));
-  document.getElementById("review-numbers").replaceChildren(table(
-    [{ label: "專案" }, { label: "累計", num: true }, { label: "待確認", num: true }, { label: "本月 / 目標", num: true }],
-    projects.map((p) => [p.name, p.reviews, p.pending_reviews.length, monthly(p.month.reviews, p.month.targets.reviews)]),
-  ));
 }
 
-function renderWeek(summary) {
-  const w = summary.week;
-  document.getElementById("week-title").textContent = `本週 ${w.id}${w.label ? `（${w.label}）` : ""}`;
-  const note = [`${w.start} 至 ${w.end}`];
-  if (w.reduced) note.push("降載週");
-  if (!w.planned) note.push("這一週還沒有在 plan.yaml 排目標");
-  document.getElementById("week-note").textContent = note.join(" · ");
-  const items = [
-    ...w.auto.map((i) =>
-      el("li", {}, [
-        el("span", { class: `mark ${i.ok ? "ok" : ""}`, text: i.ok ? "✓" : "–", "aria-label": i.ok ? "完成" : "未完成" }),
-        el("span", {}, [i.text, el("span", { class: "detail", text: `　${i.note}` })]),
-      ])
-    ),
-    ...w.manual.map((text) =>
-      el("li", {}, [el("span", { class: "mark", text: "□", "aria-label": "人工項目" }), el("span", {}, [text, el("span", { class: "detail", text: "　在週 Issue 勾選" })])])
-    ),
-  ];
-  document.getElementById("week").replaceChildren(...(items.length ? items : [el("li", { class: "empty", text: "本週沒有排目標。" })]));
+// 專案數字卡：一個大數字加兩個小數字。
+function numberTile(name, url, big, bigLabel, smalls, color) {
+  return el("div", { class: "tile" }, [
+    el("div", { class: "name" }, [el("i", { class: "dot", style: `background:${color || "var(--neutral)"}` }), link(name, url)]),
+    el("div", { class: "big" }, [el("strong", { text: big }), el("span", { text: ` ${bigLabel}` })]),
+    el("div", { class: "smalls" }, smalls.map(([label, value]) => el("span", {}, [label, " ", el("b", { text: value })]))),
+  ]);
+}
+
+// 圓環：藍色 = 目標完成，外圈刻度 = 時間已過。
+function ring(done, time) {
+  const size = 148, r = 60, c = 2 * Math.PI * r, mid = size / 2;
+  const root = svg("svg", { viewBox: `0 0 ${size} ${size}`, role: "img", "aria-label": `目標完成 ${done}%，時間已過 ${time}%` });
+  root.append(svg("circle", { cx: mid, cy: mid, r, fill: "none", stroke: "var(--track)", "stroke-width": 12 }));
+  root.append(svg("circle", {
+    cx: mid, cy: mid, r, fill: "none", stroke: "var(--series-1)", "stroke-width": 12, "stroke-linecap": "round",
+    "stroke-dasharray": `${(c * done) / 100} ${c}`, transform: `rotate(-90 ${mid} ${mid})`,
+  }));
+  root.append(svg("line", { x1: mid, y1: mid - r - 9, x2: mid, y2: mid - r + 9, stroke: "var(--text)", "stroke-width": 3, "stroke-linecap": "round", transform: `rotate(${time * 3.6} ${mid} ${mid})` }));
+  const number = svg("text", { x: mid, y: mid + 4, "text-anchor": "middle", class: "ring-number" });
+  number.textContent = `${done}%`;
+  const caption = svg("text", { x: mid, y: mid + 26, "text-anchor": "middle", class: "ring-caption" });
+  caption.textContent = "目標完成";
+  root.append(number, caption);
+  return el("div", { class: "ring" }, [root, el("div", { class: "ring-time" }, [el("i", {}), `時間已過 ${time}%`])]);
+}
+
+// ---- 總覽 ----
+
+function renderHeader(summary) {
+  document.getElementById("meta").textContent =
+    `${summary.period.start.slice(0, 7)} – ${summary.period.end.slice(0, 7)} · 更新 ${formatTaipei(summary.generated_at).slice(5)}`;
+  const banners = document.getElementById("banners");
+  const ageHours = (Date.now() - new Date(summary.generated_at)) / 36e5;
+  if (ageHours > STALE_HOURS) {
+    banners.append(el("div", { class: "banner", text: `資料已 ${Math.round(ageHours)} 小時沒更新，請檢查 tracker workflow。` }));
+  }
+  if (summary.token_expiration) {
+    const daysLeft = Math.floor((new Date(summary.token_expiration.slice(0, 10)) - Date.now()) / 864e5);
+    if (daysLeft <= 30) banners.append(el("div", { class: "banner", text: `TRACKER_TOKEN 剩 ${daysLeft} 天到期。` }));
+  }
+}
+
+function quarterTargets(summary) {
+  const q = summary.quarter;
+  if (!q) return [];
+  return [...q.gates.map((t) => ({ t, required: true })), ...q.milestones.map((t) => ({ t, required: false }))];
+}
+
+function renderOverview(summary) {
+  const q = summary.quarter;
+  const all = quarterTargets(summary);
+  if (q) {
+    const done = Math.round((all.reduce((sum, x) => sum + targetRatio(x.t), 0) / Math.max(1, all.length)) * 100);
+    document.getElementById("ring").replaceChildren(ring(done, Math.round(q.fraction * 100)));
+    document.getElementById("quarter-title").textContent = `${q.id} · 第 ${q.week_number} 週`;
+    const count = (statuses) => all.filter((x) => statuses.includes(x.t.status)).length;
+    const chip = (tone, text, n) => el("span", { class: `chip ${tone}` }, [el("b", { text: n }), ` ${text}`]);
+    document.getElementById("counts").replaceChildren(
+      chip("good", "完成", count(["done"])),
+      chip("good", "正常", count(["on_track"])),
+      chip("critical", "落後", count(["behind", "off_track"])),
+      chip("", "未完成", count(["open", "unknown"])),
+    );
+    document.getElementById("must").replaceChildren(...all.filter((x) => x.required).map((x) => targetRow(x.t, true)));
+  } else {
+    document.getElementById("quarter-title").textContent = "今天不在任何季度內";
+  }
+
+  const tiles = Object.entries(summary.projects).filter(([, p]) => p.role !== "auxiliary").map(([key, p]) => {
+    const tile = numberTile(p.name, `https://github.com/${p.repo}`, p.merged, "merged",
+      [["審查中", p.open], ["review", p.reviews]], PROJECT_COLOR[key]);
+    if (p.role === "maintainer" || p.owner !== null) {
+      const listed = p.owner === true;
+      tile.append(el("div", { class: `status ${listed ? "good" : ""}`, title: p.goal, text: listed ? "已列入 owner" : p.owner === false ? "尚未列入 owner" : "owner 檔讀不到" }));
+    }
+    return tile;
+  });
+  document.getElementById("projects").replaceChildren(...tiles);
+
+  const items = [];
+  for (const p of Object.values(summary.projects)) {
+    const name = short(p.repo);
+    for (const w of p.waiting) items.push(el("li", {}, [link(`${name}#${w.number}`, w.url), ` ${w.kind === "review_request" ? "請你 review" : `${w.who} 等你回覆`}`]));
+    for (const i of p.stale_claims) items.push(el("li", {}, [link(`${name}#${i.number}`, i.url), ` 認領 ${i.days} 天沒 PR`]));
+    for (const r of p.pending_reviews) items.push(el("li", {}, [link(`${name}#${r.number}`, r.url), " 空白 approve 待確認"]));
+    for (const pr of p.unclassified || []) items.push(el("li", {}, [link(`${name}#${pr.number}`, pr.url), " 是否算 feature？"]));
+  }
+  document.getElementById("todo-count").textContent = items.length;
+  document.getElementById("todo").replaceChildren(...(items.length ? items : [el("li", { class: "empty", text: "沒有" })]));
+}
+
+// ---- PR ----
+
+function historySeries(summary, history, metric) {
+  const keys = Object.keys(PROJECT_COLOR).filter((k) => summary.projects[k]);
+  return keys.map((k) => ({ name: summary.projects[k].name, color: PROJECT_COLOR[k], values: history.map((row) => (row[k] ? row[k][metric] : 0)) }));
+}
+
+function fillTargets(id, rows) {
+  document.getElementById(id).replaceChildren(...(rows.length ? rows : [el("p", { class: "empty", text: "本季沒有這類目標" })]));
+}
+
+function renderPR(summary) {
+  const all = quarterTargets(summary);
+  fillTargets("targets-pr", all.filter((x) => PR_METRICS.includes(x.t.metric)).map((x) => targetRow(x.t, x.required)));
+
+  const monthly = (now, target) => (target === undefined ? `${now}` : `${now}/${target}`);
+  document.getElementById("pr-tiles").replaceChildren(...Object.entries(summary.projects).map(([key, p]) =>
+    numberTile(p.name, `https://github.com/${p.repo}/pulls?q=is%3Apr+author%3A${summary_user(summary)}`, p.merged, "merged",
+      [["審查中", p.open], ["本月", monthly(p.month.merged, p.month.targets.merged)]], PROJECT_COLOR[key])));
+
+  const router = summary.projects["llm-d-router"];
+  if (router && router.target_dirs) {
+    document.getElementById("dirs").replaceChildren(...Object.entries(router.target_dirs).map(([key, info]) => {
+      const open = router.prs.filter((pr) => pr.dirs.includes(key) && (pr.state === "OPEN" || pr.state === "DRAFT")).length;
+      return el("div", { class: "tile" }, [
+        el("div", { class: "name", text: `${key} · ${info.label}` }),
+        el("div", { class: "big" }, [el("strong", { text: info.code.length }), el("span", { text: " merged" })]),
+        el("div", { class: "smalls" }, [el("span", {}, ["進行中 ", el("b", { text: open })]), el("span", {}, ["只改文件 ", el("b", { text: info.docs.length })])]),
+      ]);
+    }));
+  }
+
+  const rows = Object.entries(summary.projects).flatMap(([key, p]) => p.prs.map((pr) => ({ ...pr, key, project: p.name })));
+  const filter = { project: "", state: "", dir: "" };
+  const stateText = { OPEN: "審查中", DRAFT: "draft", MERGED: "merged", CLOSED: "關閉" };
+  const draw = () => {
+    const shown = rows
+      .filter((pr) => !filter.project || pr.key === filter.project)
+      .filter((pr) => !filter.state || pr.state === filter.state)
+      .filter((pr) => !filter.dir || pr.dirs.includes(filter.dir) || pr.docs_dirs.includes(filter.dir))
+      .map((pr) => [pr.project, link(`#${pr.number}`, pr.url), pr.title, stateText[pr.state] || pr.state, (pr.merged || pr.created).slice(5),
+        pr.dirs.concat(pr.docs_dirs.map((d) => `${d} 文件`)).join(" ")]);
+    document.getElementById("prs").replaceChildren(
+      table([{ label: "專案" }, { label: "PR" }, { label: "標題" }, { label: "狀態" }, { label: "日期" }, { label: "候選" }], shown),
+      el("div", { class: "count", text: `${shown.length} 筆` }),
+    );
+  };
+  const projectOptions = [["", "全部專案"], ...Object.entries(summary.projects).map(([k, p]) => [k, p.name])];
+  document.getElementById("pr-filters").replaceChildren(
+    select("", projectOptions, (v) => { filter.project = v; draw(); }),
+    select("", [["", "全部狀態"], ["OPEN", "審查中"], ["DRAFT", "draft"], ["MERGED", "merged"], ["CLOSED", "關閉"]], (v) => { filter.state = v; draw(); }),
+    select("", [["", "全部候選"], ["A", "候選 A"], ["B", "候選 B"], ["C", "候選 C"]], (v) => { filter.dir = v; draw(); }),
+  );
+  draw();
+}
+
+function summary_user(summary) {
+  return (summary.week.issue_url || "").split("/")[3] || "vito-lin-dev";
+}
+
+// ---- Review ----
+
+function renderReview(summary) {
+  const all = quarterTargets(summary);
+  fillTargets("targets-review", all.filter((x) => x.t.metric === "reviews").map((x) => targetRow(x.t, x.required)));
+
+  const monthly = (now, target) => (target === undefined ? `${now}` : `${now}/${target}`);
+  document.getElementById("review-tiles").replaceChildren(...Object.entries(summary.projects).filter(([, p]) => p.role !== "auxiliary").map(([key, p]) =>
+    numberTile(p.name, `https://github.com/${p.repo}/pulls?q=is%3Apr+reviewed-by%3A${summary_user(summary)}`, p.reviews, "則",
+      [["本月", monthly(p.month.reviews, p.month.targets.reviews)], ["待確認", p.pending_reviews.length]], PROJECT_COLOR[key])));
+
+  const rows = Object.entries(summary.projects).flatMap(([key, p]) => p.review_list.map((r) => ({ ...r, key, project: p.name })));
+  const filter = { project: "", kind: "" };
+  const draw = () => {
+    const shown = rows
+      .filter((r) => !filter.project || r.key === filter.project)
+      .filter((r) => !filter.kind || (filter.kind === "pending") === r.pending)
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .map((r) => [r.project, link(`#${r.number}`, r.url), r.title, r.date.slice(5), r.pending ? "待確認" : "計入"]);
+    document.getElementById("reviews").replaceChildren(
+      shown.length ? table([{ label: "專案" }, { label: "PR" }, { label: "標題" }, { label: "日期" }, { label: "狀態" }], shown) : el("p", { class: "empty", text: "還沒有 review" }),
+      el("div", { class: "count", text: `${shown.length} 筆` }),
+    );
+  };
+  const projectOptions = [["", "全部專案"], ...Object.entries(summary.projects).map(([k, p]) => [k, p.name])];
+  document.getElementById("review-filters").replaceChildren(
+    select("", projectOptions, (v) => { filter.project = v; draw(); }),
+    select("", [["", "全部狀態"], ["counted", "計入"], ["pending", "待確認"]], (v) => { filter.kind = v; draw(); }),
+  );
+  draw();
 }
 
 // 折線圖：2px 線、終點標籤、圖例、十字準線加 tooltip。
@@ -378,134 +434,38 @@ document.addEventListener("pointerdown", (e) => {
   }
 });
 
-function renderTrends(summary, history) {
-  const keys = Object.keys(PROJECT_COLOR).filter((k) => summary.projects[k]);
-  const dates = history.map((row) => row.date);
-  const build = (metric) => keys.map((k) => ({
-    name: summary.projects[k].name,
-    color: PROJECT_COLOR[k],
-    values: history.map((row) => (row[k] ? row[k][metric] : 0)),
-  }));
-  lineChart(document.getElementById("chart-reviews"), "Review 累計", build("reviews"), dates);
-  lineChart(document.getElementById("chart-merged"), "Merged 累計", build("merged"), dates);
 
-  const headers = [{ label: "日期" }, ...keys.flatMap((k) => [
-    { label: `${summary.projects[k].name} merged`, num: true },
-    { label: `${summary.projects[k].name} review`, num: true },
-  ])];
-  const rows = [...history].reverse().map((row) => [row.date, ...keys.flatMap((k) => [row[k]?.merged ?? "", row[k]?.reviews ?? ""])]);
-  document.getElementById("history-table").replaceChildren(table(headers, rows));
-}
+// ---- 每週 ----
 
-function renderWeeks(weeks) {
-  const labels = weeks.map((w) => w.id);
-  barChart(document.getElementById("chart-completion"), "每週完成率", labels, weeks.map((w) => (w.completion === null ? null : Math.round(w.completion * 100))), (v) => `${v}%`);
-  barChart(document.getElementById("chart-hours"), "每週投入時數", labels, weeks.map((w) => w.hours), (v) => `${v} 小時`);
-  const rows = [...weeks].reverse().map((w) => [
-    `${w.id}${w.label ? `（${w.label}）` : ""}`,
-    `${w.done}/${w.total}`,
-    w.hours ?? "未填",
-    w.unfinished_manual.concat(w.auto.filter((i) => !i.ok).map((i) => i.text)).join("、") || "—",
-  ]);
+function renderWeek(summary, weeks) {
+  const w = summary.week;
+  document.getElementById("week-title").textContent = `${w.label || w.id} · ${w.start.slice(5)} – ${w.end.slice(5)}${w.reduced ? " · 降載" : ""}`;
+  const items = [
+    ...w.auto.map((i) => el("li", {}, [
+      el("span", { class: `mark ${i.ok ? "ok" : ""}`, text: i.ok ? "✓" : "○", "aria-label": i.ok ? "完成" : "未完成" }),
+      el("span", {}, [i.text, el("span", { class: "detail", text: ` ${i.note}` })]),
+    ])),
+    ...w.manual.map((text) => el("li", {}, [el("span", { class: "mark", text: "☐", "aria-label": "人工項目" }), el("span", { text })])),
+  ];
+  document.getElementById("week").replaceChildren(...(items.length ? items : [el("li", { class: "empty", text: "這週沒有排目標" })]));
+  document.getElementById("week-link").replaceChildren(...(w.issue_url ? [link("到週 Issue 勾選 ☐ 項目與填時數 →", w.issue_url)] : []));
+
+  const rows = [...weeks].reverse().map((x) => [x.label || x.id, `${x.done}/${x.total}`, x.hours ?? "–"]);
   document.getElementById("weeks-table").replaceChildren(
-    table([{ label: "週" }, { label: "完成", num: true }, { label: "時數", num: true }, { label: "未完成" }], rows)
+    rows.length ? table([{ label: "週" }, { label: "完成", num: true }, { label: "時數", num: true }], rows) : el("p", { class: "empty", text: "週一結算後出現" }),
   );
 }
 
-function renderTodo(summary) {
-  const items = [];
-  for (const p of Object.values(summary.projects)) {
-    const short = p.repo.split("/")[1];
-    for (const w of p.waiting) {
-      const what = w.kind === "review_request" ? "請你 review" : `${w.who} 留言等你回覆`;
-      items.push(el("li", {}, [link(`${short}#${w.number}`, w.url), ` ${w.title}：${what}（${w.since.slice(0, 10)}）`]));
-    }
-    for (const issue of p.stale_claims) {
-      items.push(el("li", {}, [link(`${short}#${issue.number}`, issue.url), ` 認領 ${issue.days} 天，還沒有 PR`]));
-    }
-    for (const r of p.pending_reviews) {
-      items.push(el("li", {}, [link(`${short}#${r.number}`, r.url), " 只有空白 approve，讀過 diff 的話在週 Issue 勾選"]));
-    }
-    for (const pr of p.unclassified || []) {
-      items.push(el("li", {}, [link(`${short}#${pr.number}`, pr.url), " 已 merge，確認是否算 important feature 後更新 plan.yaml"]));
-    }
+// 圖表要量容器寬度，所以只在分頁顯示時畫。
+function drawCharts(tab, summary, history, weeks) {
+  const dates = history.map((row) => row.date);
+  if (tab === "pr") lineChart(document.getElementById("chart-merged"), "Merged 累計", historySeries(summary, history, "merged"), dates);
+  if (tab === "review") lineChart(document.getElementById("chart-reviews"), "Review 累計", historySeries(summary, history, "reviews"), dates);
+  if (tab === "week") {
+    const labels = weeks.map((x) => x.label || x.id);
+    barChart(document.getElementById("chart-completion"), "完成率", labels, weeks.map((x) => (x.completion === null ? null : Math.round(x.completion * 100))), (v) => `${v}%`);
+    barChart(document.getElementById("chart-hours"), "投入時數", labels, weeks.map((x) => x.hours), (v) => `${v} 小時`);
   }
-  document.getElementById("todo").replaceChildren(...(items.length ? items : [el("li", { class: "empty", text: "目前沒有。" })]));
-}
-
-function renderDirs(summary) {
-  const router = summary.projects["llm-d-router"];
-  if (!router || !router.target_dirs) return;
-  const rows = Object.entries(router.target_dirs).map(([key, info]) => {
-    const inScope = router.prs.filter((pr) => pr.dirs.includes(key));
-    const open = inScope.filter((pr) => pr.state === "OPEN" || pr.state === "DRAFT");
-    return [
-      `${key}：${info.label}`,
-      info.code.length,
-      open.length,
-      info.code.map((n) => `#${n}`).join("、") || "—",
-      info.docs.map((n) => `#${n}`).join("、") || "—",
-    ];
-  });
-  document.getElementById("dirs").replaceChildren(table(
-    [{ label: "候選" }, { label: "merged", num: true }, { label: "進行中", num: true }, { label: "merged PR" }, { label: "只改文件" }],
-    rows,
-  ));
-}
-
-function renderPRs(summary) {
-  const all = Object.entries(summary.projects).flatMap(([key, p]) => p.prs.map((pr) => ({ ...pr, key, project: p.name, repo: p.repo })));
-  const filter = { project: "", state: "", dir: "" };
-  const stateText = { OPEN: "審查中", DRAFT: "draft", MERGED: "merged", CLOSED: "關閉" };
-
-  function draw() {
-    const rows = all
-      .filter((pr) => !filter.project || pr.key === filter.project)
-      .filter((pr) => !filter.state || pr.state === filter.state)
-      .filter((pr) => !filter.dir || pr.dirs.includes(filter.dir) || pr.docs_dirs.includes(filter.dir))
-      .map((pr) => [
-        pr.project,
-        link(`#${pr.number}`, pr.url),
-        pr.title,
-        stateText[pr.state] || pr.state,
-        pr.created,
-        pr.merged || "",
-        pr.dirs.concat(pr.docs_dirs.map((d) => `${d}（文件）`)).join("、"),
-      ]);
-    document.getElementById("prs").replaceChildren(
-      table([{ label: "專案" }, { label: "PR" }, { label: "標題" }, { label: "狀態" }, { label: "建立" }, { label: "merge" }, { label: "候選" }], rows),
-      el("div", { class: "count", text: `${rows.length} 筆` }),
-    );
-  }
-  const projectOptions = [["", "全部"], ...Object.entries(summary.projects).map(([k, p]) => [k, p.name])];
-  document.getElementById("pr-filters").replaceChildren(
-    select("專案", projectOptions, (v) => { filter.project = v; draw(); }),
-    select("狀態", [["", "全部"], ["OPEN", "審查中"], ["DRAFT", "draft"], ["MERGED", "merged"], ["CLOSED", "關閉"]], (v) => { filter.state = v; draw(); }),
-    select("llm-d-router 候選", [["", "全部"], ["A", "A"], ["B", "B"], ["C", "C"]], (v) => { filter.dir = v; draw(); }),
-  );
-  draw();
-}
-
-function renderReviews(summary) {
-  const all = Object.entries(summary.projects).flatMap(([key, p]) => p.review_list.map((r) => ({ ...r, key, project: p.name })));
-  const filter = { project: "", kind: "" };
-  function draw() {
-    const rows = all
-      .filter((r) => !filter.project || r.key === filter.project)
-      .filter((r) => !filter.kind || (filter.kind === "pending") === r.pending)
-      .sort((a, b) => b.date.localeCompare(a.date))
-      .map((r) => [r.project, link(`#${r.number}`, r.url), r.title, r.author || "", r.date, r.pending ? "待確認" : "計入"]);
-    document.getElementById("reviews").replaceChildren(
-      table([{ label: "專案" }, { label: "PR" }, { label: "標題" }, { label: "作者" }, { label: "日期" }, { label: "狀態" }], rows),
-      el("div", { class: "count", text: `${rows.length} 筆` }),
-    );
-  }
-  const projectOptions = [["", "全部"], ...Object.entries(summary.projects).map(([k, p]) => [k, p.name])];
-  document.getElementById("review-filters").replaceChildren(
-    select("專案", projectOptions, (v) => { filter.project = v; draw(); }),
-    select("狀態", [["", "全部"], ["counted", "計入"], ["pending", "待確認"]], (v) => { filter.kind = v; draw(); }),
-  );
-  draw();
 }
 
 async function main() {
@@ -515,27 +475,37 @@ async function main() {
     loadJSON("data/weeks.json", []),
   ]);
   if (!summary) {
-    document.getElementById("meta").textContent = "讀不到 data/summary.json，請先執行一次 tracker workflow。";
+    document.getElementById("meta").textContent = "讀不到資料，請先執行 tracker workflow。";
     return;
   }
   renderHeader(summary);
-  renderGoals(summary);
-  renderQuarter(summary);
-  renderWeek(summary);
-  renderTrends(summary, history);
-  renderWeeks(weeks);
-  let lastWidth = window.innerWidth;
-  let timer;
+  renderOverview(summary);
+  renderPR(summary);
+  renderReview(summary);
+  renderWeek(summary, weeks);
+
+  const tabs = ["overview", "pr", "review", "week"];
+  const current = () => (tabs.includes(location.hash.slice(1)) ? location.hash.slice(1) : "overview");
+  function show() {
+    const tab = current();
+    for (const name of tabs) document.getElementById(`tab-${name}`).hidden = name !== tab;
+    for (const button of document.querySelectorAll("#tabs button")) {
+      button.setAttribute("aria-current", button.dataset.tab === tab ? "page" : "false");
+    }
+    drawCharts(tab, summary, history, weeks);
+  }
+  for (const button of document.querySelectorAll("#tabs button")) {
+    button.addEventListener("click", () => { location.hash = button.dataset.tab; window.scrollTo(0, 0); });
+  }
+  window.addEventListener("hashchange", show);
+  let lastWidth = window.innerWidth, timer;
   window.addEventListener("resize", () => {
-    if (window.innerWidth === lastWidth) return; // 手機捲動時網址列伸縮只改高度
+    if (window.innerWidth === lastWidth) return;
     lastWidth = window.innerWidth;
     clearTimeout(timer);
-    timer = setTimeout(() => { renderTrends(summary, history); renderWeeks(weeks); }, 150);
+    timer = setTimeout(show, 150);
   });
-  renderTodo(summary);
-  renderDirs(summary);
-  renderPRs(summary);
-  renderReviews(summary);
+  show();
 }
 
 main();
