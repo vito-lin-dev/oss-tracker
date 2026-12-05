@@ -1,5 +1,957 @@
 [
   {
+    "date": "2026-11-01",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "vllm": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 5
+    },
+    "nvsentinel": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    }
+  },
+  {
+    "date": "2026-11-02",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "vllm": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 5
+    },
+    "nvsentinel": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    }
+  },
+  {
+    "date": "2026-11-03",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "vllm": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 5
+    },
+    "nvsentinel": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    }
+  },
+  {
+    "date": "2026-11-04",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "vllm": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 5
+    },
+    "nvsentinel": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    }
+  },
+  {
+    "date": "2026-11-05",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "vllm": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 5
+    },
+    "nvsentinel": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    }
+  },
+  {
+    "date": "2026-11-06",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "vllm": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 5
+    },
+    "nvsentinel": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    }
+  },
+  {
+    "date": "2026-11-07",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "vllm": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 5
+    },
+    "nvsentinel": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    }
+  },
+  {
+    "date": "2026-11-08",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "vllm": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 5
+    },
+    "nvsentinel": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    }
+  },
+  {
+    "date": "2026-11-09",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "vllm": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 5
+    },
+    "nvsentinel": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    }
+  },
+  {
+    "date": "2026-11-10",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "vllm": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 5
+    },
+    "nvsentinel": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    }
+  },
+  {
+    "date": "2026-11-11",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "vllm": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 5
+    },
+    "nvsentinel": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    }
+  },
+  {
+    "date": "2026-11-12",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "vllm": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 5
+    },
+    "nvsentinel": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    }
+  },
+  {
+    "date": "2026-11-13",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "vllm": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 5
+    },
+    "nvsentinel": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    }
+  },
+  {
+    "date": "2026-11-14",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 1
+    },
+    "vllm": {
+      "merged": 1,
+      "reviews": 0,
+      "open": 4
+    },
+    "nvsentinel": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    }
+  },
+  {
+    "date": "2026-11-15",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 1
+    },
+    "vllm": {
+      "merged": 1,
+      "reviews": 0,
+      "open": 4
+    },
+    "nvsentinel": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    }
+  },
+  {
+    "date": "2026-11-16",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 2
+    },
+    "vllm": {
+      "merged": 1,
+      "reviews": 0,
+      "open": 4
+    },
+    "nvsentinel": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 2
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    }
+  },
+  {
+    "date": "2026-11-17",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 1,
+      "reviews": 0,
+      "open": 1
+    },
+    "vllm": {
+      "merged": 1,
+      "reviews": 0,
+      "open": 4
+    },
+    "nvsentinel": {
+      "merged": 1,
+      "reviews": 0,
+      "open": 1
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    }
+  },
+  {
+    "date": "2026-11-18",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 1,
+      "reviews": 0,
+      "open": 2
+    },
+    "vllm": {
+      "merged": 1,
+      "reviews": 0,
+      "open": 4
+    },
+    "nvsentinel": {
+      "merged": 2,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    }
+  },
+  {
+    "date": "2026-11-19",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 1,
+      "reviews": 0,
+      "open": 2
+    },
+    "vllm": {
+      "merged": 1,
+      "reviews": 0,
+      "open": 5
+    },
+    "nvsentinel": {
+      "merged": 2,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    }
+  },
+  {
+    "date": "2026-11-20",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 2,
+      "reviews": 0,
+      "open": 1
+    },
+    "vllm": {
+      "merged": 1,
+      "reviews": 0,
+      "open": 5
+    },
+    "nvsentinel": {
+      "merged": 2,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    }
+  },
+  {
+    "date": "2026-11-21",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 2,
+      "reviews": 0,
+      "open": 1
+    },
+    "vllm": {
+      "merged": 1,
+      "reviews": 0,
+      "open": 5
+    },
+    "nvsentinel": {
+      "merged": 3,
+      "reviews": 0,
+      "open": 1
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    }
+  },
+  {
+    "date": "2026-11-22",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 2,
+      "reviews": 0,
+      "open": 2
+    },
+    "vllm": {
+      "merged": 1,
+      "reviews": 0,
+      "open": 5
+    },
+    "nvsentinel": {
+      "merged": 5,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    }
+  },
+  {
+    "date": "2026-11-23",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 3,
+      "reviews": 0,
+      "open": 1
+    },
+    "vllm": {
+      "merged": 1,
+      "reviews": 0,
+      "open": 5
+    },
+    "nvsentinel": {
+      "merged": 5,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    }
+  },
+  {
+    "date": "2026-11-24",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 3,
+      "reviews": 0,
+      "open": 1
+    },
+    "vllm": {
+      "merged": 1,
+      "reviews": 0,
+      "open": 5
+    },
+    "nvsentinel": {
+      "merged": 5,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 1
+    }
+  },
+  {
+    "date": "2026-11-25",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 3,
+      "reviews": 0,
+      "open": 2
+    },
+    "vllm": {
+      "merged": 1,
+      "reviews": 0,
+      "open": 5
+    },
+    "nvsentinel": {
+      "merged": 5,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 1
+    }
+  },
+  {
+    "date": "2026-11-26",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 5,
+      "reviews": 0,
+      "open": 0
+    },
+    "vllm": {
+      "merged": 1,
+      "reviews": 0,
+      "open": 5
+    },
+    "nvsentinel": {
+      "merged": 5,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 1
+    }
+  },
+  {
+    "date": "2026-11-27",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 5,
+      "reviews": 0,
+      "open": 0
+    },
+    "vllm": {
+      "merged": 1,
+      "reviews": 0,
+      "open": 5
+    },
+    "nvsentinel": {
+      "merged": 5,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 1
+    }
+  },
+  {
+    "date": "2026-11-28",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 5,
+      "reviews": 0,
+      "open": 0
+    },
+    "vllm": {
+      "merged": 1,
+      "reviews": 0,
+      "open": 5
+    },
+    "nvsentinel": {
+      "merged": 5,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 1
+    }
+  },
+  {
+    "date": "2026-11-29",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 5,
+      "reviews": 0,
+      "open": 1
+    },
+    "vllm": {
+      "merged": 1,
+      "reviews": 0,
+      "open": 6
+    },
+    "nvsentinel": {
+      "merged": 5,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 1
+    }
+  },
+  {
+    "date": "2026-11-30",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 6,
+      "reviews": 0,
+      "open": 1
+    },
+    "vllm": {
+      "merged": 1,
+      "reviews": 0,
+      "open": 6
+    },
+    "nvsentinel": {
+      "merged": 5,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 2
+    }
+  },
+  {
+    "date": "2026-12-01",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 6,
+      "reviews": 0,
+      "open": 1
+    },
+    "vllm": {
+      "merged": 1,
+      "reviews": 0,
+      "open": 6
+    },
+    "nvsentinel": {
+      "merged": 5,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 2
+    }
+  },
+  {
+    "date": "2026-12-02",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 6,
+      "reviews": 0,
+      "open": 1
+    },
+    "vllm": {
+      "merged": 1,
+      "reviews": 0,
+      "open": 6
+    },
+    "nvsentinel": {
+      "merged": 5,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 2
+    }
+  },
+  {
+    "date": "2026-12-03",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 6,
+      "reviews": 0,
+      "open": 1
+    },
+    "vllm": {
+      "merged": 1,
+      "reviews": 0,
+      "open": 6
+    },
+    "nvsentinel": {
+      "merged": 5,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 2
+    }
+  },
+  {
+    "date": "2026-12-04",
+    "lmcache": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 0
+    },
+    "llm-d-router": {
+      "merged": 7,
+      "reviews": 0,
+      "open": 0
+    },
+    "vllm": {
+      "merged": 1,
+      "reviews": 0,
+      "open": 6
+    },
+    "nvsentinel": {
+      "merged": 5,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 2
+    }
+  },
+  {
     "date": "2026-12-05",
     "lmcache": {
       "merged": 0,
