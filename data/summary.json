@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T01:12:37+00:00",
+  "generated_at": "2026-12-05T01:40:27+00:00",
   "today": "2026-12-05",
   "quarter": {
     "id": "Q1",
@@ -40,24 +40,26 @@
         "project": "llm-d-router",
         "metric": "merged_in_target",
         "label": "目標目錄內 merged PR 2 個",
-        "value": 0,
-        "detail": [],
+        "value": 3,
+        "detail": [
+          "C:4433",
+          "C:4335",
+          "C:4293"
+        ],
         "on_fail": null,
-        "start": 0,
+        "start": 3,
         "target": 2,
-        "expected": 0.1,
-        "status": "on_track"
+        "expected": 3.0,
+        "status": "done"
       },
       {
         "project": "llm-d-router",
         "metric": "prs_resolved",
         "label": "#4765 有結論",
-        "value": false,
-        "detail": [
-          4765
-        ],
+        "value": true,
+        "detail": [],
         "on_fail": null,
-        "status": "open"
+        "status": "done"
       },
       {
         "project": "vllm",
@@ -79,12 +81,14 @@
         "project": "vllm",
         "metric": "merged",
         "label": "vLLM merged 累計 4 個",
-        "value": 0,
-        "detail": [],
+        "value": 1,
+        "detail": [
+          63580
+        ],
         "on_fail": null,
-        "start": 0,
+        "start": 1,
         "target": 4,
-        "expected": 0.2,
+        "expected": 1.1,
         "status": "on_track"
       },
       {
@@ -111,8 +115,8 @@
     "auto": [
       {
         "text": "推進 llm-d-router #4765",
-        "ok": false,
-        "note": "找不到這個 PR"
+        "ok": true,
+        "note": "已merge"
       },
       {
         "text": "llm-d-router review 2 則",
@@ -150,6 +154,8 @@
       "waiting": [],
       "stale_claims": [],
       "issues_commented": 0,
+      "prs": [],
+      "review_list": [],
       "features": [],
       "unclassified": []
     },
@@ -158,14 +164,14 @@
       "repo": "llm-d/llm-d-router",
       "role": "maintainer",
       "goal": "CODEOWNERS 的一個目錄列入本人",
-      "merged": 0,
+      "merged": 7,
       "open": 0,
       "reviews": 0,
       "pending_reviews": [],
       "owner": false,
       "owner_hits": {},
       "month": {
-        "merged": 0,
+        "merged": 1,
         "reviews": 0,
         "targets": {
           "merged": 1,
@@ -175,20 +181,114 @@
       "waiting": [],
       "stale_claims": [],
       "issues_commented": 5,
+      "prs": [
+        {
+          "number": 4765,
+          "title": "fix(kvevents): pin known cache kinds on the cache_kind limiter",
+          "url": "https://github.com/llm-d/llm-d-router/pull/4765",
+          "state": "MERGED",
+          "created": "2026-11-30",
+          "merged": "2026-12-04",
+          "dirs": [
+            "B"
+          ],
+          "docs_dirs": []
+        },
+        {
+          "number": 4711,
+          "title": "fix(kvevents): bound the cache_kind metric label",
+          "url": "https://github.com/llm-d/llm-d-router/pull/4711",
+          "state": "MERGED",
+          "created": "2026-11-29",
+          "merged": "2026-11-30",
+          "dirs": [
+            "B"
+          ],
+          "docs_dirs": []
+        },
+        {
+          "number": 4565,
+          "title": "docs(runnable): fix leader election doc comments",
+          "url": "https://github.com/llm-d/llm-d-router/pull/4565",
+          "state": "MERGED",
+          "created": "2026-11-25",
+          "merged": "2026-11-26",
+          "dirs": [],
+          "docs_dirs": []
+        },
+        {
+          "number": 4433,
+          "title": "fix(latencyslo): require zero dispatched and running requests for the idle check",
+          "url": "https://github.com/llm-d/llm-d-router/pull/4433",
+          "state": "MERGED",
+          "created": "2026-11-22",
+          "merged": "2026-11-26",
+          "dirs": [
+            "C"
+          ],
+          "docs_dirs": []
+        },
+        {
+          "number": 4335,
+          "title": "fix(predictedlatency): skip predictions for never-scraped endpoints",
+          "url": "https://github.com/llm-d/llm-d-router/pull/4335",
+          "state": "MERGED",
+          "created": "2026-11-18",
+          "merged": "2026-11-23",
+          "dirs": [
+            "C"
+          ],
+          "docs_dirs": [
+            "A"
+          ]
+        },
+        {
+          "number": 4293,
+          "title": "fix(sloheadroomtier): ignore predictions for never-scraped endpoints",
+          "url": "https://github.com/llm-d/llm-d-router/pull/4293",
+          "state": "MERGED",
+          "created": "2026-11-16",
+          "merged": "2026-11-20",
+          "dirs": [
+            "C"
+          ],
+          "docs_dirs": []
+        },
+        {
+          "number": 4244,
+          "title": "docs(endpointattribute): recommend onMissing: Fail for load metrics",
+          "url": "https://github.com/llm-d/llm-d-router/pull/4244",
+          "state": "MERGED",
+          "created": "2026-11-14",
+          "merged": "2026-11-17",
+          "dirs": [],
+          "docs_dirs": []
+        }
+      ],
+      "review_list": [],
       "target_dirs": {
         "A": {
           "label": "datalayer 與 metrics",
           "code": [],
-          "docs": []
+          "docs": [
+            4335
+          ]
         },
         "B": {
           "label": "kvevents 與 prefix cache",
-          "code": [],
+          "code": [
+            4765,
+            4711
+          ],
           "docs": []
         },
         "C": {
           "label": "latency 與 SLO plugin",
-          "code": [],
+          "code": [
+            4433,
+            4335,
+            4293
+          ],
           "docs": []
         }
       }
@@ -198,8 +298,8 @@
       "repo": "vllm-project/vllm",
       "role": "depth",
       "goal": "Rust frontend 與 engine lifecycle 區域 owner 認得的貢獻者",
-      "merged": 0,
-      "open": 0,
+      "merged": 1,
+      "open": 6,
       "reviews": 0,
       "pending_reviews": [],
       "owner": null,
@@ -211,16 +311,108 @@
           "merged": 1
         }
       },
-      "waiting": [],
+      "waiting": [
+        {
+          "kind": "reply",
+          "number": 70611,
+          "title": "[Transformers backend] Migrate GLM-4.1V and GLM-OCR",
+          "url": "https://github.com/vllm-project/vllm/pull/70611",
+          "since": "2026-11-30T13:15:32Z",
+          "who": "hmellor"
+        }
+      ],
       "stale_claims": [],
-      "issues_commented": 6
+      "issues_commented": 6,
+      "prs": [
+        {
+          "number": 70611,
+          "title": "[Transformers backend] Migrate GLM-4.1V and GLM-OCR",
+          "url": "https://github.com/vllm-project/vllm/pull/70611",
+          "state": "OPEN",
+          "created": "2026-11-29",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        },
+        {
+          "number": 68709,
+          "title": "[Bugfix][Rust Frontend] Abort in-flight requests at the drain deadline",
+          "url": "https://github.com/vllm-project/vllm/pull/68709",
+          "state": "DRAFT",
+          "created": "2026-11-19",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        },
+        {
+          "number": 64995,
+          "title": "[Docs] Add drain shutdown section to Kubernetes deployment guide",
+          "url": "https://github.com/vllm-project/vllm/pull/64995",
+          "state": "OPEN",
+          "created": "2026-11-01",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        },
+        {
+          "number": 64991,
+          "title": "[Bugfix][Core] Abort requests still running at the --shutdown-timeout drain deadline",
+          "url": "https://github.com/vllm-project/vllm/pull/64991",
+          "state": "OPEN",
+          "created": "2026-11-01",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        },
+        {
+          "number": 64768,
+          "title": "[Bugfix][Rust Frontend] Fill files missing from a cached Hub snapshot instead of treating them as absent",
+          "url": "https://github.com/vllm-project/vllm/pull/64768",
+          "state": "OPEN",
+          "created": "2026-10-31",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        },
+        {
+          "number": 64069,
+          "title": "[Rust Frontend] Warn at startup when the auto tool parser cannot resolve for the model",
+          "url": "https://github.com/vllm-project/vllm/pull/64069",
+          "state": "OPEN",
+          "created": "2026-10-27",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        },
+        {
+          "number": 63649,
+          "title": "[Bugfix][Rust Frontend] Reject max_tokens greater than max_model_len in OpenAI routes like Python",
+          "url": "https://github.com/vllm-project/vllm/pull/63649",
+          "state": "CLOSED",
+          "created": "2026-10-26",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        },
+        {
+          "number": 63580,
+          "title": "[Bugfix][Rust Frontend] Return 400 instead of 500 when tool parsing is disabled",
+          "url": "https://github.com/vllm-project/vllm/pull/63580",
+          "state": "MERGED",
+          "created": "2026-10-25",
+          "merged": "2026-11-14",
+          "dirs": [],
+          "docs_dirs": []
+        }
+      ],
+      "review_list": []
     },
     "nvsentinel": {
       "name": "NVSentinel",
       "repo": "NVIDIA/NVSentinel",
       "role": "depth",
       "goal": "列入 OWNERS 或 OWNERS_ALIASES 的 reviewer",
-      "merged": 0,
+      "merged": 5,
       "open": 0,
       "reviews": 0,
       "pending_reviews": [],
@@ -235,7 +427,60 @@
       },
       "waiting": [],
       "stale_claims": [],
-      "issues_commented": 1
+      "issues_commented": 1,
+      "prs": [
+        {
+          "number": 2493,
+          "title": "fix(demos): stop step 3 early when the remediation already finished",
+          "url": "https://github.com/NVIDIA/NVSentinel/pull/2493",
+          "state": "MERGED",
+          "created": "2026-11-22",
+          "merged": "2026-11-22",
+          "dirs": [],
+          "docs_dirs": []
+        },
+        {
+          "number": 2492,
+          "title": "fix(demos): list column as a prerequisite and check it in the fault injection demo",
+          "url": "https://github.com/NVIDIA/NVSentinel/pull/2492",
+          "state": "MERGED",
+          "created": "2026-11-21",
+          "merged": "2026-11-21",
+          "dirs": [],
+          "docs_dirs": []
+        },
+        {
+          "number": 2491,
+          "title": "fix(demos): make the cleanup hint remove only the KIND node image",
+          "url": "https://github.com/NVIDIA/NVSentinel/pull/2491",
+          "state": "MERGED",
+          "created": "2026-11-21",
+          "merged": "2026-11-22",
+          "dirs": [],
+          "docs_dirs": []
+        },
+        {
+          "number": 2416,
+          "title": "docs(mongodb-store): document the GLIBC_TUNABLES workaround for kernel 6.19+",
+          "url": "https://github.com/NVIDIA/NVSentinel/pull/2416",
+          "state": "MERGED",
+          "created": "2026-11-16",
+          "merged": "2026-11-18",
+          "dirs": [],
+          "docs_dirs": []
+        },
+        {
+          "number": 2415,
+          "title": "fix(demos): show the helm error when a demo install fails",
+          "url": "https://github.com/NVIDIA/NVSentinel/pull/2415",
+          "state": "MERGED",
+          "created": "2026-11-16",
+          "merged": "2026-11-17",
+          "dirs": [],
+          "docs_dirs": []
+        }
+      ],
+      "review_list": []
     },
     "agent-router": {
       "name": "Agent Router",
@@ -243,7 +488,7 @@
       "role": "auxiliary",
       "goal": null,
       "merged": 0,
-      "open": 0,
+      "open": 2,
       "reviews": 0,
       "pending_reviews": [],
       "owner": null,
@@ -255,8 +500,31 @@
       },
       "waiting": [],
       "stale_claims": [],
-      "issues_commented": 1
+      "issues_commented": 1,
+      "prs": [
+        {
+          "number": 3142,
+          "title": "fix: honor InferencePool failureMode FailOpen when the endpoint picker is unavailable",
+          "url": "https://github.com/theagentrouter/agent-router/pull/3142",
+          "state": "OPEN",
+          "created": "2026-11-30",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        },
+        {
+          "number": 3080,
+          "title": "feat: add InferencePool annotation to enable HTTP/2 keepalive to the endpoint picker",
+          "url": "https://github.com/theagentrouter/agent-router/pull/3080",
+          "state": "OPEN",
+          "created": "2026-11-24",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        }
+      ],
+      "review_list": []
     }
   },
-  "token_expiration": null
+  "token_expiration": "2027-12-04 16:00:00 UTC"
 }

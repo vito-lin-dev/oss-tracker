@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T01:12:37+00:00",
+  "generated_at": "2026-12-05T01:40:27+00:00",
   "user": "vito-lin-dev",
   "projects": {
     "lmcache": {
@@ -21,7 +21,146 @@
     },
     "llm-d-router": {
       "repo": "llm-d/llm-d-router",
-      "authored_prs": [],
+      "authored_prs": [
+        {
+          "number": 4765,
+          "title": "fix(kvevents): pin known cache kinds on the cache_kind limiter",
+          "url": "https://github.com/llm-d/llm-d-router/pull/4765",
+          "state": "MERGED",
+          "is_draft": false,
+          "created_at": "2026-11-30T12:56:25Z",
+          "merged_at": "2026-12-03T19:46:10Z",
+          "closed_at": "2026-12-03T19:46:10Z",
+          "files": [
+            "pkg/kvevents/pool.go",
+            "pkg/kvevents/pool_test.go"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-11-30T12:55:20Z",
+          "others_last_at": "2026-12-03T19:24:06Z",
+          "others_last_login": "ahg-g"
+        },
+        {
+          "number": 4711,
+          "title": "fix(kvevents): bound the cache_kind metric label",
+          "url": "https://github.com/llm-d/llm-d-router/pull/4711",
+          "state": "MERGED",
+          "is_draft": false,
+          "created_at": "2026-11-29T02:56:19Z",
+          "merged_at": "2026-11-30T10:38:35Z",
+          "closed_at": "2026-11-30T10:38:35Z",
+          "files": [
+            "pkg/kvevents/pool.go",
+            "pkg/kvevents/pool_test.go"
+          ],
+          "closes_issues": [
+            4687
+          ],
+          "my_last_at": "2026-11-30T12:57:59Z",
+          "others_last_at": "2026-11-30T10:31:47Z",
+          "others_last_login": "vMaroon"
+        },
+        {
+          "number": 4565,
+          "title": "docs(runnable): fix leader election doc comments",
+          "url": "https://github.com/llm-d/llm-d-router/pull/4565",
+          "state": "MERGED",
+          "is_draft": false,
+          "created_at": "2026-11-25T12:45:15Z",
+          "merged_at": "2026-11-26T11:05:22Z",
+          "closed_at": "2026-11-26T11:05:22Z",
+          "files": [
+            "internal/runnable/leader_election.go"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-11-25T12:43:17Z",
+          "others_last_at": "2026-11-26T10:33:12Z",
+          "others_last_login": "ahg-g"
+        },
+        {
+          "number": 4433,
+          "title": "fix(latencyslo): require zero dispatched and running requests for the idle check",
+          "url": "https://github.com/llm-d/llm-d-router/pull/4433",
+          "state": "MERGED",
+          "is_draft": false,
+          "created_at": "2026-11-22T03:19:12Z",
+          "merged_at": "2026-11-26T10:24:05Z",
+          "closed_at": "2026-11-26T10:24:05Z",
+          "files": [
+            "pkg/epp/framework/plugins/requesthandling/admitter/latencyslo/README.md",
+            "pkg/epp/framework/plugins/requesthandling/admitter/latencyslo/plugin.go",
+            "pkg/epp/framework/plugins/requesthandling/admitter/latencyslo/plugin_test.go"
+          ],
+          "closes_issues": [
+            4246
+          ],
+          "my_last_at": "2026-11-25T11:51:54Z",
+          "others_last_at": "2026-11-26T10:09:02Z",
+          "others_last_login": "ahg-g"
+        },
+        {
+          "number": 4335,
+          "title": "fix(predictedlatency): skip predictions for never-scraped endpoints",
+          "url": "https://github.com/llm-d/llm-d-router/pull/4335",
+          "state": "MERGED",
+          "is_draft": false,
+          "created_at": "2026-11-18T13:15:55Z",
+          "merged_at": "2026-11-23T09:04:53Z",
+          "closed_at": "2026-11-23T09:04:53Z",
+          "files": [
+            "pkg/epp/framework/plugins/datalayer/attribute/latency/README.md",
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/predictedlatency/README.md",
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/predictedlatency/dataproducer_hooks.go",
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/predictedlatency/dataproducer_hooks_test.go",
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/predictedlatency/plugin_test.go",
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/predictedlatency/prediction.go"
+          ],
+          "closes_issues": [
+            4333
+          ],
+          "my_last_at": "2026-11-20T16:04:05Z",
+          "others_last_at": "2026-11-23T07:54:20Z",
+          "others_last_login": "ahg-g"
+        },
+        {
+          "number": 4293,
+          "title": "fix(sloheadroomtier): ignore predictions for never-scraped endpoints",
+          "url": "https://github.com/llm-d/llm-d-router/pull/4293",
+          "state": "MERGED",
+          "is_draft": false,
+          "created_at": "2026-11-16T14:16:39Z",
+          "merged_at": "2026-11-20T09:31:19Z",
+          "closed_at": "2026-11-20T09:31:19Z",
+          "files": [
+            "pkg/epp/framework/plugins/scheduling/filter/sloheadroomtier/README.md",
+            "pkg/epp/framework/plugins/scheduling/filter/sloheadroomtier/plugin.go",
+            "pkg/epp/framework/plugins/scheduling/filter/sloheadroomtier/plugin_test.go"
+          ],
+          "closes_issues": [
+            4286
+          ],
+          "my_last_at": "2026-11-18T04:03:29Z",
+          "others_last_at": "2026-11-20T09:04:23Z",
+          "others_last_login": "ahg-g"
+        },
+        {
+          "number": 4244,
+          "title": "docs(endpointattribute): recommend onMissing: Fail for load metrics",
+          "url": "https://github.com/llm-d/llm-d-router/pull/4244",
+          "state": "MERGED",
+          "is_draft": false,
+          "created_at": "2026-11-14T03:34:51Z",
+          "merged_at": "2026-11-17T12:29:38Z",
+          "closed_at": "2026-11-17T12:29:38Z",
+          "files": [
+            "pkg/epp/framework/plugins/scheduling/filter/endpointattribute/README.md"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-11-17T12:00:27Z",
+          "others_last_at": "2026-11-17T11:53:07Z",
+          "others_last_login": "elevran"
+        }
+      ],
       "reviewed_prs": [],
       "review_requests": [],
       "assigned_issues": [
@@ -67,8 +206,187 @@
     },
     "vllm": {
       "repo": "vllm-project/vllm",
-      "authored_prs": [],
-      "reviewed_prs": [],
+      "authored_prs": [
+        {
+          "number": 70611,
+          "title": "[Transformers backend] Migrate GLM-4.1V and GLM-OCR",
+          "url": "https://github.com/vllm-project/vllm/pull/70611",
+          "state": "OPEN",
+          "is_draft": false,
+          "created_at": "2026-11-29T09:53:43Z",
+          "merged_at": null,
+          "closed_at": null,
+          "files": [
+            "docs/design/mm_processing.md",
+            "docs/models/supported_models.md",
+            "examples/generate/multimodal/vision_language_offline.py",
+            "tests/models/registry.py",
+            "vllm/model_executor/models/glm4_1v.py",
+            "vllm/model_executor/models/glm_ocr.py",
+            "vllm/model_executor/models/registry.py"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-11-29T16:46:43Z",
+          "others_last_at": "2026-11-30T13:15:32Z",
+          "others_last_login": "hmellor"
+        },
+        {
+          "number": 68709,
+          "title": "[Bugfix][Rust Frontend] Abort in-flight requests at the drain deadline",
+          "url": "https://github.com/vllm-project/vllm/pull/68709",
+          "state": "OPEN",
+          "is_draft": true,
+          "created_at": "2026-11-19T14:06:33Z",
+          "merged_at": null,
+          "closed_at": null,
+          "files": [
+            "docs/deployment/k8s.md",
+            "rust/README.md",
+            "rust/src/cmd/src/cli.rs",
+            "rust/src/cmd/src/cli/tests.rs",
+            "rust/src/cmd/src/cli/timeouts.rs",
+            "rust/src/cmd/src/main.rs",
+            "rust/src/server/src/grpc/health.rs",
+            "rust/src/server/src/grpc/mod.rs",
+            "rust/src/server/src/grpc/tests.rs",
+            "rust/src/server/src/lib.rs",
+            "rust/src/server/src/render.rs",
+            "rust/src/server/src/serving.rs",
+            "rust/src/server/src/tls_tests.rs"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-11-19T11:00:52Z",
+          "others_last_at": null,
+          "others_last_login": null
+        },
+        {
+          "number": 64995,
+          "title": "[Docs] Add drain shutdown section to Kubernetes deployment guide",
+          "url": "https://github.com/vllm-project/vllm/pull/64995",
+          "state": "OPEN",
+          "is_draft": false,
+          "created_at": "2026-11-01T14:45:50Z",
+          "merged_at": null,
+          "closed_at": null,
+          "files": [
+            "docs/deployment/k8s.md"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-11-17T03:16:34Z",
+          "others_last_at": "2026-11-12T16:10:02Z",
+          "others_last_login": "EricYang801"
+        },
+        {
+          "number": 64991,
+          "title": "[Bugfix][Core] Abort requests still running at the --shutdown-timeout drain deadline",
+          "url": "https://github.com/vllm-project/vllm/pull/64991",
+          "state": "OPEN",
+          "is_draft": false,
+          "created_at": "2026-11-01T13:29:14Z",
+          "merged_at": null,
+          "closed_at": null,
+          "files": [
+            "tests/entrypoints/launchers/test_shutdown.py",
+            "vllm/entrypoints/launchers/launcher.py",
+            "vllm/v1/engine/core.py"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-11-25T16:14:42Z",
+          "others_last_at": "2026-11-16T15:04:26Z",
+          "others_last_login": "kliuae"
+        },
+        {
+          "number": 64768,
+          "title": "[Bugfix][Rust Frontend] Fill files missing from a cached Hub snapshot instead of treating them as absent",
+          "url": "https://github.com/vllm-project/vllm/pull/64768",
+          "state": "OPEN",
+          "is_draft": false,
+          "created_at": "2026-10-30T16:26:35Z",
+          "merged_at": null,
+          "closed_at": null,
+          "files": [
+            "rust/Cargo.lock",
+            "rust/src/text/Cargo.toml",
+            "rust/src/text/src/backend/hf/model_files.rs"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-11-28T11:09:20Z",
+          "others_last_at": null,
+          "others_last_login": null
+        },
+        {
+          "number": 64069,
+          "title": "[Rust Frontend] Warn at startup when the auto tool parser cannot resolve for the model",
+          "url": "https://github.com/vllm-project/vllm/pull/64069",
+          "state": "OPEN",
+          "is_draft": false,
+          "created_at": "2026-10-27T15:10:52Z",
+          "merged_at": null,
+          "closed_at": null,
+          "files": [
+            "rust/src/chat/src/output/default/parsers.rs"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-11-28T10:54:33Z",
+          "others_last_at": null,
+          "others_last_login": null
+        },
+        {
+          "number": 63649,
+          "title": "[Bugfix][Rust Frontend] Reject max_tokens greater than max_model_len in OpenAI routes like Python",
+          "url": "https://github.com/vllm-project/vllm/pull/63649",
+          "state": "CLOSED",
+          "is_draft": false,
+          "created_at": "2026-10-26T04:00:47Z",
+          "merged_at": null,
+          "closed_at": "2026-10-28T03:36:07Z",
+          "files": [
+            "rust/src/server/src/routes/openai/chat_completions.rs",
+            "rust/src/server/src/routes/openai/completions.rs",
+            "rust/src/server/src/routes/tests.rs"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-10-28T03:36:02Z",
+          "others_last_at": null,
+          "others_last_login": null
+        },
+        {
+          "number": 63580,
+          "title": "[Bugfix][Rust Frontend] Return 400 instead of 500 when tool parsing is disabled",
+          "url": "https://github.com/vllm-project/vllm/pull/63580",
+          "state": "MERGED",
+          "is_draft": false,
+          "created_at": "2026-10-25T13:49:23Z",
+          "merged_at": "2026-11-14T06:59:30Z",
+          "closed_at": "2026-11-14T06:59:30Z",
+          "files": [
+            "rust/src/chat/src/error.rs",
+            "rust/src/server/src/grpc/tests.rs",
+            "rust/src/server/src/routes/tests.rs"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-11-14T06:47:19Z",
+          "others_last_at": "2026-11-14T06:14:16Z",
+          "others_last_login": "BugenZhao"
+        }
+      ],
+      "reviewed_prs": [
+        {
+          "number": 59368,
+          "title": "[Bugfix][MRV2] Flush warmup cache before sampling FULL graph memory",
+          "url": "https://github.com/vllm-project/vllm/pull/59368",
+          "state": "OPEN",
+          "author": "drakosha",
+          "reviews": [
+            {
+              "state": "COMMENTED",
+              "submitted_at": "2026-10-24T13:01:10Z",
+              "has_body": true,
+              "inline_comments": 0
+            }
+          ]
+        }
+      ],
       "review_requests": [],
       "assigned_issues": [],
       "authored_issues": [
@@ -92,7 +410,110 @@
     },
     "nvsentinel": {
       "repo": "NVIDIA/NVSentinel",
-      "authored_prs": [],
+      "authored_prs": [
+        {
+          "number": 2493,
+          "title": "fix(demos): stop step 3 early when the remediation already finished",
+          "url": "https://github.com/NVIDIA/NVSentinel/pull/2493",
+          "state": "MERGED",
+          "is_draft": false,
+          "created_at": "2026-11-21T17:25:36Z",
+          "merged_at": "2026-11-22T13:13:53Z",
+          "closed_at": "2026-11-22T13:13:53Z",
+          "files": [
+            "demos/local-custom-remediation-demo/README.md",
+            "demos/local-custom-remediation-demo/scripts/02-trigger-pressure.sh",
+            "demos/local-custom-remediation-demo/scripts/03-watch-remediation.sh"
+          ],
+          "closes_issues": [
+            2490
+          ],
+          "my_last_at": "2026-11-22T12:28:23Z",
+          "others_last_at": "2026-11-22T13:13:41Z",
+          "others_last_login": "lalitadithya"
+        },
+        {
+          "number": 2492,
+          "title": "fix(demos): list column as a prerequisite and check it in the fault injection demo",
+          "url": "https://github.com/NVIDIA/NVSentinel/pull/2492",
+          "state": "MERGED",
+          "is_draft": false,
+          "created_at": "2026-11-21T13:15:09Z",
+          "merged_at": "2026-11-21T15:19:54Z",
+          "closed_at": "2026-11-21T15:19:54Z",
+          "files": [
+            "demos/local-custom-remediation-demo/README.md",
+            "demos/local-fault-injection-demo/README.md",
+            "demos/local-fault-injection-demo/scripts/00-setup.sh",
+            "demos/local-fault-injection-demo/scripts/03-watch-remediation.sh",
+            "demos/local-slinky-drain-demo/README.md"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-11-21T14:35:02Z",
+          "others_last_at": "2026-11-21T15:19:40Z",
+          "others_last_login": "lalitadithya"
+        },
+        {
+          "number": 2491,
+          "title": "fix(demos): make the cleanup hint remove only the KIND node image",
+          "url": "https://github.com/NVIDIA/NVSentinel/pull/2491",
+          "state": "MERGED",
+          "is_draft": false,
+          "created_at": "2026-11-21T12:53:52Z",
+          "merged_at": "2026-11-22T12:23:19Z",
+          "closed_at": "2026-11-22T12:23:19Z",
+          "files": [
+            "demos/local-custom-remediation-demo/scripts/99-cleanup.sh",
+            "demos/local-fault-injection-demo/scripts/99-cleanup.sh",
+            "demos/local-slinky-drain-demo/scripts/99-cleanup.sh"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-11-21T15:20:25Z",
+          "others_last_at": "2026-11-22T12:23:06Z",
+          "others_last_login": "lalitadithya"
+        },
+        {
+          "number": 2416,
+          "title": "docs(mongodb-store): document the GLIBC_TUNABLES workaround for kernel 6.19+",
+          "url": "https://github.com/NVIDIA/NVSentinel/pull/2416",
+          "state": "MERGED",
+          "is_draft": false,
+          "created_at": "2026-11-16T14:06:25Z",
+          "merged_at": "2026-11-18T09:59:15Z",
+          "closed_at": "2026-11-18T09:59:15Z",
+          "files": [
+            "docs/configuration/mongodb-store.md"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-11-18T09:09:56Z",
+          "others_last_at": "2026-11-18T09:15:31Z",
+          "others_last_login": "lalitadithya"
+        },
+        {
+          "number": 2415,
+          "title": "fix(demos): show the helm error when a demo install fails",
+          "url": "https://github.com/NVIDIA/NVSentinel/pull/2415",
+          "state": "MERGED",
+          "is_draft": false,
+          "created_at": "2026-11-16T12:42:06Z",
+          "merged_at": "2026-11-16T17:26:14Z",
+          "closed_at": "2026-11-16T17:26:14Z",
+          "files": [
+            "demos/local-custom-remediation-demo/scripts/00-setup.sh",
+            "demos/local-custom-remediation-demo/scripts/common.sh",
+            "demos/local-fault-injection-demo/scripts/00-setup.sh",
+            "demos/local-fault-injection-demo/scripts/common.sh",
+            "demos/local-slinky-drain-demo/scripts/00-setup.sh",
+            "demos/local-slinky-drain-demo/scripts/common.sh"
+          ],
+          "closes_issues": [
+            2411
+          ],
+          "my_last_at": "2026-11-16T15:51:38Z",
+          "others_last_at": "2026-11-16T17:25:58Z",
+          "others_last_login": "lalitadithya"
+        }
+      ],
       "reviewed_prs": [],
       "review_requests": [],
       "assigned_issues": [],
@@ -131,7 +552,61 @@
     },
     "agent-router": {
       "repo": "theagentrouter/agent-router",
-      "authored_prs": [],
+      "authored_prs": [
+        {
+          "number": 3142,
+          "title": "fix: honor InferencePool failureMode FailOpen when the endpoint picker is unavailable",
+          "url": "https://github.com/theagentrouter/agent-router/pull/3142",
+          "state": "OPEN",
+          "is_draft": false,
+          "created_at": "2026-11-30T12:54:27Z",
+          "merged_at": null,
+          "closed_at": null,
+          "files": [
+            "internal/controller/controller.go",
+            "internal/controller/inference_pool.go",
+            "internal/controller/inference_pool_test.go",
+            "internal/extensionserver/inferencepool.go",
+            "internal/extensionserver/inferencepool_test.go",
+            "internal/extensionserver/post_cluster_modify.go",
+            "internal/inferencepool/inferencepool.go",
+            "internal/inferencepool/inferencepool_test.go",
+            "internal/internalapi/internalapi.go",
+            "site/docs/capabilities/inference/httproute-inferencepool.md",
+            "tests/e2e-inference-extension/inference_pool_failopen_test.go"
+          ],
+          "closes_issues": [
+            2502
+          ],
+          "my_last_at": "2026-12-04T15:07:36Z",
+          "others_last_at": "2026-12-01T14:18:47Z",
+          "others_last_login": "nacx"
+        },
+        {
+          "number": 3080,
+          "title": "feat: add InferencePool annotation to enable HTTP/2 keepalive to the endpoint picker",
+          "url": "https://github.com/theagentrouter/agent-router/pull/3080",
+          "state": "OPEN",
+          "is_draft": false,
+          "created_at": "2026-11-24T14:41:27Z",
+          "merged_at": null,
+          "closed_at": null,
+          "files": [
+            "internal/extensionserver/extensionserver_test.go",
+            "internal/extensionserver/inferencepool.go",
+            "internal/extensionserver/inferencepool_test.go",
+            "internal/extensionserver/post_cluster_modify.go",
+            "site/docs/capabilities/inference/aigatewayroute-inferencepool.md",
+            "site/docs/capabilities/inference/httproute-inferencepool.md"
+          ],
+          "closes_issues": [
+            3079
+          ],
+          "my_last_at": "2026-12-01T05:04:37Z",
+          "others_last_at": "2026-12-01T01:06:02Z",
+          "others_last_login": "ericmariasis"
+        }
+      ],
       "reviewed_prs": [],
       "review_requests": [],
       "assigned_issues": [],
@@ -151,20 +626,237 @@
   "extra_repos": [
     {
       "repo": "NVIDIA/cuda-rust",
-      "authored_prs": []
+      "authored_prs": [
+        {
+          "number": 75,
+          "title": "fix(docs): improve clang/bindgen installation troubleshooting ",
+          "url": "https://github.com/NVIDIA/cuda-rust/pull/75",
+          "state": "MERGED",
+          "is_draft": false,
+          "created_at": "2026-05-21T07:07:51Z",
+          "merged_at": "2026-06-04T10:49:35Z",
+          "closed_at": "2026-06-04T10:49:35Z",
+          "files": [
+            "cuda-oxide-book/getting-started/installation.md"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-06-04T10:47:03Z",
+          "others_last_at": "2026-06-04T10:49:15Z",
+          "others_last_login": "nihalpasham"
+        },
+        {
+          "number": 74,
+          "title": "fix(docs): improve clang/bindgen installation troubleshooting",
+          "url": "https://github.com/NVIDIA/cuda-rust/pull/74",
+          "state": "CLOSED",
+          "is_draft": false,
+          "created_at": "2026-05-21T07:01:14Z",
+          "merged_at": null,
+          "closed_at": "2026-05-21T07:07:28Z",
+          "files": [
+            "cuda-oxide-book/getting-started/installation.md"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-05-21T06:52:25Z",
+          "others_last_at": null,
+          "others_last_login": null
+        },
+        {
+          "number": 73,
+          "title": "fix(docs): clarify that installation requires nightly toolchain",
+          "url": "https://github.com/NVIDIA/cuda-rust/pull/73",
+          "state": "MERGED",
+          "is_draft": false,
+          "created_at": "2026-05-21T05:59:22Z",
+          "merged_at": "2026-06-04T10:42:29Z",
+          "closed_at": "2026-06-04T10:42:29Z",
+          "files": [
+            "README.md",
+            "crates/cargo-oxide/README.md",
+            "cuda-oxide-book/appendix/building-from-source.md",
+            "cuda-oxide-book/getting-started/hello-gpu.md",
+            "cuda-oxide-book/getting-started/installation.md"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-06-04T10:35:00Z",
+          "others_last_at": "2026-06-04T10:42:34Z",
+          "others_last_login": "nihalpasham"
+        },
+        {
+          "number": 38,
+          "title": "docs: add LLVM 21 installation guide in Debian/Ubuntu system because default package repositories do not contain LLVM 21",
+          "url": "https://github.com/NVIDIA/cuda-rust/pull/38",
+          "state": "MERGED",
+          "is_draft": false,
+          "created_at": "2026-05-11T14:40:12Z",
+          "merged_at": "2026-05-13T08:07:38Z",
+          "closed_at": "2026-05-13T08:07:38Z",
+          "files": [
+            "README.md",
+            "cuda-oxide-book/appendix/building-from-source.md",
+            "cuda-oxide-book/getting-started/installation.md"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-05-13T08:05:42Z",
+          "others_last_at": "2026-05-13T08:07:28Z",
+          "others_last_login": "nihalpasham"
+        },
+        {
+          "number": 37,
+          "title": "docs: add LLVM 21 installation guide for some case ",
+          "url": "https://github.com/NVIDIA/cuda-rust/pull/37",
+          "state": "CLOSED",
+          "is_draft": false,
+          "created_at": "2026-05-11T14:15:31Z",
+          "merged_at": null,
+          "closed_at": "2026-05-11T14:21:05Z",
+          "files": [
+            "README.md",
+            "cuda-oxide-book/appendix/building-from-source.md",
+            "cuda-oxide-book/getting-started/installation.md"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-05-11T14:20:45Z",
+          "others_last_at": null,
+          "others_last_login": null
+        }
+      ]
     },
     {
       "repo": "flashinfer-ai/flashinfer",
-      "authored_prs": []
+      "authored_prs": [
+        {
+          "number": 9490,
+          "title": "fix(sparse-mla): honor return_lse=False on the prepared extend path",
+          "url": "https://github.com/flashinfer-ai/flashinfer/pull/9490",
+          "state": "OPEN",
+          "is_draft": false,
+          "created_at": "2026-11-14T15:17:04Z",
+          "merged_at": null,
+          "closed_at": null,
+          "files": [
+            "flashinfer/experimental/b12x/attention/sparse_mla/_preparation.py",
+            "tests/experimental/b12x/attention/test_sparse_mla.py"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-11-25T00:53:50Z",
+          "others_last_at": null,
+          "others_last_login": null
+        }
+      ]
     },
     {
       "repo": "apache/spark",
-      "authored_prs": []
+      "authored_prs": [
+        {
+          "number": 59377,
+          "title": "[SPARK-60173][PYTHON][TEST] Replace type: ignore[union-attr] in pyspark.ml",
+          "url": "https://github.com/apache/spark/pull/59377",
+          "state": "CLOSED",
+          "is_draft": false,
+          "created_at": "2026-10-11T08:34:03Z",
+          "merged_at": null,
+          "closed_at": "2026-10-20T08:35:01Z",
+          "files": [
+            "python/pyspark/ml/connect/base.py",
+            "python/pyspark/ml/connect/io_utils.py",
+            "python/pyspark/ml/connect/tuning.py",
+            "python/pyspark/ml/torch/torch_run_process_wrapper.py",
+            "python/pyspark/ml/wrapper.py"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-10-11T13:14:48Z",
+          "others_last_at": "2026-10-20T08:35:20Z",
+          "others_last_login": "zhengruifeng"
+        },
+        {
+          "number": 59352,
+          "title": "[SPARK-60149][PYTHON][TESTS] Add tests for ErrorClassesReader lookup errors and breaking_change_info fallback",
+          "url": "https://github.com/apache/spark/pull/59352",
+          "state": "CLOSED",
+          "is_draft": false,
+          "created_at": "2026-10-11T05:54:51Z",
+          "merged_at": null,
+          "closed_at": "2026-10-27T00:19:12Z",
+          "files": [
+            "python/pyspark/errors/tests/test_errors.py"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-10-11T06:58:49Z",
+          "others_last_at": "2026-10-27T00:20:08Z",
+          "others_last_login": "gaogaotiantian"
+        }
+      ]
     },
     {
       "repo": "NVlabs/cutile-rs",
-      "authored_prs": []
+      "authored_prs": [
+        {
+          "number": 150,
+          "title": "fix: change the improper import of cutile/cuda_async and cutile/cuda",
+          "url": "https://github.com/NVlabs/cutile-rs/pull/150",
+          "state": "CLOSED",
+          "is_draft": false,
+          "created_at": "2026-05-22T09:05:59Z",
+          "merged_at": null,
+          "closed_at": "2026-09-03T18:48:52Z",
+          "files": [
+            "cutile-book/tutorials/01-hello-world.md",
+            "cutile-book/tutorials/02-vector-addition.md",
+            "cutile-book/tutorials/03-saxpy.md",
+            "cutile-book/tutorials/04-matrix-multiplication.md",
+            "cutile-book/tutorials/05-fused-softmax.md",
+            "cutile-book/tutorials/06-flash-attention.md",
+            "cutile-book/tutorials/07-intro-to-async.md",
+            "cutile-book/tutorials/08-data-parallel-mlp.md",
+            "cutile-examples/examples/async_add.rs",
+            "cutile-examples/examples/async_and_then_example.rs",
+            "cutile-examples/examples/async_device_op_example.rs",
+            "cutile-examples/examples/async_gemm.rs",
+            "cutile-examples/examples/async_mlp_fused.rs",
+            "cutile-examples/examples/async_saxpy.rs",
+            "cutile-examples/examples/async_saxpy_unsafe.rs",
+            "cutile-examples/examples/batch_matmul.rs",
+            "cutile-examples/examples/book_examples.rs",
+            "cutile-examples/examples/cuda_graphs.rs",
+            "cutile-examples/examples/cuda_graphs_deviceop.rs",
+            "cutile-examples/examples/cudarc_interop.rs",
+            "cutile-examples/examples/dropout.rs",
+            "cutile-examples/examples/flash_attention.rs",
+            "cutile-examples/examples/flash_attention_causal.rs",
+            "cutile-examples/examples/gemm.rs",
+            "cutile-examples/examples/gemm_static.rs",
+            "cutile-examples/examples/hello_world.rs",
+            "cutile-examples/examples/interop.rs",
+            "cutile-examples/examples/rms_norm.rs",
+            "cutile-examples/examples/tensor_permute.rs"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-05-22T09:07:14Z",
+          "others_last_at": "2026-09-03T18:48:51Z",
+          "others_last_login": "elibol"
+        },
+        {
+          "number": 149,
+          "title": "fix tutorial imports and resolve type mismatches in examples",
+          "url": "https://github.com/NVlabs/cutile-rs/pull/149",
+          "state": "CLOSED",
+          "is_draft": false,
+          "created_at": "2026-05-22T07:22:34Z",
+          "merged_at": null,
+          "closed_at": "2026-09-03T18:48:50Z",
+          "files": [
+            "cutile-book/tutorials/04-matrix-multiplication.md",
+            "cutile-book/tutorials/05-fused-softmax.md",
+            "cutile-book/tutorials/09-pointer-addition.md"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-05-23T10:11:10Z",
+          "others_last_at": "2026-09-03T18:48:49Z",
+          "others_last_login": "elibol"
+        }
+      ]
     }
   ],
-  "token_expiration": null
+  "token_expiration": "2027-12-04 16:00:00 UTC"
 }
