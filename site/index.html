@@ -24,13 +24,29 @@
     <section>
       <h2 id="quarter-title">本季</h2>
       <p class="note" id="quarter-note"></p>
-      <div class="legend-line">
-        <span class="key"><b style="--c: var(--good)"></b>達標或完成</span>
-        <span class="key"><b style="--c: var(--warning)"></b>稍落後</span>
-        <span class="key"><b style="--c: var(--critical)"></b>落後</span>
-        <span class="key"><i style="--c: var(--text); width: 2px; height: 12px"></i>照時間比例現在應到的位置</span>
-      </div>
-      <div class="targets" id="targets"></div>
+      <div class="hero" id="hero"></div>
+      <p class="note" id="hero-note"></p>
+    </section>
+
+    <section>
+      <h2>PR 目標（本季）</h2>
+      <p class="note">我送出的 PR。數字是累計值，含計畫開始前已 merge 的。</p>
+      <div class="targets" id="targets-pr"></div>
+      <h3 class="sub-h">各專案 PR 數</h3>
+      <div class="table-wrap" id="pr-numbers"></div>
+    </section>
+
+    <section>
+      <h2>Review 目標（本季）</h2>
+      <p class="note" id="review-note"></p>
+      <div class="targets" id="targets-review"></div>
+      <h3 class="sub-h">各專案 review 數</h3>
+      <div class="table-wrap" id="review-numbers"></div>
+    </section>
+
+    <section id="other-section">
+      <h2>其他目標（本季）</h2>
+      <div class="targets" id="targets-other"></div>
     </section>
 
     <section>
@@ -76,13 +92,13 @@
     </section>
 
     <section>
-      <h2>PR</h2>
+      <h2>PR 清單</h2>
       <div class="filters" id="pr-filters"></div>
       <div class="table-wrap" id="prs"></div>
     </section>
 
     <section>
-      <h2>Review</h2>
+      <h2>Review 清單</h2>
       <p class="note">只有空白 approve 的 review 是「待確認」：在週 Issue 勾選讀過 diff 後才計入。</p>
       <div class="filters" id="review-filters"></div>
       <div class="table-wrap" id="reviews"></div>

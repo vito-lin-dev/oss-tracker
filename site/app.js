@@ -11,7 +11,7 @@ const PROJECT_COLOR = {
   nvsentinel: "var(--series-4)",
 };
 const STATUS = {
-  on_track: { text: "達標", tone: "good" },
+  on_track: { text: "進度正常", tone: "good" },
   done: { text: "完成", tone: "good" },
   behind: { text: "稍落後", tone: "warning" },
   off_track: { text: "落後", tone: "critical" },
@@ -129,44 +129,95 @@ function renderGoals(summary) {
   document.getElementById("goals").replaceChildren(...tiles);
 }
 
-function renderQuarter(summary) {
-  const q = summary.quarter;
-  const box = document.getElementById("targets");
-  if (!q) {
-    document.getElementById("quarter-title").textContent = "本季";
-    box.replaceChildren(el("p", { class: "empty", text: "今天不在任何季度內，請在 plan.yaml 加上季度。" }));
-    return;
-  }
-  document.getElementById("quarter-title").textContent = `${q.id}（${q.start} 至 ${q.end}）· 第 ${q.week_number} 週`;
-  let note = `季度已過 ${Math.round(q.fraction * 100)}%，降載週以半週計。關卡未通過時要依計畫調整下一季。`;
-  if (q.is_last_day) note += q.gates_passed ? " 季末判定：通過。" : " 季末判定：未通過。";
-  document.getElementById("quarter-note").textContent = note;
+// 目標分三組：PR、Review、其他。每一列都用同一種寫法：現在 / 目標、達成率、一句白話說明。
+const PR_METRICS = ["merged", "merged_in_target", "features", "prs_resolved"];
+const UNIT = { merged: "個", merged_in_target: "個", features: "個", reviews: "則" };
 
-  const rows = [];
-  for (const [kind, targets] of [["關卡", q.gates], ["里程碑", q.milestones]]) {
-    for (const t of targets) {
-      const label = el("div", { class: "label" }, [el("span", { class: "kind", text: kind }), t.label]);
-      const children = [label];
-      if ("target" in t) {
-        children.push(el("div", { class: "value", text: `${t.value} / ${t.target}` }), statusBadge(t.status));
-        const tone = (STATUS[t.status] || {}).tone || "";
-        const fill = el("div", { class: "fill", style: `width:${Math.min(100, (t.value / t.target) * 100)}%; background: var(--${tone || "neutral"})` });
-        const expected = el("div", { class: "expected", title: `應到 ${t.expected}`, style: `left: calc(${Math.min(100, (t.expected / t.target) * 100)}% - 1px)` });
-        children.push(el("div", { class: "meter", role: "img", "aria-label": `${t.value} / ${t.target}，應到 ${t.expected}` }, [fill, expected]));
-      } else {
-        const text = t.value === true ? "是" : t.value === false ? "否" : "—";
-        children.push(el("div", { class: "value", text }), statusBadge(t.status));
-        if (t.value === false && t.detail.length) {
-          children.push(el("div", { class: "detail", text: `尚未有結論：${t.detail.map((n) => `#${n}`).join("、")}` }));
-        }
-      }
-      if (t.on_fail && t.status !== "done") {
-        children.push(el("div", { class: "detail", text: `未通過時：${t.on_fail}` }));
-      }
-      rows.push(el("div", { class: "target" }, children));
+function targetRatio(t) {
+  if ("target" in t) return Math.min(1, t.value / t.target);
+  return t.value === true ? 1 : 0;
+}
+
+function targetRow(t, required) {
+  const tone = (STATUS[t.status] || {}).tone || "";
+  const percent = Math.round(targetRatio(t) * 100);
+  const head = el("div", { class: "label" }, [t.label, required ? el("span", { class: "badge", text: "必達" }) : null]);
+  const children = [head];
+  if ("target" in t) {
+    const unit = UNIT[t.metric] || "";
+    const should = Math.min(t.target, Math.floor(t.expected));
+    children.push(el("div", { class: "value" }, [el("strong", { text: `${t.value} / ${t.target}` }), ` ${unit}　${percent}%`]), statusBadge(t.status));
+    children.push(el("div", { class: "meter", role: "img", "aria-label": `${t.value} / ${t.target}` }, [
+      el("div", { class: "fill", style: `width:${percent}%; background: var(--${tone || "neutral"})` }),
+      el("div", { class: "expected", style: `left: calc(${Math.min(100, (t.expected / t.target) * 100)}% - 1px)` }),
+    ]));
+    let words;
+    if (t.value >= t.target) words = "已達成本季目標。";
+    else if (t.value >= should) words = `照時間進度現在應該有 ${should} ${unit}，目前沒有落後。季末前還要 ${t.target - t.value} ${unit}。`;
+    else words = `照時間進度現在應該有 ${should} ${unit}，還差 ${should - t.value} ${unit}。季末前總共還要 ${t.target - t.value} ${unit}。`;
+    children.push(el("div", { class: "detail", text: words }));
+  } else {
+    const text = t.value === true ? "已完成" : t.value === false ? "還沒完成" : "無法判定";
+    children.push(el("div", { class: "value" }, [el("strong", { text })]), statusBadge(t.status));
+    if (t.value === false && t.detail.length) {
+      children.push(el("div", { class: "detail", text: `還沒有結論的 PR：${t.detail.map((n) => `#${n}`).join("、")}` }));
     }
   }
-  box.replaceChildren(...rows);
+  if (required && t.on_fail && t.status !== "done") {
+    children.push(el("div", { class: "detail", text: `季末沒達成的話：${t.on_fail}` }));
+  }
+  return el("div", { class: "target" }, children);
+}
+
+function renderQuarter(summary) {
+  const q = summary.quarter;
+  if (!q) {
+    document.getElementById("quarter-title").textContent = "本季";
+    document.getElementById("hero").replaceChildren(el("p", { class: "empty", text: "今天不在任何季度內，請在 plan.yaml 加上季度。" }));
+    return;
+  }
+  const all = [...q.gates.map((t) => ({ t, required: true })), ...q.milestones.map((t) => ({ t, required: false }))];
+  document.getElementById("quarter-title").textContent = `本季達成率 · ${q.id} 第 ${q.week_number} 週`;
+  document.getElementById("quarter-note").textContent = `${q.start} 至 ${q.end}`;
+
+  // 總達成率 = 每個目標的完成比例取平均；和「時間過了多少」放在一起比。
+  const done = Math.round((all.reduce((sum, x) => sum + targetRatio(x.t), 0) / Math.max(1, all.length)) * 100);
+  const time = Math.round(q.fraction * 100);
+  const bar = (label, percent, color) => el("div", { class: "hero-row" }, [
+    el("div", { class: "hero-label", text: label }),
+    el("div", { class: "hero-number", text: `${percent}%` }),
+    el("div", { class: "meter" }, [el("div", { class: "fill", style: `width:${percent}%; background:${color}` })]),
+  ]);
+  document.getElementById("hero").replaceChildren(
+    bar("目標完成", done, "var(--series-1)"),
+    bar("時間已過", time, "var(--neutral)"),
+  );
+  const count = (statuses) => all.filter((x) => statuses.includes(x.t.status)).length;
+  const verdict = done >= time ? "完成比例跟得上時間。" : `完成比例比時間少 ${time - done} 個百分點。`;
+  let note = `${verdict}共 ${all.length} 項目標：已完成 ${count(["done"])} 項、進度正常 ${count(["on_track"])} 項、落後 ${count(["behind", "off_track"])} 項、還沒完成 ${count(["open", "unknown"])} 項。進度條上的黑線是照時間比例現在應該到的位置。`;
+  if (q.is_last_day) note += q.gates_passed ? " 季末判定：必達項目全部通過。" : " 季末判定：必達項目沒有全部通過。";
+  document.getElementById("hero-note").textContent = note;
+
+  const rows = (filter) => all.filter((x) => filter(x.t)).map((x) => targetRow(x.t, x.required));
+  const fill = (id, items) => document.getElementById(id).replaceChildren(...(items.length ? items : [el("p", { class: "empty", text: "本季沒有這一類的目標。" })]));
+  fill("targets-pr", rows((t) => PR_METRICS.includes(t.metric)));
+  fill("targets-review", rows((t) => t.metric === "reviews"));
+  const other = rows((t) => !PR_METRICS.includes(t.metric) && t.metric !== "reviews");
+  document.getElementById("other-section").hidden = other.length === 0;
+  fill("targets-other", other);
+
+  document.getElementById("review-note").textContent =
+    `我對別人 PR 做的 review，從 ${summary.period.start} 起算。有留下具體意見才算；只按 approve 的要在週 Issue 確認讀過 diff。`;
+  const projects = Object.values(summary.projects);
+  const monthly = (now, target) => (target === undefined ? `${now}` : `${now} / ${target}`);
+  document.getElementById("pr-numbers").replaceChildren(table(
+    [{ label: "專案" }, { label: "已 merge", num: true }, { label: "審查中", num: true }, { label: "本月 merge / 目標", num: true }],
+    projects.map((p) => [p.name, p.merged, p.open, monthly(p.month.merged, p.month.targets.merged)]),
+  ));
+  document.getElementById("review-numbers").replaceChildren(table(
+    [{ label: "專案" }, { label: "累計", num: true }, { label: "待確認", num: true }, { label: "本月 / 目標", num: true }],
+    projects.map((p) => [p.name, p.reviews, p.pending_reviews.length, monthly(p.month.reviews, p.month.targets.reviews)]),
+  ));
 }
 
 function renderWeek(summary) {
