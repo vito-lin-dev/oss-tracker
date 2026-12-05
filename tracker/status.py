@@ -1,6 +1,6 @@
 """把指標對照 plan.yaml：季度關卡、pace、紅黃綠、週目標判定。
 
-輸出 data/summary.json，README、網頁、週 Issue 都只讀這份結果。
+輸出 data/summary.json，網頁與週 Issue 都只讀這份結果。
 """
 
 import math
@@ -237,6 +237,25 @@ def evaluate_week(plan, data, confirmed, week_id_text):
 
 # ---- 每月與專案總覽 ----
 
+def pr_rows(project_data, project_plan):
+    """網頁 PR 清單用：每個 PR 落在哪些候選目錄、是否只改文件。"""
+    rows = []
+    for pr in project_data["authored_prs"]:
+        dirs, docs_dirs = [], []
+        for key, target in project_plan.get("target_dirs", {}).items():
+            hits = m.target_paths(pr["files"], target)
+            if hits:
+                (docs_dirs if m.is_docs_only(hits) else dirs).append(key)
+        rows.append({
+            "number": pr["number"], "title": pr["title"], "url": pr["url"],
+            "state": "DRAFT" if pr["state"] == "OPEN" and pr["is_draft"] else pr["state"],
+            "created": m.local_date(pr["created_at"]).isoformat(),
+            "merged": m.local_date(pr["merged_at"]).isoformat() if pr["merged_at"] else None,
+            "dirs": dirs, "docs_dirs": docs_dirs,
+        })
+    return sorted(rows, key=lambda r: r["created"], reverse=True)
+
+
 def project_overview(plan, data, confirmed, today):
     period_start = plan["period"]["start"]
     month_start = today.replace(day=1)
@@ -267,6 +286,13 @@ def project_overview(plan, data, confirmed, today):
             "stale_claims": m.stale_claims(project_data, today),
             "issues_commented": project_data.get("issues_commented", 0),
         }
+        row["prs"] = pr_rows(project_data, project_plan)
+        row["review_list"] = [
+            {"number": pr["number"], "title": pr["title"], "url": pr["url"], "author": pr["author"],
+             "date": day.isoformat(), "pending": pending}
+            for pr, day, pending in m.review_entries(project_data, confirmed)
+            if day >= period_start
+        ]
         if project_plan.get("target_dirs"):
             row["target_dirs"] = {
                 dir_key: {

@@ -1,14 +1,15 @@
 # 操作說明
 
-README.md 與 data/ 由 GitHub Actions 產生，不要手動修改。你會動到的只有 `plan.yaml` 與週 Issue。
+data/ 由 GitHub Actions 產生，不要手動修改。dashboard 在 https://vito-lin-dev.github.io/oss-tracker/ ，由 site/ 讀 data/*.json 呈現。你會動到的只有 `plan.yaml` 與週 Issue。
 
 ## 第一次設定
 
 1. 把這個 repo 推上 GitHub（main 分支）。
 2. 建立 fine-grained personal access token：Settings → Developer settings → Fine-grained tokens → Generate new token。Repository access 選 **Public repositories**，不需要任何權限，到期日設一年。到這個 repo 的 Settings → Secrets and variables → Actions 新增 secret `TRACKER_TOKEN`，值填這個 token。Actions 內建的 `GITHUB_TOKEN` 搜尋不到其他 repo 的 PR，所以需要它。
 3. （建議）Settings → Secrets and variables → Actions 新增 secret `DENYLIST`：一行一個不能出現在公開內容的字串（公司名稱、內部主機名稱、內部網域）。沒設定就略過檢查。
-4. Actions → tracker → Run workflow，手動跑第一次。
-5. 對帳：README「各專案」的 merged 應該是 LMCache 0、llm-d-router 6、vLLM 1、NVSentinel 5，再加上 12/01 之後新 merge 的數量。數字不同時先檢查規則，不要改基準。
+4. Settings → Pages → Build and deployment 的 Source 選 **GitHub Actions**。
+5. Actions → tracker → Run workflow，手動跑第一次；跑完會自動觸發 pages 部署。
+6. 對帳：網頁 PR 區塊或 `data/summary.json` 的 merged 應該是 LMCache 0、llm-d-router 6、vLLM 1、NVSentinel 5，再加上 12/01 之後新 merge 的數量。數字不同時先檢查規則，不要改基準。
 
 ## 每週
 
@@ -19,7 +20,7 @@ README.md 與 data/ 由 GitHub Actions 產生，不要手動修改。你會動�
 
 ## 每季（W13）
 
-1. 看 README 的季末判定；未通過時依顯示的處置調整。
+1. 看網頁「本季」的季末判定；未通過時依顯示的處置調整。
 2. 在 `plan.yaml` 的 `quarters` 加上下一季的 `gates` 與 `milestones`，`weeks` 加上下一季 13 週的項目。舊的週次保留。
 3. 開 PR 讓 check workflow 驗證 `plan.yaml`，通過後 merge，再手動跑一次 tracker。
 
@@ -33,7 +34,9 @@ README.md 與 data/ 由 GitHub Actions 產生，不要手動修改。你會動�
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m pytest -q
-GITHUB_TOKEN=$(gh auth token) .venv/bin/python -m tracker run --dry-run   # 抓真實資料，只印出 README，不寫檔、不改 Issue
+GITHUB_TOKEN=$(gh auth token) .venv/bin/python -m tracker run --dry-run   # 抓真實資料，只印出各專案數字，不寫檔、不改 Issue
+# 預覽網頁：把 site/ 與 data/*.json 放在一起再開本機 server
+mkdir -p /tmp/site/data && cp site/* /tmp/site/ && cp data/*.json /tmp/site/data/ && python3 -m http.server -d /tmp/site 8000
 ```
 
 ## 停用

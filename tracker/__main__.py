@@ -4,7 +4,7 @@
 1. 抓資料（全部成功才往下走，失敗就保留前一天的資料）
 2. 讀週 Issue 的勾選，結算已經過去的週次並關閉 Issue
 3. 計算進度，更新本週 Issue 的自動區塊（沒有就建立）
-4. 寫出 data/ 與 README.md
+4. 寫出 data/（GitHub Pages 的網頁只讀這些 JSON）
 """
 
 import argparse
@@ -15,7 +15,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import denylist, metrics, render_readme, status, weekly
+from . import denylist, metrics, status, weekly
 from .collect import collect_all
 from .github import GitHub
 from .plan import find_week, load_plan
@@ -139,17 +139,20 @@ def run(args):
 
     history = [row for row in read_json(DATA / "history.json", []) if row["date"] != today.isoformat()]
     history.append(status.history_row(summary))
-    readme = render_readme.render(summary, plan)
+    weeks = [read_json(f, {}) for f in sorted((DATA / "weeks").glob("*.json"))]
 
     if args.dry_run:
-        print(readme)
+        print(json.dumps(
+            {k: {"merged": v["merged"], "open": v["open"], "reviews": v["reviews"]} for k, v in summary["projects"].items()},
+            ensure_ascii=False, indent=2,
+        ))
         return
 
     write_json(DATA / "latest.json", data)
     write_json(DATA / "summary.json", summary)
     write_json(DATA / "history.json", history)
+    write_json(DATA / "weeks.json", weeks)
     write_json(DATA / "confirmed_reviews.json", sorted(confirmed))
-    (ROOT / "README.md").write_text(readme, encoding="utf-8")
 
     # 週 Issue 是公開的，最後檢查一次有沒有公司資訊；命中就讓 job 失敗。
     terms = denylist.load_terms()
@@ -160,10 +163,10 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser(prog="tracker")
     sub = parser.add_subparsers(dest="command", required=True)
-    run_parser = sub.add_parser("run", help="抓資料、更新週 Issue、寫出 data/ 與 README")
+    run_parser = sub.add_parser("run", help="抓資料、更新週 Issue、寫出 data/")
     run_parser.add_argument("--today", help="以指定日期計算（YYYY-MM-DD），測試用")
     run_parser.add_argument("--offline", action="store_true", help="不抓資料，用現有的 data/latest.json")
-    run_parser.add_argument("--dry-run", action="store_true", help="不寫檔、不改 Issue，只印出結果")
+    run_parser.add_argument("--dry-run", action="store_true", help="不寫檔、不改 Issue，只印出各專案數字")
     args = parser.parse_args()
     if args.command == "run":
         run(args)

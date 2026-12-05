@@ -3,7 +3,7 @@ from datetime import date
 import pytest
 
 from tracker import metrics as m
-from tracker import render_readme, status, weekly
+from tracker import status, weekly
 from tracker.plan import PlanError, validate
 
 
@@ -149,13 +149,17 @@ def test_issue_title():
     assert weekly.issue_title("2026-W50", "W2") == "2026-W50 週檢核（W2，12/07–12/13）"
 
 
-# ---- README ----
+# ---- 網頁資料 ----
 
-def test_readme_renders(plan, data):
+def test_summary_lists_for_site(plan, data):
     summary = status.build_summary(plan, data, set(), date(2026, 12, 9))
-    text = render_readme.render(summary, plan)
-    assert "## Q1" in text and "llm-d-router review 累計 20 則" in text
-    assert "elevran 留言等你回覆" in text
+    router = summary["projects"]["llm-d-router"]
+    prs = {pr["number"]: pr for pr in router["prs"]}
+    assert prs[4335]["dirs"] == [] and prs[4335]["docs_dirs"] == ["A"]
+    assert prs[4765]["state"] == "OPEN" and prs[4765]["dirs"] == ["A"]
+    assert [r["number"] for r in router["review_list"]] == [4801, 4823]  # 4500 在計畫開始前
+    assert [r["pending"] for r in router["review_list"]] == [False, True]
+    assert summary["projects"]["lmcache"]["prs"][0]["state"] == "DRAFT"
 
 
 def test_baseline_guard(plan, data):
