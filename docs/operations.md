@@ -5,9 +5,10 @@ README.md 與 data/ 由 GitHub Actions 產生，不要手動修改。你會動�
 ## 第一次設定
 
 1. 把這個 repo 推上 GitHub（main 分支）。
-2. （建議）Settings → Secrets and variables → Actions 新增 secret `DENYLIST`：一行一個不能出現在公開內容的字串（公司名稱、內部主機名稱、內部網域）。沒設定就略過檢查。
-3. Actions → tracker → Run workflow，手動跑第一次。
-4. 對帳：README「各專案」的 merged 應該是 LMCache 0、llm-d-router 6、vLLM 1、NVSentinel 5，再加上 12/01 之後新 merge 的數量。數字不同時先檢查規則，不要改基準。
+2. 建立 fine-grained personal access token：Settings → Developer settings → Fine-grained tokens → Generate new token。Repository access 選 **Public repositories**，不需要任何權限，到期日設一年。到這個 repo 的 Settings → Secrets and variables → Actions 新增 secret `TRACKER_TOKEN`，值填這個 token。Actions 內建的 `GITHUB_TOKEN` 搜尋不到其他 repo 的 PR，所以需要它。
+3. （建議）Settings → Secrets and variables → Actions 新增 secret `DENYLIST`：一行一個不能出現在公開內容的字串（公司名稱、內部主機名稱、內部網域）。沒設定就略過檢查。
+4. Actions → tracker → Run workflow，手動跑第一次。
+5. 對帳：README「各專案」的 merged 應該是 LMCache 0、llm-d-router 6、vLLM 1、NVSentinel 5，再加上 12/01 之後新 merge 的數量。數字不同時先檢查規則，不要改基準。
 
 ## 每週
 

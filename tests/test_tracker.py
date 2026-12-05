@@ -156,3 +156,11 @@ def test_readme_renders(plan, data):
     text = render_readme.render(summary, plan)
     assert "## Q1" in text and "llm-d-router review 累計 20 則" in text
     assert "elevran 留言等你回覆" in text
+
+
+def test_baseline_guard(plan, data):
+    from tracker.__main__ import check_against_baseline
+    assert check_against_baseline(plan, data) == ["llm-d-router: merged 3 < 基準 6"]
+    for project in data["projects"].values():
+        project["authored_prs"] = []
+    assert len(check_against_baseline(plan, data)) == 3  # lmcache 基準是 0，不會報

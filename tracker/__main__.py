@@ -15,7 +15,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import denylist, render_readme, status, weekly
+from . import denylist, metrics, render_readme, status, weekly
 from .collect import collect_all
 from .github import GitHub
 from .plan import find_week, load_plan
@@ -38,6 +38,17 @@ def write_json(path, value):
 def previous_week_records(limit=2):
     files = sorted((DATA / "weeks").glob("*.json"))
     return [read_json(f, {}) for f in files[-limit:]]
+
+
+def check_against_baseline(plan, data):
+    """merged 是全期數量，不可能比計畫基準少。少了代表搜尋沒拿到資料（例如 token 權限），
+    這時寧可讓 job 失敗，也不要把錯的數字 commit 進去。"""
+    errors = []
+    for key, base in plan.get("baseline", {}).items():
+        merged = len(metrics.merged_prs(data["projects"][key]))
+        if merged < base["merged"]:
+            errors.append(f"{key}: merged {merged} < 基準 {base['merged']}")
+    return errors
 
 
 def week_of_title(title):
@@ -96,17 +107,26 @@ def run(args):
     tz = ZoneInfo(plan["timezone"])
     today = date.fromisoformat(args.today) if args.today else datetime.now(tz).date()
 
-    token = os.environ.get("GITHUB_TOKEN")
-    gh = GitHub(token) if token else None
+    # 兩個 token 分工：
+    #   TRACKER_TOKEN：個人 token，用來搜尋上游 repo。Actions 內建的 GITHUB_TOKEN 是 GitHub App
+    #                  的 installation token，搜尋結果只涵蓋這個 repo，查不到上游的 PR。
+    #   GITHUB_TOKEN： 操作本 repo 的週 Issue。
+    issue_token = os.environ.get("GITHUB_TOKEN")
+    collect_token = os.environ.get("TRACKER_TOKEN") or issue_token
+    gh = GitHub(issue_token) if issue_token else None
 
     if args.offline:
         data = read_json(DATA / "latest.json", None)
         if data is None:
             sys.exit("--offline 需要現有的 data/latest.json")
     else:
-        if gh is None:
-            sys.exit("需要環境變數 GITHUB_TOKEN")
-        data = collect_all(gh, plan)
+        if not collect_token:
+            sys.exit("需要環境變數 TRACKER_TOKEN（或本機測試時的 GITHUB_TOKEN）")
+        data = collect_all(GitHub(collect_token), plan)
+        errors = check_against_baseline(plan, data)
+        if errors:
+            sys.exit("抓到的資料少於計畫基準，不寫入：\n" + "\n".join(errors)
+                     + "\n請確認 secret TRACKER_TOKEN 已設定且未過期。")
 
     confirmed = set(read_json(DATA / "confirmed_reviews.json", []))
     repo = os.environ.get("GITHUB_REPOSITORY")

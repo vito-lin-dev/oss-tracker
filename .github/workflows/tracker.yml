@@ -32,6 +32,7 @@ jobs:
       - name: Collect, update weekly issue, render
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TRACKER_TOKEN: ${{ secrets.TRACKER_TOKEN }}
           DENYLIST: ${{ secrets.DENYLIST }}
         run: .venv/bin/python -m tracker run
 

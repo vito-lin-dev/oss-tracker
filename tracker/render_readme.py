@@ -37,7 +37,7 @@ def _health(summary, now):
         expires = datetime.strptime(expiration[:10], "%Y-%m-%d").date()
         days_left = (expires - now.date()).days
         if days_left <= 30:
-            lines.append(f"> **PROFILE_TOKEN 將在 {days_left} 天後到期**（{expires}），到期後 profile 清單會停止更新。")
+            lines.append(f"> **TRACKER_TOKEN 將在 {days_left} 天後到期**（{expires}），到期後每日更新會失敗，請換新 token。")
     return lines
 
 
