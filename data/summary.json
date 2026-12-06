@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T00:20:46+00:00",
+  "generated_at": "2026-12-06T02:24:08+00:00",
   "today": "2026-12-06",
   "period": {
     "start": "2026-11-01",
@@ -660,9 +660,18 @@
       }
     ],
     "manual": [
-      "LMCache #4698 確認無人認領後留言認領",
-      "LMCache 建立開發環境（uv、pre-commit）",
-      "vLLM 6 個 open PR 逐一回覆未處理的意見"
+      {
+        "text": "LMCache #4698 已修、#5751 清單過期，自己找新題目來做。",
+        "done": true
+      },
+      {
+        "text": "LMCache 建立開發環境（uv、pre-commit）",
+        "done": true
+      },
+      {
+        "text": "vLLM 6 個 open PR 逐一回覆未處理的意見",
+        "done": true
+      }
     ],
     "issue_url": "https://github.com/vito-lin-dev/oss-tracker/issues/1"
   },
