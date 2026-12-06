@@ -1,0 +1,31 @@
+{
+  "id": "2026-W49",
+  "label": "W5",
+  "start": "2026-11-30",
+  "end": "2026-12-06",
+  "reduced": false,
+  "auto": [
+    {
+      "text": "推進 llm-d-router #4765",
+      "ok": true,
+      "note": "已merge"
+    },
+    {
+      "text": "llm-d-router review 2 則",
+      "ok": true,
+      "note": "2/2（#5002, #4982）"
+    }
+  ],
+  "manual": {
+    "LMCache #4698 已修、#5751 清單過期，自己找新題目來做。": true,
+    "LMCache 建立開發環境（uv、pre-commit）": true,
+    "vLLM 6 個 open PR 逐一回覆未處理的意見": true
+  },
+  "hours": null,
+  "done": 5,
+  "total": 5,
+  "completion": 1.0,
+  "unfinished_manual": [],
+  "settled_on": "2026-12-07",
+  "settled_late": false
+}

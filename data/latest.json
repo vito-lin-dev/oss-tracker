@@ -1,14 +1,43 @@
 {
-  "generated_at": "2026-12-06T03:13:32+00:00",
+  "generated_at": "2026-12-06T16:49:01+00:00",
   "user": "vito-lin-dev",
   "projects": {
     "lmcache": {
       "repo": "LMCache/LMCache",
-      "authored_prs": [],
+      "authored_prs": [
+        {
+          "number": 7223,
+          "title": "[Bugfix][MP][NIXL] Prevent pool slot leak when the same key is stored concurrently",
+          "url": "https://github.com/LMCache/LMCache/pull/7223",
+          "state": "OPEN",
+          "is_draft": false,
+          "created_at": "2026-12-06T16:20:04Z",
+          "merged_at": null,
+          "closed_at": null,
+          "files": [
+            "lmcache/v1/distributed/l2_adapters/nixl_store_l2_adapter.py",
+            "tests/v1/distributed/l2_adapters/nixl_store/test_nixl_store_l2_adapter.py"
+          ],
+          "closes_issues": [
+            7222
+          ],
+          "my_last_at": "2026-12-06T16:33:21Z",
+          "others_last_at": null,
+          "others_last_login": null
+        }
+      ],
       "reviewed_prs": [],
       "review_requests": [],
       "assigned_issues": [],
-      "authored_issues": [],
+      "authored_issues": [
+        {
+          "number": 7222,
+          "title": "[Bug][MP][NIXL] NixlStoreL2Adapter leaks pool slots when two store tasks overlap on the same key",
+          "url": "https://github.com/LMCache/LMCache/issues/7222",
+          "state": "OPEN",
+          "created_at": "2026-12-06T16:18:47Z"
+        }
+      ],
       "issues_commented": 0,
       "owner_files": {
         "MAINTAINERS.md": {
@@ -22,6 +51,26 @@
     "llm-d-router": {
       "repo": "llm-d/llm-d-router",
       "authored_prs": [
+        {
+          "number": 5006,
+          "title": "fix(predictedlatency): divide TPOT by completion tokens instead of chunks",
+          "url": "https://github.com/llm-d/llm-d-router/pull/5006",
+          "state": "OPEN",
+          "is_draft": false,
+          "created_at": "2026-12-06T12:20:13Z",
+          "merged_at": null,
+          "closed_at": null,
+          "files": [
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/predictedlatency/requestcontrol_hooks.go",
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/predictedlatency/training_test.go"
+          ],
+          "closes_issues": [
+            4970
+          ],
+          "my_last_at": "2026-12-06T11:44:48Z",
+          "others_last_at": null,
+          "others_last_login": null
+        },
         {
           "number": 4765,
           "title": "fix(kvevents): pin known cache kinds on the cache_kind limiter",
@@ -163,6 +212,21 @@
       ],
       "reviewed_prs": [
         {
+          "number": 5002,
+          "title": "fix(predictedlatency): leave the unstated SLO unconstrained when a request sets only one",
+          "url": "https://github.com/llm-d/llm-d-router/pull/5002",
+          "state": "OPEN",
+          "author": "ZeXi0308",
+          "reviews": [
+            {
+              "state": "COMMENTED",
+              "submitted_at": "2026-12-06T13:34:45Z",
+              "has_body": true,
+              "inline_comments": 0
+            }
+          ]
+        },
+        {
           "number": 4982,
           "title": "Deprecate replaySocketPort and stop requesting KV-event replays",
           "url": "https://github.com/llm-d/llm-d-router/pull/4982",
@@ -243,8 +307,8 @@
           ],
           "closes_issues": [],
           "my_last_at": "2026-11-29T16:46:43Z",
-          "others_last_at": "2026-11-30T13:15:32Z",
-          "others_last_login": "hmellor"
+          "others_last_at": "2026-12-06T03:29:10Z",
+          "others_last_login": "zRzRzRzRzRzRzR"
         },
         {
           "number": 68709,
