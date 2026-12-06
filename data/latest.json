@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T14:35:02+00:00",
+  "generated_at": "2026-12-06T00:20:46+00:00",
   "user": "vito-lin-dev",
   "projects": {
     "lmcache": {
@@ -161,7 +161,23 @@
           "others_last_login": "elevran"
         }
       ],
-      "reviewed_prs": [],
+      "reviewed_prs": [
+        {
+          "number": 4982,
+          "title": "Deprecate replaySocketPort and stop requesting KV-event replays",
+          "url": "https://github.com/llm-d/llm-d-router/pull/4982",
+          "state": "OPEN",
+          "author": "vMaroon",
+          "reviews": [
+            {
+              "state": "COMMENTED",
+              "submitted_at": "2026-12-06T00:19:21Z",
+              "has_body": false,
+              "inline_comments": 1
+            }
+          ]
+        }
+      ],
       "review_requests": [],
       "assigned_issues": [
         {

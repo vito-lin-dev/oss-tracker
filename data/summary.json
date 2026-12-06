@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-05T14:35:02+00:00",
-  "today": "2026-12-05",
+  "generated_at": "2026-12-06T00:20:46+00:00",
+  "today": "2026-12-06",
   "period": {
     "start": "2026-11-01",
     "end": "2027-12-31"
@@ -56,8 +56,10 @@
       "project": "llm-d-router",
       "metric": "reviews",
       "label": "review 累計 70 則",
-      "value": 0,
-      "detail": [],
+      "value": 1,
+      "detail": [
+        4982
+      ],
       "on_fail": null,
       "start": 0,
       "target": 70,
@@ -124,8 +126,10 @@
           "project": "llm-d-router",
           "metric": "reviews",
           "label": "llm-d-router review 累計 20 則",
-          "value": 0,
-          "detail": [],
+          "value": 1,
+          "detail": [
+            4982
+          ],
           "on_fail": "第二季每週 review 提高到 3 則",
           "start": 0,
           "target": 20,
@@ -253,12 +257,14 @@
           "project": "llm-d-router",
           "metric": "reviews",
           "label": "llm-d-router review 累計 45 則",
-          "value": 0,
-          "detail": [],
+          "value": 1,
+          "detail": [
+            4982
+          ],
           "on_fail": null,
-          "start": 0,
+          "start": 1,
           "target": 45,
-          "expected": 0.0,
+          "expected": 1.0,
           "status": "upcoming",
           "required": false
         },
@@ -365,12 +371,14 @@
           "project": "llm-d-router",
           "metric": "reviews",
           "label": "llm-d-router review 累計 70 則",
-          "value": 0,
-          "detail": [],
+          "value": 1,
+          "detail": [
+            4982
+          ],
           "on_fail": null,
-          "start": 0,
+          "start": 1,
           "target": 70,
-          "expected": 0.0,
+          "expected": 1.0,
           "status": "upcoming",
           "required": false
         },
@@ -551,8 +559,10 @@
         "project": "llm-d-router",
         "metric": "reviews",
         "label": "llm-d-router review 累計 20 則",
-        "value": 0,
-        "detail": [],
+        "value": 1,
+        "detail": [
+          4982
+        ],
         "on_fail": "第二季每週 review 提高到 3 則",
         "start": 0,
         "target": 20,
@@ -646,7 +656,7 @@
       {
         "text": "llm-d-router review 2 則",
         "ok": false,
-        "note": "0/2"
+        "note": "1/2（#4982）"
       }
     ],
     "manual": [
@@ -691,13 +701,13 @@
       "goal": "CODEOWNERS 的一個目錄列入本人",
       "merged": 7,
       "open": 0,
-      "reviews": 0,
+      "reviews": 1,
       "pending_reviews": [],
       "owner": false,
       "owner_hits": {},
       "month": {
         "merged": 1,
-        "reviews": 0,
+        "reviews": 1,
         "targets": {
           "merged": 1,
           "reviews": 8
@@ -790,7 +800,16 @@
           "docs_dirs": []
         }
       ],
-      "review_list": [],
+      "review_list": [
+        {
+          "number": 4982,
+          "title": "Deprecate replaySocketPort and stop requesting KV-event replays",
+          "url": "https://github.com/llm-d/llm-d-router/pull/4982",
+          "author": "vMaroon",
+          "date": "2026-12-06",
+          "pending": false
+        }
+      ],
       "target_dirs": {
         "A": {
           "label": "datalayer 與 metrics",
