@@ -62,3 +62,13 @@ def test_weekly_issue_lifecycle(plan, data, tmp_path, monkeypatch):
     assert new["title"].startswith("2026-W51 ")
     assert "低於 10" in new["body"]
     assert "- [ ] 讀完 pkg/epp/datalayer 並整理架構筆記" in new["body"]  # 延續
+
+
+def test_manual_items_follow_issue_ticks(plan, data):
+    planned = ["讀 LMCache 新題目相關的程式碼", "寫測試"]
+    assert main.manual_items(planned, "") == [{"text": t, "done": False} for t in planned]
+    body = "<!-- auto:start -->\n- [x] 自動項目\n<!-- auto:end -->\n### 人工項目\n- [x] 讀 LMCache 新題目相關的程式碼\n- [ ] 寫測試\n"
+    assert main.manual_items(planned, body) == [
+        {"text": "讀 LMCache 新題目相關的程式碼", "done": True},
+        {"text": "寫測試", "done": False},
+    ]

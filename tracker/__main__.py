@@ -51,6 +51,14 @@ def check_against_baseline(plan, data):
     return errors
 
 
+def manual_items(planned, issue_body):
+    """人工項目加上勾選狀態。有週 Issue 時以 Issue 上的 checkbox 為準（含延續的項目）。"""
+    ticks = weekly.parse_issue(issue_body)["manual"] if issue_body else {}
+    if ticks:
+        return [{"text": text, "done": done} for text, done in ticks.items()]
+    return [{"text": text, "done": False} for text in planned]
+
+
 def week_of_title(title):
     return title.split(" ", 1)[0]
 
@@ -131,11 +139,13 @@ def run(args):
     confirmed = set(read_json(DATA / "confirmed_reviews.json", []))
     repo = os.environ.get("GITHUB_REPOSITORY")
     issue_url, issue_body = None, ""
-    if repo and gh and not args.offline:
+    # --offline 只代表不重新抓上游資料；週 Issue 照樣讀寫（勾選 Issue 時就是用這個模式即時同步）。
+    if repo and gh:
         issue_url, confirmed, issue_body = handle_issues(gh, repo, plan, data, confirmed, today, args.dry_run)
 
     summary = status.build_summary(plan, data, confirmed, today)
     summary["week"]["issue_url"] = issue_url
+    summary["week"]["manual"] = manual_items(summary["week"]["manual"], issue_body)
 
     history = status.history_rows(plan, data, confirmed, today)
     weeks = [read_json(f, {}) for f in sorted((DATA / "weeks").glob("*.json"))]

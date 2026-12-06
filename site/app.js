@@ -85,6 +85,15 @@ async function loadJSON(path, fallback) {
 
 // ---- 共用元件 ----
 
+// 人工項目：在週 Issue 勾選後，下一次同步（約一分鐘）就會顯示 ✓。
+function manualItem(item) {
+  const { text, done } = typeof item === "string" ? { text: item, done: false } : item;
+  return el("li", {}, [
+    el("span", { class: `mark ${done ? "ok" : ""}`, text: done ? "✓" : "☐", "aria-label": done ? "已勾選" : "人工項目，未勾選" }),
+    el("span", { text }),
+  ]);
+}
+
 const PR_METRICS = ["merged", "merged_in_target", "features", "prs_resolved"];
 const short = (repo) => repo.split("/")[1];
 
@@ -278,10 +287,11 @@ function renderGoals(summary) {
           el("span", { class: `mark ${i.ok ? "ok" : ""}`, text: i.ok ? "✓" : "○" }),
           el("span", {}, [i.text, el("span", { class: "detail", text: ` ${i.note}` })]),
         ])),
-        ...w.manual.map((text) => el("li", {}, [el("span", { class: "mark", text: "☐" }), el("span", { text })])),
+        ...w.manual.map(manualItem),
       ];
-      const done = w.auto.filter((i) => i.ok).length;
-      const cards = [weekCard(`本週 ${w.label || w.id}`, `${w.start.slice(5)} – ${w.end.slice(5)} · 自動 ${done}/${w.auto.length}`,
+      const manualDone = w.manual.filter((m) => m.done).length;
+      const done = w.auto.filter((i) => i.ok).length + manualDone;
+      const cards = [weekCard(`本週 ${w.label || w.id}`, `${w.start.slice(5)} – ${w.end.slice(5)} · 完成 ${done}/${w.auto.length + w.manual.length}`,
         items.length ? items : [el("li", { class: "empty", text: "這週沒有排目標" })])];
       if (w.issue_url) cards[0].append(el("p", { id: "week-link" }, [link("到週 Issue 勾選 ☐ 項目 →", w.issue_url)]));
       for (const next of summary.upcoming_weeks) {
@@ -534,7 +544,7 @@ function renderWeek(summary, weeks) {
       el("span", { class: `mark ${i.ok ? "ok" : ""}`, text: i.ok ? "✓" : "○", "aria-label": i.ok ? "完成" : "未完成" }),
       el("span", {}, [i.text, el("span", { class: "detail", text: ` ${i.note}` })]),
     ])),
-    ...w.manual.map((text) => el("li", {}, [el("span", { class: "mark", text: "☐", "aria-label": "人工項目" }), el("span", { text })])),
+    ...w.manual.map(manualItem),
   ];
   document.getElementById("week").replaceChildren(...(items.length ? items : [el("li", { class: "empty", text: "這週沒有排目標" })]));
   document.getElementById("week-link").replaceChildren(...(w.issue_url ? [link("到週 Issue 勾選 ☐ 項目與填時數 →", w.issue_url)] : []));

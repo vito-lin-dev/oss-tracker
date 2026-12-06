@@ -7,6 +7,10 @@ on:
     - cron: "17 22 * * *"
     - cron: "7 16 * * 0"
   workflow_dispatch:
+  # 你在週 Issue 打勾或填時數時立刻同步；只重讀 Issue，不重抓上游資料。
+  # bot 用 GITHUB_TOKEN 改寫 Issue 不會再觸發 workflow，所以不會無限循環。
+  issues:
+    types: [edited]
 
 permissions:
   contents: write
@@ -19,6 +23,9 @@ concurrency:
 
 jobs:
   run:
+    if: >-
+      github.event_name != 'issues' ||
+      (contains(github.event.issue.labels.*.name, 'weekly') && github.event.sender.type != 'Bot')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -34,7 +41,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TRACKER_TOKEN: ${{ secrets.TRACKER_TOKEN }}
           DENYLIST: ${{ secrets.DENYLIST }}
-        run: .venv/bin/python -m tracker run
+        run: |
+          if [ "${{ github.event_name }}" = "issues" ]; then
+            .venv/bin/python -m tracker run --offline
+          else
+            .venv/bin/python -m tracker run
+          fi
 
       - name: Commit
         run: |
