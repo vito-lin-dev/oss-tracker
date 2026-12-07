@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T11:39:44+00:00",
+  "generated_at": "2026-12-07T12:10:31+00:00",
   "today": "2026-12-07",
   "period": {
     "start": "2026-11-01",
@@ -501,7 +501,7 @@
       "end": "2026-12-20",
       "reduced": false,
       "items": [
-        "#4698 的 PR 完成 self-review 並標為 ready",
+        "LMCache 新題目的 PR 完成 self-review 並標為 ready",
         "llm-d-router review 2 則",
         "在 datalayer 範圍開第 1 個 issue（附重現步驟）",
         "推進 vLLM #64991",
@@ -650,9 +650,9 @@
     "planned": true,
     "auto": [
       {
-        "text": "LMCache #4698 開出 draft PR",
-        "ok": false,
-        "note": "尚無關聯的 PR"
+        "text": "LMCache 新題目開出 draft PR",
+        "ok": true,
+        "note": "1/1（#7223）"
       },
       {
         "text": "llm-d-router review 2 則",
@@ -701,7 +701,16 @@
           "reviews": 2
         }
       },
-      "waiting": [],
+      "waiting": [
+        {
+          "kind": "reply",
+          "number": 7223,
+          "title": "[Bugfix][MP][NIXL] Prevent pool slot leak when the same key is stored concurrently",
+          "url": "https://github.com/LMCache/LMCache/pull/7223",
+          "since": "2026-12-07T12:01:28Z",
+          "who": "maobaolong"
+        }
+      ],
       "stale_claims": [],
       "issues_commented": 0,
       "prs": [
