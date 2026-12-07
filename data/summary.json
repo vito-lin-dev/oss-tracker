@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T12:10:31+00:00",
+  "generated_at": "2026-12-07T12:38:09+00:00",
   "today": "2026-12-07",
   "period": {
     "start": "2026-11-01",
@@ -667,11 +667,11 @@
     ],
     "manual": [
       {
-        "text": "讀 nixl_store_l2_adapter.py 與 NixlObjPool",
+        "text": "讀 LMCache 新題目相關的程式碼",
         "done": false
       },
       {
-        "text": "#4698 寫出會失敗的回歸測試",
+        "text": "LMCache 新題目寫出會失敗的回歸測試",
         "done": false
       },
       {
@@ -679,7 +679,7 @@
         "done": false
       }
     ],
-    "issue_url": "https://github.com/vito-lin-dev/oss-tracker/issues/3"
+    "issue_url": "https://github.com/vito-lin-dev/oss-tracker/issues/4"
   },
   "projects": {
     "lmcache": {
