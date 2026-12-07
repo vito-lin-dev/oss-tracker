@@ -13,9 +13,19 @@ from .status import week_range
 LABEL = "weekly"
 AUTO_START, AUTO_END = "<!-- auto:start -->", "<!-- auto:end -->"
 CHECKBOX = re.compile(r"^\s*- \[([ xX])\] (.+?)\s*$")
-CONFIRM = re.compile(r"(\S+/\S+#\d+) 已讀完 diff")
+CONFIRM = re.compile(r"`?([^\s`]+/[^\s`]+#\d+)`? 已讀完 diff")
 HOURS = re.compile(r"投入時數[:：]\s*([0-9]+(?:\.[0-9]+)?)")
 LOW_HOURS = 10
+
+
+def ref(repo, number):
+    """上游 PR / issue 的寫法：放在 code span 裡。
+
+    GitHub 會把 Issue 內文的 owner/repo#123 自動連結，並在對方 PR 的時間軸留下
+    「mentioned this pull request」，維護者點進來就會看到這份週檢核。
+    code span 裡的文字不會被連結，也不會留下引用；要點開請用網站上的連結。
+    """
+    return f"`{repo}#{number}`"
 
 
 def issue_title(week_id_text, label=None):
@@ -73,13 +83,13 @@ def render_auto_block(summary, confirmed):
         repo = project["repo"]
         for w in project["waiting"]:
             what = "請你 review" if w["kind"] == "review_request" else f"{w['who']} 留言"
-            waiting.append(f"- {repo}#{w['number']} {w['title']}：{what}（{w['since'][:10]}）")
+            waiting.append(f"- {ref(repo, w['number'])} {w['title']}：{what}（{w['since'][:10]}）")
         for issue in project["stale_claims"]:
-            stale.append(f"- {repo}#{issue['number']} {issue['title']}：認領 {issue['days']} 天")
+            stale.append(f"- {ref(repo, issue['number'])} {issue['title']}：認領 {issue['days']} 天")
         for review in project["pending_reviews"]:
             key = f"{repo}#{review['number']}"
             mark = "x" if key in confirmed else " "
-            pending.append(f"- [{mark}] {key} 已讀完 diff")
+            pending.append(f"- [{mark}] {ref(repo, review['number'])} 已讀完 diff")
 
     lines += ["", "### 等待我回覆"] + (waiting or ["- 無"])
     lines += ["", "### 認領超過 5 天未開 PR"] + (stale or ["- 無"])

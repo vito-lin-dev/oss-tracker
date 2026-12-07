@@ -196,22 +196,22 @@ weeks:
     items:
       - {type: auto, check: pr_activity, project: llm-d-router, pr: 4765, text: "推進 llm-d-router #4765"}
       - {type: auto, check: reviews, project: llm-d-router, min: 2, text: llm-d-router review 2 則}
-      - {type: manual, text: "LMCache #4698 確認無人認領後留言認領"}
+      - {type: manual, text: "LMCache #4698 已修、#5751 清單過期，自己找新題目來做"}
       - {type: manual, text: LMCache 建立開發環境（uv、pre-commit）}
       - {type: manual, text: vLLM 6 個 open PR 逐一回覆未處理的意見}
   - id: 2026-W50
     label: W6
     items:
-      - {type: auto, check: draft_for_issue, project: lmcache, issue: 4698, text: "LMCache #4698 開出 draft PR"}
+      - {type: auto, check: pr_opened, project: lmcache, min: 1, text: LMCache 新題目開出 draft PR}
       - {type: auto, check: reviews, project: llm-d-router, min: 2, text: llm-d-router review 2 則}
       - {type: auto, check: reviews, project: nvsentinel, min: 1, text: NVSentinel review 1 則}
-      - {type: manual, text: 讀 nixl_store_l2_adapter.py 與 NixlObjPool}
-      - {type: manual, text: "#4698 寫出會失敗的回歸測試"}
+      - {type: manual, text: 讀 LMCache 新題目相關的程式碼}
+      - {type: manual, text: LMCache 新題目寫出會失敗的回歸測試}
       - {type: manual, text: 讀完 pkg/epp/datalayer 並整理架構筆記}
   - id: 2026-W51
     label: W7
     items:
-      - {type: auto, check: ready_for_issue, project: lmcache, issue: 4698, text: "#4698 的 PR 完成 self-review 並標為 ready"}
+      - {type: manual, text: LMCache 新題目的 PR 完成 self-review 並標為 ready}
       - {type: auto, check: reviews, project: llm-d-router, min: 2, text: llm-d-router review 2 則}
       - {type: auto, check: issue_opened, project: llm-d-router, min: 1, text: 在 datalayer 範圍開第 1 個 issue（附重現步驟）}
       - {type: auto, check: pr_activity, project: vllm, pr: 64991, text: "推進 vLLM #64991"}

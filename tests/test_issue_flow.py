@@ -39,8 +39,8 @@ def test_weekly_issue_lifecycle(plan, data, tmp_path, monkeypatch):
 
     # 你在 Issue 上勾選並填時數
     issue["body"] = (issue["body"]
-                     .replace("- [ ] llm-d/llm-d-router#4823 已讀完 diff", "- [x] llm-d/llm-d-router#4823 已讀完 diff")
-                     .replace("- [ ] #4698 寫出會失敗的回歸測試", "- [x] #4698 寫出會失敗的回歸測試")
+                     .replace("- [ ] `llm-d/llm-d-router#4823` 已讀完 diff", "- [x] `llm-d/llm-d-router#4823` 已讀完 diff")
+                     .replace("- [ ] LMCache 新題目寫出會失敗的回歸測試", "- [x] LMCache 新題目寫出會失敗的回歸測試")
                      .replace("投入時數：", "投入時數：7"))
 
     # 週四：每日更新不會蓋掉人工勾選；確認過的 review 從待確認移到計數（run() 會存進 confirmed_reviews.json）
@@ -48,7 +48,7 @@ def test_weekly_issue_lifecycle(plan, data, tmp_path, monkeypatch):
     assert "llm-d/llm-d-router#4823" in confirmed
     assert "#4823 已讀完 diff" not in gh.issues[1]["body"]
     assert "llm-d-router review 2 則：2/2（#4801, #4823）" in gh.issues[1]["body"]
-    assert "- [x] #4698 寫出會失敗的回歸測試" in gh.issues[1]["body"]
+    assert "- [x] LMCache 新題目寫出會失敗的回歸測試" in gh.issues[1]["body"]
 
     # 下週一：結算 W50、關閉，開 W51，並帶入低時數提醒與未完成項目
     url, confirmed, _ = main.handle_issues(gh, "me/oss-tracker", plan, data, confirmed, date(2026, 12, 14), False)

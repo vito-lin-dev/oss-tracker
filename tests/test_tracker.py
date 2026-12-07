@@ -117,7 +117,7 @@ def test_quarter_end_marks_unmet_gate_off_track(plan, data):
 def test_week_checks(plan, data):
     week = status.evaluate_week(plan, data, set(), "2026-W50")
     results = {item["text"]: item["ok"] for item in week["auto"]}
-    assert results["LMCache #4698 開出 draft PR"] is True
+    assert results["LMCache 新題目開出 draft PR"] is True
     assert results["llm-d-router review 2 則"] is False  # 4823 是空白 approve
     week = status.evaluate_week(plan, data, {"llm-d/llm-d-router#4823"}, "2026-W50")
     assert {i["text"]: i["ok"] for i in week["auto"]}["llm-d-router review 2 則"] is True
@@ -128,14 +128,14 @@ def test_week_checks(plan, data):
 def test_auto_block_rewrite_keeps_manual_ticks_and_confirmations(plan, data):
     summary = status.build_summary(plan, data, set(), date(2026, 12, 9))
     body = weekly.render_new_body(summary, plan["weeks"][1], [], [])
-    body = body.replace("- [ ] llm-d/llm-d-router#4823 已讀完 diff", "- [x] llm-d/llm-d-router#4823 已讀完 diff")
-    body = body.replace("- [ ] 讀 nixl_store_l2_adapter.py 與 NixlObjPool", "- [x] 讀 nixl_store_l2_adapter.py 與 NixlObjPool")
+    body = body.replace("- [ ] `llm-d/llm-d-router#4823` 已讀完 diff", "- [x] `llm-d/llm-d-router#4823` 已讀完 diff")
+    body = body.replace("- [ ] 讀 LMCache 新題目相關的程式碼", "- [x] 讀 LMCache 新題目相關的程式碼")
     body = body.replace("投入時數：", "投入時數：18.5")
 
     rewritten = weekly.replace_auto_block(body, summary)
     parsed = weekly.parse_issue(rewritten)
     assert parsed["confirmed_reviews"] == {"llm-d/llm-d-router#4823"}
-    assert parsed["manual"]["讀 nixl_store_l2_adapter.py 與 NixlObjPool"] is True
+    assert parsed["manual"]["讀 LMCache 新題目相關的程式碼"] is True
     assert parsed["hours"] == 18.5
 
 
@@ -201,3 +201,15 @@ def test_annual_roadmap_and_upcoming(plan, data):
     assert all(t["status"] == status.UPCOMING for t in roadmap["Q3"]["targets"])
     assert roadmap["Q1"]["targets"][0]["required"] is True
     assert [w["label"] for w in summary["upcoming_weeks"]] == ["W7", "W8", "W9"]
+
+
+def test_issue_body_never_links_upstream(plan, data):
+    """週 Issue 不可出現會被 GitHub 自動連結的上游引用。"""
+    import re
+    summary = status.build_summary(plan, data, set(), date(2026, 12, 9))
+    body = weekly.render_new_body(summary, plan["weeks"][1], [], [])
+    outside_code = re.sub(r"`[^`]*`", "", body)
+    assert not re.search(r"[\w.-]+/[\w.-]+#\d+", outside_code)
+    assert "github.com/" not in body
+    # 舊格式（沒有反引號）的勾選也還認得
+    assert weekly.parse_issue("<!-- auto:start -->\n- [x] a/b#1 已讀完 diff\n<!-- auto:end -->")["confirmed_reviews"] == {"a/b#1"}
