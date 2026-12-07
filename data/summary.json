@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T03:25:41+00:00",
+  "generated_at": "2026-12-07T11:39:44+00:00",
   "today": "2026-12-07",
   "period": {
     "start": "2026-11-01",
@@ -679,7 +679,7 @@
         "done": false
       }
     ],
-    "issue_url": "https://github.com/vito-lin-dev/oss-tracker/issues/2"
+    "issue_url": "https://github.com/vito-lin-dev/oss-tracker/issues/3"
   },
   "projects": {
     "lmcache": {
@@ -701,16 +701,7 @@
           "reviews": 2
         }
       },
-      "waiting": [
-        {
-          "kind": "reply",
-          "number": 7223,
-          "title": "[Bugfix][MP][NIXL] Prevent pool slot leak when the same key is stored concurrently",
-          "url": "https://github.com/LMCache/LMCache/pull/7223",
-          "since": "2026-12-07T01:25:13Z",
-          "who": "maobaolong"
-        }
-      ],
+      "waiting": [],
       "stale_claims": [],
       "issues_commented": 0,
       "prs": [
