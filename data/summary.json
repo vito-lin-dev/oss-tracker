@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T22:45:28+00:00",
+  "generated_at": "2026-12-07T03:25:41+00:00",
   "today": "2026-12-07",
   "period": {
     "start": "2026-11-01",
@@ -701,7 +701,16 @@
           "reviews": 2
         }
       },
-      "waiting": [],
+      "waiting": [
+        {
+          "kind": "reply",
+          "number": 7223,
+          "title": "[Bugfix][MP][NIXL] Prevent pool slot leak when the same key is stored concurrently",
+          "url": "https://github.com/LMCache/LMCache/pull/7223",
+          "since": "2026-12-07T01:25:13Z",
+          "who": "maobaolong"
+        }
+      ],
       "stale_claims": [],
       "issues_commented": 0,
       "prs": [

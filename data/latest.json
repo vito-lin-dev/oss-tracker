@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T22:45:28+00:00",
+  "generated_at": "2026-12-07T03:25:41+00:00",
   "user": "vito-lin-dev",
   "projects": {
     "lmcache": {
@@ -21,9 +21,9 @@
           "closes_issues": [
             7222
           ],
-          "my_last_at": "2026-12-06T16:33:21Z",
-          "others_last_at": null,
-          "others_last_login": null
+          "my_last_at": "2026-12-07T01:24:37Z",
+          "others_last_at": "2026-12-07T01:25:13Z",
+          "others_last_login": "maobaolong"
         }
       ],
       "reviewed_prs": [],
