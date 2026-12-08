@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-07T12:38:09+00:00",
-  "today": "2026-12-07",
+  "generated_at": "2026-12-08T07:39:46+00:00",
+  "today": "2026-12-08",
   "period": {
     "start": "2026-11-01",
     "end": "2027-12-31"
@@ -56,8 +56,9 @@
       "project": "llm-d-router",
       "metric": "reviews",
       "label": "review 累計 70 則",
-      "value": 2,
+      "value": 3,
       "detail": [
+        5037,
         5002,
         4982
       ],
@@ -127,8 +128,9 @@
           "project": "llm-d-router",
           "metric": "reviews",
           "label": "llm-d-router review 累計 20 則",
-          "value": 2,
+          "value": 3,
           "detail": [
+            5037,
             5002,
             4982
           ],
@@ -176,8 +178,7 @@
             64768,
             64991,
             64995,
-            68709,
-            70611
+            68709
           ],
           "on_fail": null,
           "status": "open",
@@ -259,15 +260,16 @@
           "project": "llm-d-router",
           "metric": "reviews",
           "label": "llm-d-router review 累計 45 則",
-          "value": 2,
+          "value": 3,
           "detail": [
+            5037,
             5002,
             4982
           ],
           "on_fail": null,
-          "start": 2,
+          "start": 3,
           "target": 45,
-          "expected": 2.0,
+          "expected": 3.0,
           "status": "upcoming",
           "required": false
         },
@@ -374,15 +376,16 @@
           "project": "llm-d-router",
           "metric": "reviews",
           "label": "llm-d-router review 累計 70 則",
-          "value": 2,
+          "value": 3,
           "detail": [
+            5037,
             5002,
             4982
           ],
           "on_fail": null,
-          "start": 2,
+          "start": 3,
           "target": 70,
-          "expected": 2.0,
+          "expected": 3.0,
           "status": "upcoming",
           "required": false
         },
@@ -559,8 +562,9 @@
         "project": "llm-d-router",
         "metric": "reviews",
         "label": "llm-d-router review 累計 20 則",
-        "value": 2,
+        "value": 3,
         "detail": [
+          5037,
           5002,
           4982
         ],
@@ -607,8 +611,7 @@
           64768,
           64991,
           64995,
-          68709,
-          70611
+          68709
         ],
         "on_fail": null,
         "status": "open"
@@ -652,12 +655,12 @@
       {
         "text": "LMCache 新題目開出 draft PR",
         "ok": true,
-        "note": "1/1（#7223）"
+        "note": "2/1（#7260, #7223）"
       },
       {
         "text": "llm-d-router review 2 則",
         "ok": false,
-        "note": "0/2"
+        "note": "1/2（#5037）"
       },
       {
         "text": "NVSentinel review 1 則",
@@ -688,7 +691,7 @@
       "role": "maintainer",
       "goal": "名字列入 MAINTAINERS.md",
       "merged": 0,
-      "open": 1,
+      "open": 2,
       "reviews": 0,
       "pending_reviews": [],
       "owner": false,
@@ -701,19 +704,20 @@
           "reviews": 2
         }
       },
-      "waiting": [
-        {
-          "kind": "reply",
-          "number": 7223,
-          "title": "[Bugfix][MP][NIXL] Prevent pool slot leak when the same key is stored concurrently",
-          "url": "https://github.com/LMCache/LMCache/pull/7223",
-          "since": "2026-12-07T12:01:28Z",
-          "who": "maobaolong"
-        }
-      ],
+      "waiting": [],
       "stale_claims": [],
       "issues_commented": 0,
       "prs": [
+        {
+          "number": 7260,
+          "title": "[Bugfix][MP][NIXL] Wait for an in-flight dynamic store before skipping its key",
+          "url": "https://github.com/LMCache/LMCache/pull/7260",
+          "state": "OPEN",
+          "created": "2026-12-07",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        },
         {
           "number": 7223,
           "title": "[Bugfix][MP][NIXL] Prevent pool slot leak when the same key is stored concurrently",
@@ -736,13 +740,13 @@
       "goal": "CODEOWNERS 的一個目錄列入本人",
       "merged": 7,
       "open": 1,
-      "reviews": 2,
+      "reviews": 3,
       "pending_reviews": [],
       "owner": false,
       "owner_hits": {},
       "month": {
         "merged": 1,
-        "reviews": 2,
+        "reviews": 3,
         "targets": {
           "merged": 1,
           "reviews": 8
@@ -849,6 +853,14 @@
       ],
       "review_list": [
         {
+          "number": 5037,
+          "title": "fix(picker): keep max-score tie-break rotation per picker instance",
+          "url": "https://github.com/llm-d/llm-d-router/pull/5037",
+          "author": "rebel-jinhwan",
+          "date": "2026-12-07",
+          "pending": false
+        },
+        {
           "number": 5002,
           "title": "fix(predictedlatency): leave the unstated SLO unconstrained when a request sets only one",
           "url": "https://github.com/llm-d/llm-d-router/pull/5002",
@@ -898,7 +910,7 @@
       "role": "depth",
       "goal": "Rust frontend 與 engine lifecycle 區域 owner 認得的貢獻者",
       "merged": 1,
-      "open": 6,
+      "open": 5,
       "reviews": 0,
       "pending_reviews": [],
       "owner": null,
@@ -910,16 +922,7 @@
           "merged": 1
         }
       },
-      "waiting": [
-        {
-          "kind": "reply",
-          "number": 70611,
-          "title": "[Transformers backend] Migrate GLM-4.1V and GLM-OCR",
-          "url": "https://github.com/vllm-project/vllm/pull/70611",
-          "since": "2026-12-06T03:29:10Z",
-          "who": "zRzRzRzRzRzRzR"
-        }
-      ],
+      "waiting": [],
       "stale_claims": [],
       "issues_commented": 6,
       "prs": [
@@ -927,7 +930,7 @@
           "number": 70611,
           "title": "[Transformers backend] Migrate GLM-4.1V and GLM-OCR",
           "url": "https://github.com/vllm-project/vllm/pull/70611",
-          "state": "OPEN",
+          "state": "CLOSED",
           "created": "2026-11-29",
           "merged": null,
           "dirs": [],

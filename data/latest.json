@@ -1,10 +1,28 @@
 {
-  "generated_at": "2026-12-07T12:38:09+00:00",
+  "generated_at": "2026-12-08T07:39:46+00:00",
   "user": "vito-lin-dev",
   "projects": {
     "lmcache": {
       "repo": "LMCache/LMCache",
       "authored_prs": [
+        {
+          "number": 7260,
+          "title": "[Bugfix][MP][NIXL] Wait for an in-flight dynamic store before skipping its key",
+          "url": "https://github.com/LMCache/LMCache/pull/7260",
+          "state": "OPEN",
+          "is_draft": false,
+          "created_at": "2026-12-07T13:52:21Z",
+          "merged_at": null,
+          "closed_at": null,
+          "files": [
+            "lmcache/v1/distributed/l2_adapters/nixl_store_dynamic_l2_adapter.py",
+            "tests/v1/distributed/l2_adapters/nixl_store/test_nixl_store_dynamic_l2_adapter.py"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-12-08T00:59:50Z",
+          "others_last_at": "2026-12-07T21:56:20Z",
+          "others_last_login": "mercant1982"
+        },
         {
           "number": 7223,
           "title": "[Bugfix][MP][NIXL] Prevent pool slot leak when the same key is stored concurrently",
@@ -21,7 +39,7 @@
           "closes_issues": [
             7222
           ],
-          "my_last_at": "2026-12-07T11:44:43Z",
+          "my_last_at": "2026-12-08T04:23:06Z",
           "others_last_at": "2026-12-07T12:01:28Z",
           "others_last_login": "maobaolong"
         }
@@ -212,6 +230,21 @@
       ],
       "reviewed_prs": [
         {
+          "number": 5037,
+          "title": "fix(picker): keep max-score tie-break rotation per picker instance",
+          "url": "https://github.com/llm-d/llm-d-router/pull/5037",
+          "state": "OPEN",
+          "author": "rebel-jinhwan",
+          "reviews": [
+            {
+              "state": "COMMENTED",
+              "submitted_at": "2026-12-07T15:21:25Z",
+              "has_body": true,
+              "inline_comments": 0
+            }
+          ]
+        },
+        {
           "number": 5002,
           "title": "fix(predictedlatency): leave the unstated SLO unconstrained when a request sets only one",
           "url": "https://github.com/llm-d/llm-d-router/pull/5002",
@@ -291,11 +324,11 @@
           "number": 70611,
           "title": "[Transformers backend] Migrate GLM-4.1V and GLM-OCR",
           "url": "https://github.com/vllm-project/vllm/pull/70611",
-          "state": "OPEN",
+          "state": "CLOSED",
           "is_draft": false,
           "created_at": "2026-11-29T09:53:43Z",
           "merged_at": null,
-          "closed_at": null,
+          "closed_at": "2026-12-07T12:39:46Z",
           "files": [
             "docs/design/mm_processing.md",
             "docs/models/supported_models.md",
@@ -306,7 +339,7 @@
             "vllm/model_executor/models/registry.py"
           ],
           "closes_issues": [],
-          "my_last_at": "2026-11-29T16:46:43Z",
+          "my_last_at": "2026-12-07T12:39:46Z",
           "others_last_at": "2026-12-06T03:29:10Z",
           "others_last_login": "zRzRzRzRzRzRzR"
         },
