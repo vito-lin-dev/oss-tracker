@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-08T07:39:46+00:00",
-  "today": "2026-12-08",
+  "generated_at": "2026-12-09T06:43:54+00:00",
+  "today": "2026-12-09",
   "period": {
     "start": "2026-11-01",
     "end": "2027-12-31"
@@ -175,7 +175,6 @@
           "value": false,
           "detail": [
             64069,
-            64768,
             64991,
             64995,
             68709
@@ -608,7 +607,6 @@
         "value": false,
         "detail": [
           64069,
-          64768,
           64991,
           64995,
           68709
@@ -752,7 +750,16 @@
           "reviews": 8
         }
       },
-      "waiting": [],
+      "waiting": [
+        {
+          "kind": "reply",
+          "number": 5006,
+          "title": "fix(predictedlatency): divide TPOT by completion tokens instead of chunks",
+          "url": "https://github.com/llm-d/llm-d-router/pull/5006",
+          "since": "2026-12-08T16:05:01Z",
+          "who": "nilig"
+        }
+      ],
       "stale_claims": [],
       "issues_commented": 5,
       "prs": [
@@ -910,7 +917,7 @@
       "role": "depth",
       "goal": "Rust frontend 與 engine lifecycle 區域 owner 認得的貢獻者",
       "merged": 1,
-      "open": 5,
+      "open": 4,
       "reviews": 0,
       "pending_reviews": [],
       "owner": null,
@@ -924,7 +931,7 @@
       },
       "waiting": [],
       "stale_claims": [],
-      "issues_commented": 6,
+      "issues_commented": 7,
       "prs": [
         {
           "number": 70611,
@@ -970,7 +977,7 @@
           "number": 64768,
           "title": "[Bugfix][Rust Frontend] Fill files missing from a cached Hub snapshot instead of treating them as absent",
           "url": "https://github.com/vllm-project/vllm/pull/64768",
-          "state": "OPEN",
+          "state": "CLOSED",
           "created": "2026-10-31",
           "merged": null,
           "dirs": [],

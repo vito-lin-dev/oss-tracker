@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T07:39:46+00:00",
+  "generated_at": "2026-12-09T06:43:54+00:00",
   "user": "vito-lin-dev",
   "projects": {
     "lmcache": {
@@ -19,7 +19,7 @@
             "tests/v1/distributed/l2_adapters/nixl_store/test_nixl_store_dynamic_l2_adapter.py"
           ],
           "closes_issues": [],
-          "my_last_at": "2026-12-08T00:59:50Z",
+          "my_last_at": "2026-12-09T01:51:14Z",
           "others_last_at": "2026-12-07T21:56:20Z",
           "others_last_login": "mercant1982"
         },
@@ -86,8 +86,8 @@
             4970
           ],
           "my_last_at": "2026-12-06T11:44:48Z",
-          "others_last_at": null,
-          "others_last_login": null
+          "others_last_at": "2026-12-08T16:05:01Z",
+          "others_last_login": "nilig"
         },
         {
           "number": 4765,
@@ -263,7 +263,7 @@
           "number": 4982,
           "title": "Deprecate replaySocketPort and stop requesting KV-event replays",
           "url": "https://github.com/llm-d/llm-d-router/pull/4982",
-          "state": "OPEN",
+          "state": "MERGED",
           "author": "vMaroon",
           "reviews": [
             {
@@ -385,7 +385,7 @@
             "docs/deployment/k8s.md"
           ],
           "closes_issues": [],
-          "my_last_at": "2026-11-17T03:16:34Z",
+          "my_last_at": "2026-12-08T13:53:07Z",
           "others_last_at": "2026-11-12T16:10:02Z",
           "others_last_login": "EricYang801"
         },
@@ -404,7 +404,7 @@
             "vllm/v1/engine/core.py"
           ],
           "closes_issues": [],
-          "my_last_at": "2026-11-25T16:14:42Z",
+          "my_last_at": "2026-12-08T13:56:00Z",
           "others_last_at": "2026-11-16T15:04:26Z",
           "others_last_login": "kliuae"
         },
@@ -412,18 +412,18 @@
           "number": 64768,
           "title": "[Bugfix][Rust Frontend] Fill files missing from a cached Hub snapshot instead of treating them as absent",
           "url": "https://github.com/vllm-project/vllm/pull/64768",
-          "state": "OPEN",
+          "state": "CLOSED",
           "is_draft": false,
           "created_at": "2026-10-30T16:26:35Z",
           "merged_at": null,
-          "closed_at": null,
+          "closed_at": "2026-12-08T12:59:38Z",
           "files": [
             "rust/Cargo.lock",
             "rust/src/text/Cargo.toml",
             "rust/src/text/src/backend/hf/model_files.rs"
           ],
           "closes_issues": [],
-          "my_last_at": "2026-11-28T11:09:20Z",
+          "my_last_at": "2026-12-08T12:59:32Z",
           "others_last_at": null,
           "others_last_login": null
         },
@@ -518,7 +518,7 @@
           "created_at": "2026-10-25T14:45:57Z"
         }
       ],
-      "issues_commented": 6,
+      "issues_commented": 7,
       "owner_files": {}
     },
     "nvsentinel": {
