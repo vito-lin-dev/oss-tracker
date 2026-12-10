@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T06:43:54+00:00",
+  "generated_at": "2026-12-10T10:23:02+00:00",
   "user": "vito-lin-dev",
   "projects": {
     "lmcache": {
@@ -19,7 +19,7 @@
             "tests/v1/distributed/l2_adapters/nixl_store/test_nixl_store_dynamic_l2_adapter.py"
           ],
           "closes_issues": [],
-          "my_last_at": "2026-12-09T01:51:14Z",
+          "my_last_at": "2026-12-10T01:20:25Z",
           "others_last_at": "2026-12-07T21:56:20Z",
           "others_last_login": "mercant1982"
         },
@@ -27,11 +27,11 @@
           "number": 7223,
           "title": "[Bugfix][MP][NIXL] Prevent pool slot leak when the same key is stored concurrently",
           "url": "https://github.com/LMCache/LMCache/pull/7223",
-          "state": "OPEN",
+          "state": "MERGED",
           "is_draft": false,
           "created_at": "2026-12-06T16:20:04Z",
-          "merged_at": null,
-          "closed_at": null,
+          "merged_at": "2026-12-10T02:06:02Z",
+          "closed_at": "2026-12-10T02:06:02Z",
           "files": [
             "lmcache/v1/distributed/l2_adapters/nixl_store_l2_adapter.py",
             "tests/v1/distributed/l2_adapters/nixl_store/test_nixl_store_l2_adapter.py"
@@ -39,7 +39,7 @@
           "closes_issues": [
             7222
           ],
-          "my_last_at": "2026-12-08T04:23:06Z",
+          "my_last_at": "2026-12-10T01:20:36Z",
           "others_last_at": "2026-12-07T12:01:28Z",
           "others_last_login": "maobaolong"
         }
@@ -52,11 +52,11 @@
           "number": 7222,
           "title": "[Bug][MP][NIXL] NixlStoreL2Adapter leaks pool slots when two store tasks overlap on the same key",
           "url": "https://github.com/LMCache/LMCache/issues/7222",
-          "state": "OPEN",
+          "state": "CLOSED",
           "created_at": "2026-12-06T16:18:47Z"
         }
       ],
-      "issues_commented": 0,
+      "issues_commented": 1,
       "owner_files": {
         "MAINTAINERS.md": {
           "lines": []
@@ -85,9 +85,9 @@
           "closes_issues": [
             4970
           ],
-          "my_last_at": "2026-12-06T11:44:48Z",
-          "others_last_at": "2026-12-08T16:05:01Z",
-          "others_last_login": "nilig"
+          "my_last_at": "2026-12-10T00:50:26Z",
+          "others_last_at": "2026-12-09T23:38:49Z",
+          "others_last_login": "kaushikmitr"
         },
         {
           "number": 4765,
@@ -233,7 +233,7 @@
           "number": 5037,
           "title": "fix(picker): keep max-score tie-break rotation per picker instance",
           "url": "https://github.com/llm-d/llm-d-router/pull/5037",
-          "state": "OPEN",
+          "state": "MERGED",
           "author": "rebel-jinhwan",
           "reviews": [
             {
@@ -691,7 +691,7 @@
           "closes_issues": [
             2502
           ],
-          "my_last_at": "2026-12-04T15:07:36Z",
+          "my_last_at": "2026-12-10T08:06:23Z",
           "others_last_at": "2026-12-01T14:18:47Z",
           "others_last_login": "nacx"
         },
@@ -715,7 +715,7 @@
           "closes_issues": [
             3079
           ],
-          "my_last_at": "2026-12-01T05:04:37Z",
+          "my_last_at": "2026-12-10T08:21:32Z",
           "others_last_at": "2026-12-01T01:06:02Z",
           "others_last_login": "ericmariasis"
         }

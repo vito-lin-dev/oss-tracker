@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-09T06:43:54+00:00",
-  "today": "2026-12-09",
+  "generated_at": "2026-12-10T10:23:02+00:00",
+  "today": "2026-12-10",
   "period": {
     "start": "2026-11-01",
     "end": "2027-12-31"
@@ -115,13 +115,15 @@
           "project": "lmcache",
           "metric": "merged",
           "label": "LMCache 第一個 merged PR（年資起算日）",
-          "value": 0,
-          "detail": [],
+          "value": 1,
+          "detail": [
+            7223
+          ],
           "on_fail": "第二季把 vLLM 的時數全數移給 LMCache",
           "start": 0,
           "target": 1,
           "expected": 0.3,
-          "status": "on_track",
+          "status": "done",
           "required": true
         },
         {
@@ -549,13 +551,15 @@
         "project": "lmcache",
         "metric": "merged",
         "label": "LMCache 第一個 merged PR（年資起算日）",
-        "value": 0,
-        "detail": [],
+        "value": 1,
+        "detail": [
+          7223
+        ],
         "on_fail": "第二季把 vLLM 的時數全數移給 LMCache",
         "start": 0,
         "target": 1,
         "expected": 0.3,
-        "status": "on_track"
+        "status": "done"
       },
       {
         "project": "llm-d-router",
@@ -688,14 +692,14 @@
       "repo": "LMCache/LMCache",
       "role": "maintainer",
       "goal": "名字列入 MAINTAINERS.md",
-      "merged": 0,
-      "open": 2,
+      "merged": 1,
+      "open": 1,
       "reviews": 0,
       "pending_reviews": [],
       "owner": false,
       "owner_hits": {},
       "month": {
-        "merged": 0,
+        "merged": 1,
         "reviews": 0,
         "targets": {
           "merged": 1,
@@ -704,7 +708,7 @@
       },
       "waiting": [],
       "stale_claims": [],
-      "issues_commented": 0,
+      "issues_commented": 1,
       "prs": [
         {
           "number": 7260,
@@ -720,16 +724,22 @@
           "number": 7223,
           "title": "[Bugfix][MP][NIXL] Prevent pool slot leak when the same key is stored concurrently",
           "url": "https://github.com/LMCache/LMCache/pull/7223",
-          "state": "OPEN",
+          "state": "MERGED",
           "created": "2026-12-07",
-          "merged": null,
+          "merged": "2026-12-10",
           "dirs": [],
           "docs_dirs": []
         }
       ],
       "review_list": [],
       "features": [],
-      "unclassified": []
+      "unclassified": [
+        {
+          "number": 7223,
+          "title": "[Bugfix][MP][NIXL] Prevent pool slot leak when the same key is stored concurrently",
+          "url": "https://github.com/LMCache/LMCache/pull/7223"
+        }
+      ]
     },
     "llm-d-router": {
       "name": "llm-d-router",
@@ -750,16 +760,7 @@
           "reviews": 8
         }
       },
-      "waiting": [
-        {
-          "kind": "reply",
-          "number": 5006,
-          "title": "fix(predictedlatency): divide TPOT by completion tokens instead of chunks",
-          "url": "https://github.com/llm-d/llm-d-router/pull/5006",
-          "since": "2026-12-08T16:05:01Z",
-          "who": "nilig"
-        }
-      ],
+      "waiting": [],
       "stale_claims": [],
       "issues_commented": 5,
       "prs": [
