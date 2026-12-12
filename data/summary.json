@@ -673,11 +673,11 @@
     "manual": [
       {
         "text": "讀 LMCache 新題目相關的程式碼",
-        "done": false
+        "done": true
       },
       {
         "text": "LMCache 新題目寫出會失敗的回歸測試",
-        "done": false
+        "done": true
       },
       {
         "text": "讀完 pkg/epp/datalayer 並整理架構筆記",
