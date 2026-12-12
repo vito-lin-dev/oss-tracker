@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-11T11:33:46+00:00",
-  "today": "2026-12-11",
+  "generated_at": "2026-12-12T11:51:16+00:00",
+  "today": "2026-12-12",
   "period": {
     "start": "2026-11-01",
     "end": "2027-12-31"
@@ -657,7 +657,7 @@
       {
         "text": "LMCache 新題目開出 draft PR",
         "ok": true,
-        "note": "2/1（#7260, #7223）"
+        "note": "4/1（#7403, #7383, #7260, #7223）"
       },
       {
         "text": "llm-d-router review 2 則",
@@ -693,7 +693,7 @@
       "role": "maintainer",
       "goal": "名字列入 MAINTAINERS.md",
       "merged": 1,
-      "open": 1,
+      "open": 3,
       "reviews": 0,
       "pending_reviews": [],
       "owner": false,
@@ -706,10 +706,39 @@
           "reviews": 2
         }
       },
-      "waiting": [],
+      "waiting": [
+        {
+          "kind": "reply",
+          "number": 7383,
+          "title": "[Tests] Skip align-mode Mamba connector tests on vLLM without kv_connector_block_state",
+          "url": "https://github.com/LMCache/LMCache/pull/7383",
+          "since": "2026-12-12T01:24:06Z",
+          "who": "KuntaiDu"
+        }
+      ],
       "stale_claims": [],
       "issues_commented": 1,
       "prs": [
+        {
+          "number": 7403,
+          "title": "[Doc] Clarify in --prometheus-port help that lmcache server ignores it",
+          "url": "https://github.com/LMCache/LMCache/pull/7403",
+          "state": "OPEN",
+          "created": "2026-12-12",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        },
+        {
+          "number": 7383,
+          "title": "[Tests] Skip align-mode Mamba connector tests on vLLM without kv_connector_block_state",
+          "url": "https://github.com/LMCache/LMCache/pull/7383",
+          "state": "OPEN",
+          "created": "2026-12-11",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        },
         {
           "number": 7260,
           "title": "[Bugfix][MP][NIXL] Wait for an in-flight dynamic store before skipping its key",
@@ -918,7 +947,7 @@
       "role": "depth",
       "goal": "Rust frontend 與 engine lifecycle 區域 owner 認得的貢獻者",
       "merged": 1,
-      "open": 4,
+      "open": 5,
       "reviews": 0,
       "pending_reviews": [],
       "owner": null,
@@ -934,6 +963,16 @@
       "stale_claims": [],
       "issues_commented": 7,
       "prs": [
+        {
+          "number": 73641,
+          "title": "[Chore] Burn down the ty baseline: Phase 2, PR 10 (vllm/distributed/)",
+          "url": "https://github.com/vllm-project/vllm/pull/73641",
+          "state": "OPEN",
+          "created": "2026-12-11",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        },
         {
           "number": 70611,
           "title": "[Transformers backend] Migrate GLM-4.1V and GLM-OCR",

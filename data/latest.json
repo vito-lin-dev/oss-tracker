@@ -1,10 +1,45 @@
 {
-  "generated_at": "2026-12-11T11:33:46+00:00",
+  "generated_at": "2026-12-12T11:51:16+00:00",
   "user": "vito-lin-dev",
   "projects": {
     "lmcache": {
       "repo": "LMCache/LMCache",
       "authored_prs": [
+        {
+          "number": 7403,
+          "title": "[Doc] Clarify in --prometheus-port help that lmcache server ignores it",
+          "url": "https://github.com/LMCache/LMCache/pull/7403",
+          "state": "OPEN",
+          "is_draft": false,
+          "created_at": "2026-12-12T02:42:38Z",
+          "merged_at": null,
+          "closed_at": null,
+          "files": [
+            "docs/design/v1/mp_observability/README.md",
+            "lmcache/v1/mp_observability/config.py"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-12-12T03:15:27Z",
+          "others_last_at": null,
+          "others_last_login": null
+        },
+        {
+          "number": 7383,
+          "title": "[Tests] Skip align-mode Mamba connector tests on vLLM without kv_connector_block_state",
+          "url": "https://github.com/LMCache/LMCache/pull/7383",
+          "state": "OPEN",
+          "is_draft": false,
+          "created_at": "2026-12-11T13:41:46Z",
+          "merged_at": null,
+          "closed_at": null,
+          "files": [
+            "tests/integration/vllm/test_mp_connector_unfull_chunk.py"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-12-11T13:37:55Z",
+          "others_last_at": "2026-12-12T01:24:06Z",
+          "others_last_login": "KuntaiDu"
+        },
         {
           "number": 7260,
           "title": "[Bugfix][MP][NIXL] Wait for an in-flight dynamic store before skipping its key",
@@ -48,6 +83,13 @@
       "review_requests": [],
       "assigned_issues": [],
       "authored_issues": [
+        {
+          "number": 7382,
+          "title": "[CI] XPU unit tests fail in test_unfull_chunk_accepts_align_mode_mamba_with_draft_tokens",
+          "url": "https://github.com/LMCache/LMCache/issues/7382",
+          "state": "OPEN",
+          "created_at": "2026-12-11T13:26:14Z"
+        },
         {
           "number": 7222,
           "title": "[Bug][MP][NIXL] NixlStoreL2Adapter leaks pool slots when two store tasks overlap on the same key",
@@ -320,6 +362,51 @@
     "vllm": {
       "repo": "vllm-project/vllm",
       "authored_prs": [
+        {
+          "number": 73641,
+          "title": "[Chore] Burn down the ty baseline: Phase 2, PR 10 (vllm/distributed/)",
+          "url": "https://github.com/vllm-project/vllm/pull/73641",
+          "state": "OPEN",
+          "is_draft": false,
+          "created_at": "2026-12-11T12:00:54Z",
+          "merged_at": null,
+          "closed_at": null,
+          "files": [
+            "tools/pre_commit/ty-baseline.json",
+            "vllm/distributed/device_communicators/all2all.py",
+            "vllm/distributed/device_communicators/base_device_communicator.py",
+            "vllm/distributed/device_communicators/cuda_wrapper.py",
+            "vllm/distributed/device_communicators/flashinfer_pcie_ipc_all_reduce.py",
+            "vllm/distributed/device_communicators/mooncake_ep.py",
+            "vllm/distributed/device_communicators/shm_broadcast.py",
+            "vllm/distributed/device_communicators/shm_object_storage.py",
+            "vllm/distributed/ec_transfer/ec_connector/cpu/data/moriio.py",
+            "vllm/distributed/ec_transfer/ec_connector/mooncake/config.py",
+            "vllm/distributed/ec_transfer/ec_connector/mooncake/transfer.py",
+            "vllm/distributed/eplb/eplb_communicator.py",
+            "vllm/distributed/kv_transfer/kv_connector/v1/lmcache_connector.py",
+            "vllm/distributed/kv_transfer/kv_connector/v1/lmcache_integration/utils.py",
+            "vllm/distributed/kv_transfer/kv_connector/v1/lmcache_integration/vllm_v1_adapter.py",
+            "vllm/distributed/kv_transfer/kv_connector/v1/mooncake/mooncake_connector.py",
+            "vllm/distributed/kv_transfer/kv_connector/v1/mooncake_store/connector.py",
+            "vllm/distributed/kv_transfer/kv_connector/v1/mooncake_store/coordinator.py",
+            "vllm/distributed/kv_transfer/kv_connector/v1/mooncake_store/data.py",
+            "vllm/distributed/kv_transfer/kv_connector/v1/mooncake_store/scheduler.py",
+            "vllm/distributed/kv_transfer/kv_connector/v1/mooncake_store/worker.py",
+            "vllm/distributed/kv_transfer/kv_connector/v1/moriio/moriio_connector.py",
+            "vllm/distributed/kv_transfer/kv_connector/v1/moriio/moriio_engine.py",
+            "vllm/distributed/kv_transfer/kv_connector/v1/moriio/moriio_layout.py",
+            "vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py",
+            "vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py",
+            "vllm/distributed/kv_transfer/kv_connector/v1/umbp/runtime/standalone.py",
+            "vllm/distributed/parallel_state.py",
+            "vllm/distributed/weight_transfer/sparse_disk_engine.py"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-12-12T01:16:48Z",
+          "others_last_at": null,
+          "others_last_login": null
+        },
         {
           "number": 70611,
           "title": "[Transformers backend] Migrate GLM-4.1V and GLM-OCR",
