@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-12-12T11:51:16+00:00",
-  "today": "2026-12-12",
+  "today": "2026-12-13",
   "period": {
     "start": "2026-11-01",
     "end": "2027-12-31"
@@ -681,7 +681,7 @@
       },
       {
         "text": "讀完 pkg/epp/datalayer 並整理架構筆記",
-        "done": false
+        "done": true
       }
     ],
     "issue_url": "https://github.com/vito-lin-dev/oss-tracker/issues/4"
