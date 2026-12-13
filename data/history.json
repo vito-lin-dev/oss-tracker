@@ -1184,7 +1184,7 @@
     },
     "llm-d-router": {
       "merged": 7,
-      "reviews": 3,
+      "reviews": 4,
       "open": 1
     },
     "vllm": {

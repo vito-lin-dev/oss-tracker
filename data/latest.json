@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T11:51:16+00:00",
+  "generated_at": "2026-12-13T09:39:45+00:00",
   "user": "vito-lin-dev",
   "projects": {
     "lmcache": {
@@ -272,6 +272,21 @@
       ],
       "reviewed_prs": [
         {
+          "number": 5239,
+          "title": "fix(predictedlatency): keep the tightest TPOT SLO when a running request sets none",
+          "url": "https://github.com/llm-d/llm-d-router/pull/5239",
+          "state": "OPEN",
+          "author": "ZeXi0308",
+          "reviews": [
+            {
+              "state": "CHANGES_REQUESTED",
+              "submitted_at": "2026-12-13T04:11:25Z",
+              "has_body": true,
+              "inline_comments": 0
+            }
+          ]
+        },
+        {
           "number": 5037,
           "title": "fix(picker): keep max-score tie-break rotation per picker instance",
           "url": "https://github.com/llm-d/llm-d-router/pull/5037",
@@ -320,6 +335,14 @@
       "review_requests": [],
       "assigned_issues": [
         {
+          "number": 5246,
+          "title": "[Bug]: approx-prefix-cache-producer keeps the old prefix index when file discovery gives an endpoint a new address under the same name",
+          "url": "https://github.com/llm-d/llm-d-router/issues/5246",
+          "created_at": "2026-12-13T05:56:51Z",
+          "assigned_at": "2026-12-13T07:55:47Z",
+          "linked_prs": []
+        },
+        {
           "number": 4970,
           "title": "predicted-latency: TPOT divides by response chunks instead of output tokens",
           "url": "https://github.com/llm-d/llm-d-router/issues/4970",
@@ -351,7 +374,7 @@
           "created_at": "2026-11-14T04:26:32Z"
         }
       ],
-      "issues_commented": 5,
+      "issues_commented": 6,
       "owner_files": {
         "CODEOWNERS": {
           "lines": []

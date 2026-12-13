@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T11:51:16+00:00",
+  "generated_at": "2026-12-13T09:39:45+00:00",
   "today": "2026-12-13",
   "period": {
     "start": "2026-11-01",
@@ -56,8 +56,9 @@
       "project": "llm-d-router",
       "metric": "reviews",
       "label": "review 累計 70 則",
-      "value": 3,
+      "value": 4,
       "detail": [
+        5239,
         5037,
         5002,
         4982
@@ -66,7 +67,7 @@
       "start": 0,
       "target": 70,
       "expected": 6.4,
-      "status": "off_track"
+      "status": "behind"
     },
     {
       "project": "vllm",
@@ -130,8 +131,9 @@
           "project": "llm-d-router",
           "metric": "reviews",
           "label": "llm-d-router review 累計 20 則",
-          "value": 3,
+          "value": 4,
           "detail": [
+            5239,
             5037,
             5002,
             4982
@@ -140,7 +142,7 @@
           "start": 0,
           "target": 20,
           "expected": 6.9,
-          "status": "off_track",
+          "status": "behind",
           "required": true
         },
         {
@@ -261,16 +263,17 @@
           "project": "llm-d-router",
           "metric": "reviews",
           "label": "llm-d-router review 累計 45 則",
-          "value": 3,
+          "value": 4,
           "detail": [
+            5239,
             5037,
             5002,
             4982
           ],
           "on_fail": null,
-          "start": 3,
+          "start": 4,
           "target": 45,
-          "expected": 3.0,
+          "expected": 4.0,
           "status": "upcoming",
           "required": false
         },
@@ -377,16 +380,17 @@
           "project": "llm-d-router",
           "metric": "reviews",
           "label": "llm-d-router review 累計 70 則",
-          "value": 3,
+          "value": 4,
           "detail": [
+            5239,
             5037,
             5002,
             4982
           ],
           "on_fail": null,
-          "start": 3,
+          "start": 4,
           "target": 70,
-          "expected": 3.0,
+          "expected": 4.0,
           "status": "upcoming",
           "required": false
         },
@@ -565,8 +569,9 @@
         "project": "llm-d-router",
         "metric": "reviews",
         "label": "llm-d-router review 累計 20 則",
-        "value": 3,
+        "value": 4,
         "detail": [
+          5239,
           5037,
           5002,
           4982
@@ -575,7 +580,7 @@
         "start": 0,
         "target": 20,
         "expected": 6.9,
-        "status": "off_track"
+        "status": "behind"
       }
     ],
     "milestones": [
@@ -661,8 +666,8 @@
       },
       {
         "text": "llm-d-router review 2 則",
-        "ok": false,
-        "note": "1/2（#5037）"
+        "ok": true,
+        "note": "2/2（#5239, #5037）"
       },
       {
         "text": "NVSentinel review 1 則",
@@ -777,13 +782,13 @@
       "goal": "CODEOWNERS 的一個目錄列入本人",
       "merged": 7,
       "open": 1,
-      "reviews": 3,
+      "reviews": 4,
       "pending_reviews": [],
       "owner": false,
       "owner_hits": {},
       "month": {
         "merged": 1,
-        "reviews": 3,
+        "reviews": 4,
         "targets": {
           "merged": 1,
           "reviews": 8
@@ -791,7 +796,7 @@
       },
       "waiting": [],
       "stale_claims": [],
-      "issues_commented": 5,
+      "issues_commented": 6,
       "prs": [
         {
           "number": 5006,
@@ -889,6 +894,14 @@
         }
       ],
       "review_list": [
+        {
+          "number": 5239,
+          "title": "fix(predictedlatency): keep the tightest TPOT SLO when a running request sets none",
+          "url": "https://github.com/llm-d/llm-d-router/pull/5239",
+          "author": "ZeXi0308",
+          "date": "2026-12-13",
+          "pending": false
+        },
         {
           "number": 5037,
           "title": "fix(picker): keep max-score tie-break rotation per picker instance",
