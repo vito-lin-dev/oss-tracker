@@ -29,5 +29,41 @@
     "unfinished_manual": [],
     "settled_on": "2026-12-07",
     "settled_late": false
+  },
+  {
+    "id": "2026-W50",
+    "label": "W6",
+    "start": "2026-12-07",
+    "end": "2026-12-13",
+    "reduced": false,
+    "auto": [
+      {
+        "text": "LMCache 新題目開出 draft PR",
+        "ok": true,
+        "note": "4/1（#7403, #7383, #7260, #7223）"
+      },
+      {
+        "text": "llm-d-router review 2 則",
+        "ok": true,
+        "note": "2/2（#5239, #5037）"
+      },
+      {
+        "text": "NVSentinel review 1 則",
+        "ok": false,
+        "note": "0/1"
+      }
+    ],
+    "manual": {
+      "讀 LMCache 新題目相關的程式碼": true,
+      "LMCache 新題目寫出會失敗的回歸測試": true,
+      "讀完 pkg/epp/datalayer 並整理架構筆記": true
+    },
+    "hours": null,
+    "done": 5,
+    "total": 6,
+    "completion": 0.833,
+    "unfinished_manual": [],
+    "settled_on": "2026-12-14",
+    "settled_late": false
   }
 ]

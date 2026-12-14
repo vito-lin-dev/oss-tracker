@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T09:39:45+00:00",
+  "generated_at": "2026-12-14T06:22:49+00:00",
   "user": "vito-lin-dev",
   "projects": {
     "lmcache": {
@@ -115,11 +115,11 @@
           "number": 5006,
           "title": "fix(predictedlatency): divide TPOT by completion tokens instead of chunks",
           "url": "https://github.com/llm-d/llm-d-router/pull/5006",
-          "state": "OPEN",
+          "state": "MERGED",
           "is_draft": false,
           "created_at": "2026-12-06T12:20:13Z",
-          "merged_at": null,
-          "closed_at": null,
+          "merged_at": "2026-12-13T19:48:45Z",
+          "closed_at": "2026-12-13T19:48:45Z",
           "files": [
             "pkg/epp/framework/plugins/requesthandling/dataproducer/predictedlatency/requestcontrol_hooks.go",
             "pkg/epp/framework/plugins/requesthandling/dataproducer/predictedlatency/training_test.go"
@@ -128,7 +128,7 @@
             4970
           ],
           "my_last_at": "2026-12-10T00:50:26Z",
-          "others_last_at": "2026-12-09T23:38:49Z",
+          "others_last_at": "2026-12-13T19:42:50Z",
           "others_last_login": "kaushikmitr"
         },
         {
@@ -275,7 +275,7 @@
           "number": 5239,
           "title": "fix(predictedlatency): keep the tightest TPOT SLO when a running request sets none",
           "url": "https://github.com/llm-d/llm-d-router/pull/5239",
-          "state": "OPEN",
+          "state": "MERGED",
           "author": "ZeXi0308",
           "reviews": [
             {
@@ -340,14 +340,6 @@
           "url": "https://github.com/llm-d/llm-d-router/issues/5246",
           "created_at": "2026-12-13T05:56:51Z",
           "assigned_at": "2026-12-13T07:55:47Z",
-          "linked_prs": []
-        },
-        {
-          "number": 4970,
-          "title": "predicted-latency: TPOT divides by response chunks instead of output tokens",
-          "url": "https://github.com/llm-d/llm-d-router/issues/4970",
-          "created_at": "2026-12-04T22:02:37Z",
-          "assigned_at": "2026-12-05T00:00:38Z",
           "linked_prs": []
         }
       ],
@@ -509,12 +501,12 @@
           "merged_at": null,
           "closed_at": null,
           "files": [
-            "tests/entrypoints/launchers/test_shutdown.py",
+            "tests/entrypoints/e2e/launchers/test_shutdown.py",
             "vllm/entrypoints/launchers/launcher.py",
             "vllm/v1/engine/core.py"
           ],
           "closes_issues": [],
-          "my_last_at": "2026-12-08T13:56:00Z",
+          "my_last_at": "2026-12-14T04:47:52Z",
           "others_last_at": "2026-11-16T15:04:26Z",
           "others_last_login": "kliuae"
         },
