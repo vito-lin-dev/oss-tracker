@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-14T09:58:48+00:00",
-  "today": "2026-12-14",
+  "generated_at": "2026-12-15T16:00:30+00:00",
+  "today": "2026-12-16",
   "period": {
     "start": "2026-11-01",
     "end": "2027-12-31"
@@ -117,8 +117,10 @@
           "project": "lmcache",
           "metric": "merged",
           "label": "LMCache 第一個 merged PR（年資起算日）",
-          "value": 1,
+          "value": 3,
           "detail": [
+            7403,
+            7383,
             7223
           ],
           "on_fail": "第二季把 vLLM 的時數全數移給 LMCache",
@@ -556,8 +558,10 @@
         "project": "lmcache",
         "metric": "merged",
         "label": "LMCache 第一個 merged PR（年資起算日）",
-        "value": 1,
+        "value": 3,
         "detail": [
+          7403,
+          7383,
           7223
         ],
         "on_fail": "第二季把 vLLM 的時數全數移給 LMCache",
@@ -668,8 +672,8 @@
       },
       {
         "text": "在 datalayer 範圍開第 1 個 issue（附重現步驟）",
-        "ok": false,
-        "note": "0/1"
+        "ok": true,
+        "note": "1/1（#5309）"
       },
       {
         "text": "推進 vLLM #64991",
@@ -696,14 +700,14 @@
       "repo": "LMCache/LMCache",
       "role": "maintainer",
       "goal": "名字列入 MAINTAINERS.md",
-      "merged": 1,
-      "open": 3,
+      "merged": 3,
+      "open": 2,
       "reviews": 0,
       "pending_reviews": [],
       "owner": false,
       "owner_hits": {},
       "month": {
-        "merged": 1,
+        "merged": 3,
         "reviews": 0,
         "targets": {
           "merged": 1,
@@ -713,23 +717,33 @@
       "waiting": [
         {
           "kind": "reply",
-          "number": 7383,
-          "title": "[Tests] Skip align-mode Mamba connector tests on vLLM without kv_connector_block_state",
-          "url": "https://github.com/LMCache/LMCache/pull/7383",
-          "since": "2026-12-12T01:24:06Z",
-          "who": "KuntaiDu"
+          "number": 7260,
+          "title": "[Bugfix][MP][NIXL] Wait for an in-flight dynamic store before skipping its key",
+          "url": "https://github.com/LMCache/LMCache/pull/7260",
+          "since": "2026-12-15T15:44:49Z",
+          "who": "maobaolong"
         }
       ],
       "stale_claims": [],
       "issues_commented": 1,
       "prs": [
         {
+          "number": 7462,
+          "title": "[MP] Report EventBus overflow in cache-event dropped_events",
+          "url": "https://github.com/LMCache/LMCache/pull/7462",
+          "state": "OPEN",
+          "created": "2026-12-14",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        },
+        {
           "number": 7403,
           "title": "[Doc] Clarify in --prometheus-port help that lmcache server ignores it",
           "url": "https://github.com/LMCache/LMCache/pull/7403",
-          "state": "OPEN",
+          "state": "MERGED",
           "created": "2026-12-12",
-          "merged": null,
+          "merged": "2026-12-15",
           "dirs": [],
           "docs_dirs": []
         },
@@ -737,9 +751,9 @@
           "number": 7383,
           "title": "[Tests] Skip align-mode Mamba connector tests on vLLM without kv_connector_block_state",
           "url": "https://github.com/LMCache/LMCache/pull/7383",
-          "state": "OPEN",
+          "state": "MERGED",
           "created": "2026-12-11",
-          "merged": null,
+          "merged": "2026-12-15",
           "dirs": [],
           "docs_dirs": []
         },
@@ -768,6 +782,16 @@
       "features": [],
       "unclassified": [
         {
+          "number": 7403,
+          "title": "[Doc] Clarify in --prometheus-port help that lmcache server ignores it",
+          "url": "https://github.com/LMCache/LMCache/pull/7403"
+        },
+        {
+          "number": 7383,
+          "title": "[Tests] Skip align-mode Mamba connector tests on vLLM without kv_connector_block_state",
+          "url": "https://github.com/LMCache/LMCache/pull/7383"
+        },
+        {
           "number": 7223,
           "title": "[Bugfix][MP][NIXL] Prevent pool slot leak when the same key is stored concurrently",
           "url": "https://github.com/LMCache/LMCache/pull/7223"
@@ -795,7 +819,7 @@
       },
       "waiting": [],
       "stale_claims": [],
-      "issues_commented": 6,
+      "issues_commented": 7,
       "prs": [
         {
           "number": 5006,
