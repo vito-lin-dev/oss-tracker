@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T16:00:30+00:00",
+  "generated_at": "2026-12-16T09:49:46+00:00",
   "today": "2026-12-16",
   "period": {
     "start": "2026-11-01",
@@ -714,16 +714,7 @@
           "reviews": 2
         }
       },
-      "waiting": [
-        {
-          "kind": "reply",
-          "number": 7260,
-          "title": "[Bugfix][MP][NIXL] Wait for an in-flight dynamic store before skipping its key",
-          "url": "https://github.com/LMCache/LMCache/pull/7260",
-          "since": "2026-12-15T15:44:49Z",
-          "who": "maobaolong"
-        }
-      ],
+      "waiting": [],
       "stale_claims": [],
       "issues_commented": 1,
       "prs": [
