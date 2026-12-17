@@ -1290,9 +1290,9 @@
   {
     "date": "2026-12-17",
     "lmcache": {
-      "merged": 3,
+      "merged": 4,
       "reviews": 0,
-      "open": 2
+      "open": 1
     },
     "llm-d-router": {
       "merged": 8,
@@ -1302,7 +1302,7 @@
     "vllm": {
       "merged": 1,
       "reviews": 0,
-      "open": 5
+      "open": 6
     },
     "nvsentinel": {
       "merged": 5,

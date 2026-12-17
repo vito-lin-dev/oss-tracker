@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T02:21:30+00:00",
+  "generated_at": "2026-12-17T11:46:14+00:00",
   "today": "2026-12-17",
   "period": {
     "start": "2026-11-01",
@@ -86,24 +86,24 @@
     },
     {
       "project": "vllm",
-      "metric": "reviews",
-      "label": "review 累計 5 則",
-      "value": 0,
-      "detail": [],
-      "on_fail": null,
-      "start": 0,
-      "target": 5,
-      "expected": 0.5,
-      "status": "on_track"
-    },
-    {
-      "project": "nvsentinel",
       "metric": "owner_listed",
-      "label": "列入 OWNERS 的 reviewer",
+      "label": "列入 Active Reviewers 名單",
       "value": false,
       "detail": [],
       "on_fail": null,
       "status": "open"
+    },
+    {
+      "project": "vllm",
+      "metric": "reviews_resolved",
+      "label": "reviewed PR 累計 45 個",
+      "value": 0,
+      "detail": [],
+      "on_fail": null,
+      "start": 0,
+      "target": 45,
+      "expected": 4.9,
+      "status": "off_track"
     }
   ],
   "roadmap": [
@@ -117,10 +117,11 @@
           "project": "lmcache",
           "metric": "merged",
           "label": "LMCache 第一個 merged PR（年資起算日）",
-          "value": 3,
+          "value": 4,
           "detail": [
             7403,
             7383,
+            7260,
             7223
           ],
           "on_fail": "第二季把 vLLM 的時數全數移給 LMCache",
@@ -207,16 +208,16 @@
           "required": false
         },
         {
-          "project": "nvsentinel",
-          "metric": "reviews",
-          "label": "NVSentinel review 累計 3 則",
+          "project": "vllm",
+          "metric": "reviews_resolved",
+          "label": "vLLM reviewed PR 累計 10 個（檢查節奏）",
           "value": 0,
           "detail": [],
           "on_fail": null,
           "start": 0,
-          "target": 3,
-          "expected": 1.2,
-          "status": "behind",
+          "target": 10,
+          "expected": 4.1,
+          "status": "off_track",
           "required": false
         }
       ]
@@ -316,27 +317,24 @@
         },
         {
           "project": "vllm",
-          "metric": "reviews",
-          "label": "vLLM review 累計 2 則",
+          "metric": "reviews_resolved",
+          "label": "vLLM reviewed PR 累計 25 個",
           "value": 0,
           "detail": [],
           "on_fail": null,
           "start": 0,
-          "target": 2,
+          "target": 25,
           "expected": 0.0,
           "status": "upcoming",
           "required": false
         },
         {
-          "project": "nvsentinel",
-          "metric": "reviews",
-          "label": "NVSentinel review 累計 6 則",
-          "value": 0,
+          "project": "vllm",
+          "metric": "manual",
+          "label": "已向 njhill 或 mentor 表明想往 reviewer 走",
+          "value": false,
           "detail": [],
           "on_fail": null,
-          "start": 0,
-          "target": 6,
-          "expected": 0.0,
           "status": "upcoming",
           "required": false
         }
@@ -416,24 +414,14 @@
         },
         {
           "project": "vllm",
-          "metric": "reviews",
-          "label": "vLLM review 累計 4 則",
+          "metric": "reviews_resolved",
+          "label": "vLLM reviewed PR 累計 45 個",
           "value": 0,
           "detail": [],
           "on_fail": null,
           "start": 0,
-          "target": 4,
+          "target": 45,
           "expected": 0.0,
-          "status": "upcoming",
-          "required": false
-        },
-        {
-          "project": "nvsentinel",
-          "metric": "manual",
-          "label": "已被提名為 Reviewer",
-          "value": false,
-          "detail": [],
-          "on_fail": null,
           "status": "upcoming",
           "required": false
         }
@@ -482,21 +470,8 @@
         },
         {
           "project": "vllm",
-          "metric": "reviews",
-          "label": "vLLM review 累計 5 則",
-          "value": 0,
-          "detail": [],
-          "on_fail": null,
-          "start": 0,
-          "target": 5,
-          "expected": 0.0,
-          "status": "upcoming",
-          "required": false
-        },
-        {
-          "project": "nvsentinel",
           "metric": "owner_listed",
-          "label": "NVSentinel 列入 OWNERS 的 reviewer",
+          "label": "vLLM 列入 Active Reviewers 名單",
           "value": false,
           "detail": [],
           "on_fail": null,
@@ -514,6 +489,7 @@
       "end": "2026-12-27",
       "reduced": false,
       "items": [
+        "vLLM review 2 則",
         "LMCache PR 上的 review 意見都已回覆",
         "llm-d-router review 2 則",
         "datalayer 第 1 個 PR 送出",
@@ -539,6 +515,7 @@
       "end": "2027-01-10",
       "reduced": false,
       "items": [
+        "vLLM review 2 則",
         "選定第 1 個 feature，開 issue 寫設計",
         "llm-d-router review 2 則",
         "第 2 篇文章完稿"
@@ -558,10 +535,11 @@
         "project": "lmcache",
         "metric": "merged",
         "label": "LMCache 第一個 merged PR（年資起算日）",
-        "value": 3,
+        "value": 4,
         "detail": [
           7403,
           7383,
+          7260,
           7223
         ],
         "on_fail": "第二季把 vLLM 的時數全數移給 LMCache",
@@ -644,16 +622,16 @@
         "status": "on_track"
       },
       {
-        "project": "nvsentinel",
-        "metric": "reviews",
-        "label": "NVSentinel review 累計 3 則",
+        "project": "vllm",
+        "metric": "reviews_resolved",
+        "label": "vLLM reviewed PR 累計 10 個（檢查節奏）",
         "value": 0,
         "detail": [],
         "on_fail": null,
         "start": 0,
-        "target": 3,
-        "expected": 1.2,
-        "status": "behind"
+        "target": 10,
+        "expected": 4.1,
+        "status": "off_track"
       }
     ]
   },
@@ -665,6 +643,11 @@
     "reduced": false,
     "planned": true,
     "auto": [
+      {
+        "text": "vLLM review 2 則",
+        "ok": false,
+        "note": "0/2"
+      },
       {
         "text": "llm-d-router review 2 則",
         "ok": false,
@@ -700,14 +683,16 @@
       "repo": "LMCache/LMCache",
       "role": "maintainer",
       "goal": "名字列入 MAINTAINERS.md",
-      "merged": 3,
-      "open": 2,
+      "merged": 4,
+      "open": 1,
       "reviews": 0,
+      "reviews_resolved": 0,
+      "has_focus": false,
       "pending_reviews": [],
       "owner": false,
       "owner_hits": {},
       "month": {
-        "merged": 3,
+        "merged": 4,
         "reviews": 0,
         "targets": {
           "merged": 1,
@@ -752,9 +737,9 @@
           "number": 7260,
           "title": "[Bugfix][MP][NIXL] Wait for an in-flight dynamic store before skipping its key",
           "url": "https://github.com/LMCache/LMCache/pull/7260",
-          "state": "OPEN",
+          "state": "MERGED",
           "created": "2026-12-07",
-          "merged": null,
+          "merged": "2026-12-17",
           "dirs": [],
           "docs_dirs": []
         },
@@ -783,6 +768,11 @@
           "url": "https://github.com/LMCache/LMCache/pull/7383"
         },
         {
+          "number": 7260,
+          "title": "[Bugfix][MP][NIXL] Wait for an in-flight dynamic store before skipping its key",
+          "url": "https://github.com/LMCache/LMCache/pull/7260"
+        },
+        {
           "number": 7223,
           "title": "[Bugfix][MP][NIXL] Prevent pool slot leak when the same key is stored concurrently",
           "url": "https://github.com/LMCache/LMCache/pull/7223"
@@ -797,6 +787,8 @@
       "merged": 8,
       "open": 1,
       "reviews": 4,
+      "reviews_resolved": 3,
+      "has_focus": false,
       "pending_reviews": [],
       "owner": false,
       "owner_hits": {},
@@ -924,7 +916,9 @@
           "url": "https://github.com/llm-d/llm-d-router/pull/5239",
           "author": "ZeXi0308",
           "date": "2026-12-13",
-          "pending": false
+          "pending": false,
+          "resolved": true,
+          "focus": false
         },
         {
           "number": 5037,
@@ -932,7 +926,9 @@
           "url": "https://github.com/llm-d/llm-d-router/pull/5037",
           "author": "rebel-jinhwan",
           "date": "2026-12-07",
-          "pending": false
+          "pending": false,
+          "resolved": true,
+          "focus": false
         },
         {
           "number": 5002,
@@ -940,7 +936,9 @@
           "url": "https://github.com/llm-d/llm-d-router/pull/5002",
           "author": "ZeXi0308",
           "date": "2026-12-06",
-          "pending": false
+          "pending": false,
+          "resolved": false,
+          "focus": false
         },
         {
           "number": 4982,
@@ -948,7 +946,9 @@
           "url": "https://github.com/llm-d/llm-d-router/pull/4982",
           "author": "vMaroon",
           "date": "2026-12-06",
-          "pending": false
+          "pending": false,
+          "resolved": true,
+          "focus": false
         }
       ],
       "target_dirs": {
@@ -983,33 +983,37 @@
       "name": "vLLM",
       "repo": "vllm-project/vllm",
       "role": "depth",
-      "goal": "Rust frontend 與 engine lifecycle 區域 owner 認得的貢獻者",
+      "goal": "列入 Active Reviewers 名單（engine 關閉流程與 Rust frontend）",
       "merged": 1,
-      "open": 5,
+      "open": 6,
       "reviews": 0,
+      "reviews_resolved": 0,
+      "has_focus": true,
       "pending_reviews": [],
-      "owner": null,
+      "owner": false,
       "owner_hits": {},
       "month": {
         "merged": 0,
         "reviews": 0,
         "targets": {
-          "merged": 1
+          "merged": 1,
+          "reviews": 8
         }
       },
-      "waiting": [
-        {
-          "kind": "reply",
-          "number": 64991,
-          "title": "[Bugfix][Core] Abort requests still running at the --shutdown-timeout drain deadline",
-          "url": "https://github.com/vllm-project/vllm/pull/64991",
-          "since": "2026-12-17T01:50:20Z",
-          "who": "njhill"
-        }
-      ],
+      "waiting": [],
       "stale_claims": [],
       "issues_commented": 7,
       "prs": [
+        {
+          "number": 75132,
+          "title": "[Chore] Burn down the ty baseline: Phase 2, PR 9a (vllm/v1/attention/)",
+          "url": "https://github.com/vllm-project/vllm/pull/75132",
+          "state": "DRAFT",
+          "created": "2026-12-17",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        },
         {
           "number": 73641,
           "title": "[Chore] Burn down the ty baseline: Phase 2, PR 10 (vllm/distributed/)",
@@ -1106,20 +1110,20 @@
     "nvsentinel": {
       "name": "NVSentinel",
       "repo": "NVIDIA/NVSentinel",
-      "role": "depth",
-      "goal": "列入 OWNERS 或 OWNERS_ALIASES 的 reviewer",
+      "role": "auxiliary",
+      "goal": null,
       "merged": 5,
       "open": 0,
       "reviews": 0,
+      "reviews_resolved": 0,
+      "has_focus": false,
       "pending_reviews": [],
-      "owner": false,
+      "owner": null,
       "owner_hits": {},
       "month": {
         "merged": 0,
         "reviews": 0,
-        "targets": {
-          "reviews": 1
-        }
+        "targets": {}
       },
       "waiting": [],
       "stale_claims": [],
@@ -1186,6 +1190,8 @@
       "merged": 0,
       "open": 2,
       "reviews": 0,
+      "reviews_resolved": 0,
+      "has_focus": false,
       "pending_reviews": [],
       "owner": null,
       "owner_hits": {},

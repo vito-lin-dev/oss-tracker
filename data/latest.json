@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T02:21:30+00:00",
+  "generated_at": "2026-12-17T11:46:14+00:00",
   "user": "vito-lin-dev",
   "projects": {
     "lmcache": {
@@ -68,11 +68,11 @@
           "number": 7260,
           "title": "[Bugfix][MP][NIXL] Wait for an in-flight dynamic store before skipping its key",
           "url": "https://github.com/LMCache/LMCache/pull/7260",
-          "state": "OPEN",
+          "state": "MERGED",
           "is_draft": false,
           "created_at": "2026-12-07T13:52:21Z",
-          "merged_at": null,
-          "closed_at": null,
+          "merged_at": "2026-12-17T09:46:48Z",
+          "closed_at": "2026-12-17T09:46:48Z",
           "files": [
             "lmcache/v1/distributed/l2_adapters/nixl_store_dynamic_l2_adapter.py",
             "tests/v1/distributed/l2_adapters/nixl_store/test_nixl_store_dynamic_l2_adapter.py"
@@ -328,6 +328,14 @@
           "url": "https://github.com/llm-d/llm-d-router/pull/5239",
           "state": "MERGED",
           "author": "ZeXi0308",
+          "merged_at": "2026-12-13T20:19:52Z",
+          "closed_at": "2026-12-13T20:19:52Z",
+          "files": [
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/predictedlatency/dataproducer_hooks_test.go",
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/predictedlatency/plugin_test.go",
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/predictedlatency/running_request_tpot_slo_queue.go",
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/predictedlatency/running_request_tpot_slo_queue_test.go"
+          ],
           "reviews": [
             {
               "state": "CHANGES_REQUESTED",
@@ -343,6 +351,14 @@
           "url": "https://github.com/llm-d/llm-d-router/pull/5037",
           "state": "MERGED",
           "author": "rebel-jinhwan",
+          "merged_at": "2026-12-09T15:17:27Z",
+          "closed_at": "2026-12-09T15:17:27Z",
+          "files": [
+            "pkg/epp/framework/plugins/scheduling/picker/common.go",
+            "pkg/epp/framework/plugins/scheduling/picker/maxscore/README.md",
+            "pkg/epp/framework/plugins/scheduling/picker/maxscore/picker.go",
+            "pkg/epp/framework/plugins/scheduling/picker/maxscore/picker_test.go"
+          ],
           "reviews": [
             {
               "state": "COMMENTED",
@@ -358,6 +374,14 @@
           "url": "https://github.com/llm-d/llm-d-router/pull/5002",
           "state": "OPEN",
           "author": "ZeXi0308",
+          "merged_at": null,
+          "closed_at": null,
+          "files": [
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/predictedlatency/README.md",
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/predictedlatency/dataproducer_hooks_test.go",
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/predictedlatency/prediction.go",
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/predictedlatency/prediction_test.go"
+          ],
           "reviews": [
             {
               "state": "COMMENTED",
@@ -373,6 +397,22 @@
           "url": "https://github.com/llm-d/llm-d-router/pull/4982",
           "state": "MERGED",
           "author": "vMaroon",
+          "merged_at": "2026-12-08T12:14:09Z",
+          "closed_at": "2026-12-08T12:14:09Z",
+          "files": [
+            "docs/discovery.md",
+            "pkg/epp/framework/plugins/datalayer/source/kvevents/README.md",
+            "pkg/epp/framework/plugins/datalayer/source/kvevents/source.go",
+            "pkg/epp/framework/plugins/datalayer/source/kvevents/source_test.go",
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/preciseprefixcache/README.md",
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/preciseprefixcache/extractor.go",
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/preciseprefixcache/extractor_test.go",
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/preciseprefixcache/file_discovery_test.go",
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/preciseprefixcache/producer.go",
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/preciseprefixcache/producer_test.go",
+            "pkg/kvevents/pool.go",
+            "pkg/kvevents/pool_test.go"
+          ],
           "reviews": [
             {
               "state": "COMMENTED",
@@ -435,6 +475,40 @@
     "vllm": {
       "repo": "vllm-project/vllm",
       "authored_prs": [
+        {
+          "number": 75132,
+          "title": "[Chore] Burn down the ty baseline: Phase 2, PR 9a (vllm/v1/attention/)",
+          "url": "https://github.com/vllm-project/vllm/pull/75132",
+          "state": "OPEN",
+          "is_draft": true,
+          "created_at": "2026-12-17T04:12:31Z",
+          "merged_at": null,
+          "closed_at": null,
+          "files": [
+            "tools/pre_commit/ty-baseline.json",
+            "vllm/v1/attention/backends/flash_attn.py",
+            "vllm/v1/attention/backends/flashinfer.py",
+            "vllm/v1/attention/backends/flex_attention.py",
+            "vllm/v1/attention/backends/gdn_attn.py",
+            "vllm/v1/attention/backends/hpc_attn.py",
+            "vllm/v1/attention/backends/linear_attn.py",
+            "vllm/v1/attention/backends/mamba_attn.py",
+            "vllm/v1/attention/backends/mla/amx_mla.py",
+            "vllm/v1/attention/backends/mla/flashattn_mla.py",
+            "vllm/v1/attention/backends/mla/flashmla_sparse.py",
+            "vllm/v1/attention/backends/mla/prefill/flashinfer.py",
+            "vllm/v1/attention/backends/mla/sparse_swa.py",
+            "vllm/v1/attention/backends/registry.py",
+            "vllm/v1/attention/backends/utils.py",
+            "vllm/v1/attention/ops/cp_common.py",
+            "vllm/v1/attention/ops/dcp.py",
+            "vllm/v1/attention/ops/triton_unified_attention.py"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-12-17T00:50:46Z",
+          "others_last_at": null,
+          "others_last_login": null
+        },
         {
           "number": 73641,
           "title": "[Chore] Burn down the ty baseline: Phase 2, PR 10 (vllm/distributed/)",
@@ -560,12 +634,15 @@
           "closed_at": null,
           "files": [
             "tests/entrypoints/e2e/launchers/test_shutdown.py",
+            "vllm/config/vllm.py",
+            "vllm/engine/arg_utils.py",
+            "vllm/entrypoints/launchers/dp_supervisor.py",
             "vllm/entrypoints/launchers/launcher.py",
             "vllm/v1/engine/core.py"
           ],
           "closes_issues": [],
-          "my_last_at": "2026-12-14T04:47:52Z",
-          "others_last_at": "2026-12-17T01:50:20Z",
+          "my_last_at": "2026-12-17T06:44:09Z",
+          "others_last_at": "2026-12-17T05:09:23Z",
           "others_last_login": "njhill"
         },
         {
@@ -650,6 +727,12 @@
           "url": "https://github.com/vllm-project/vllm/pull/59368",
           "state": "OPEN",
           "author": "drakosha",
+          "merged_at": null,
+          "closed_at": null,
+          "files": [
+            "tests/v1/worker/test_gpu_model_runner_v2_cudagraph_profiling.py",
+            "vllm/v1/worker/gpu/cudagraph_utils.py"
+          ],
           "reviews": [
             {
               "state": "COMMENTED",
@@ -679,7 +762,11 @@
         }
       ],
       "issues_commented": 7,
-      "owner_files": {}
+      "owner_files": {
+        "docs/community/reviewers.md": {
+          "lines": []
+        }
+      }
     },
     "nvsentinel": {
       "repo": "NVIDIA/NVSentinel",
@@ -814,14 +901,7 @@
         }
       ],
       "issues_commented": 1,
-      "owner_files": {
-        "OWNERS": {
-          "lines": []
-        },
-        "OWNERS_ALIASES": {
-          "lines": []
-        }
-      }
+      "owner_files": {}
     },
     "agent-router": {
       "repo": "theagentrouter/agent-router",
