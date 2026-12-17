@@ -160,6 +160,30 @@ def counted_reviews(project_data, confirmed=frozenset(), start=None, until=None)
     return result
 
 
+def resolved_reviews(project_data, confirmed=frozenset(), until=None):
+    """有實質 review、且 PR 已經 merge 或關閉的 PR，全期計算。
+
+    這是 vLLM reviewer 門檻的算法（docs/community/reviewers.md 的 reviewed PR）。
+    計入日期取「review 日」與「PR 結案日」較晚的那一天。
+    """
+    result = []
+    for pr, review_day, pending in review_entries(project_data, confirmed):
+        if pending or pr["state"] == "OPEN":
+            continue
+        resolved_day = local_date(pr.get("merged_at") or pr.get("closed_at")) or review_day
+        day = max(review_day, resolved_day)
+        if until and day > until:
+            continue
+        result.append((pr, day))
+    return result
+
+
+def in_focus(pr, project_plan):
+    """PR 有沒有動到專案設定的專注領域（focus_paths）。"""
+    prefixes = project_plan.get("focus_paths", [])
+    return any(path.startswith(prefix) for path in pr.get("files", []) for prefix in prefixes)
+
+
 def pending_reviews(project_data, confirmed=frozenset(), start=None):
     return [
         (pr, day) for pr, day, pending in review_entries(project_data, confirmed)

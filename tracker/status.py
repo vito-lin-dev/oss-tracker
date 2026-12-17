@@ -75,6 +75,9 @@ def metric_value(target, plan, data, confirmed, until=None):
     if metric == "reviews":
         reviews = m.counted_reviews(project_data, confirmed, start=period_start, until=until)
         return len(reviews), [pr["number"] for pr, _ in reviews]
+    if metric == "reviews_resolved":
+        reviews = m.resolved_reviews(project_data, confirmed, until=until)
+        return len(reviews), [pr["number"] for pr, _ in reviews]
     if metric == "merged_in_target":
         by_dir = m.merged_in_target(project_data, project_plan, until=until)
         if target.get("dir"):
@@ -321,6 +324,8 @@ def project_overview(plan, data, confirmed, today):
             "merged": len(m.merged_prs(project_data)),
             "open": len(m.open_prs(project_data)),
             "reviews": len(reviews),
+            "reviews_resolved": len(m.resolved_reviews(project_data, confirmed)),
+            "has_focus": bool(project_plan.get("focus_paths")),
             "pending_reviews": [
                 {"number": pr["number"], "title": pr["title"], "url": pr["url"], "date": day.isoformat()}
                 for pr, day in m.pending_reviews(project_data, confirmed, start=period_start)
@@ -339,7 +344,8 @@ def project_overview(plan, data, confirmed, today):
         row["prs"] = pr_rows(project_data, project_plan)
         row["review_list"] = [
             {"number": pr["number"], "title": pr["title"], "url": pr["url"], "author": pr["author"],
-             "date": day.isoformat(), "pending": pending}
+             "date": day.isoformat(), "pending": pending,
+             "resolved": pr["state"] != "OPEN", "focus": m.in_focus(pr, project_plan)}
             for pr, day, pending in m.review_entries(project_data, confirmed)
             if day >= period_start
         ]

@@ -213,3 +213,40 @@ def test_issue_body_never_links_upstream(plan, data):
     assert "github.com/" not in body
     # 舊格式（沒有反引號）的勾選也還認得
     assert weekly.parse_issue("<!-- auto:start -->\n- [x] a/b#1 已讀完 diff\n<!-- auto:end -->")["confirmed_reviews"] == {"a/b#1"}
+
+
+def test_resolved_reviews_and_focus(plan, data):
+    vllm = data["projects"]["vllm"]
+    vllm["reviewed_prs"] = [
+        # 有實質 review，PR 在 12/12 merge：12/12 起計入
+        {**conftest_reviewed(70001, "MERGED", "2026-12-10T01:00:00Z", True), "merged_at": "2026-12-12T01:00:00Z",
+         "files": ["rust/src/server/src/lib.rs"]},
+        # 有實質 review，PR 還開著：不計入
+        {**conftest_reviewed(70002, "OPEN", "2026-12-10T01:00:00Z", True), "files": ["vllm/v1/engine/core.py"]},
+        # 只有空白 approve：不計入
+        {**conftest_reviewed(70003, "CLOSED", "2026-12-10T01:00:00Z", False), "closed_at": "2026-12-11T01:00:00Z"},
+    ]
+    assert [pr["number"] for pr, _ in m.resolved_reviews(vllm)] == [70001]
+    assert m.resolved_reviews(vllm, until=date(2026, 12, 11)) == []
+    vllm_plan = plan["projects"]["vllm"]
+    assert m.in_focus(vllm["reviewed_prs"][0], vllm_plan) and m.in_focus(vllm["reviewed_prs"][1], vllm_plan)
+    assert not m.in_focus(vllm["reviewed_prs"][2], vllm_plan)
+
+    summary = status.build_summary(plan, data, set(), date(2026, 12, 17))
+    annual = {(t["project"], t["metric"]): t for t in summary["annual"]}
+    assert annual[("vllm", "reviews_resolved")]["value"] == 1 and annual[("vllm", "reviews_resolved")]["target"] == 45
+    assert annual[("vllm", "owner_listed")]["status"] == status.UNKNOWN  # 假資料沒有名單檔
+    assert not any(t["project"] == "nvsentinel" for t in summary["annual"])
+    assert summary["projects"]["nvsentinel"]["role"] == "auxiliary"
+    assert summary["projects"]["vllm"]["reviews_resolved"] == 1
+    # 本週（W7）的自動項目有 vLLM review，沒有 NVSentinel
+    texts = [i["text"] for i in summary["week"]["auto"]]
+    assert "vLLM review 2 則" in texts and not any("NVSentinel" in t for t in texts)
+
+
+def conftest_reviewed(number, state, when, substantive):
+    return {
+        "number": number, "title": f"PR {number}", "url": f"https://example.com/pull/{number}", "state": state,
+        "author": "someone",
+        "reviews": [{"state": "COMMENTED", "submitted_at": when, "has_body": substantive, "inline_comments": 0}],
+    }

@@ -10,8 +10,8 @@ import yaml
 
 PLAN_PATH = Path(__file__).resolve().parent.parent / "plan.yaml"
 
-METRICS = {"merged", "reviews", "merged_in_target", "features", "prs_resolved", "owner_listed", "manual"}
-NUMERIC_METRICS = {"merged", "reviews", "merged_in_target", "features"}
+METRICS = {"merged", "reviews", "reviews_resolved", "merged_in_target", "features", "prs_resolved", "owner_listed", "manual"}
+NUMERIC_METRICS = {"merged", "reviews", "reviews_resolved", "merged_in_target", "features"}
 CHECKS = {
     "reviews", "merged", "pr_opened", "opened_in_target", "issue_opened",
     "pr_activity", "pr_merged", "draft_for_issue", "ready_for_issue",

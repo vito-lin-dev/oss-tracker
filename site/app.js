@@ -197,7 +197,7 @@ function renderOverview(summary) {
       [["審查中", p.open], ["review", p.reviews]], PROJECT_COLOR[key]);
     if (p.role === "maintainer" || p.owner !== null) {
       const listed = p.owner === true;
-      tile.append(el("div", { class: `status ${listed ? "good" : ""}`, title: p.goal, text: listed ? "已列入 owner" : p.owner === false ? "尚未列入 owner" : "owner 檔讀不到" }));
+      tile.append(el("div", { class: `status ${listed ? "good" : ""}`, title: p.goal, text: listed ? "已列入名單" : p.owner === false ? "尚未列入名單" : "名單讀不到" }));
     }
     return tile;
   });
@@ -366,14 +366,22 @@ function summary_user(summary) {
 
 // ---- Review ----
 
+// 「已結案」= PR 已 merge 或關閉，這種才算進 vLLM reviewer 門檻的 reviewed PR。
+function reviewState(r) {
+  if (r.pending) return "待確認";
+  const parts = [r.resolved ? "已結案" : "進行中"];
+  if (r.focus) parts.push("領域內");
+  return parts.join(" · ");
+}
+
 function renderReview(summary) {
   const all = quarterTargets(summary);
-  fillTargets("targets-review", all.filter((x) => x.t.metric === "reviews").map((x) => targetRow(x.t, x.required)));
+  fillTargets("targets-review", all.filter((x) => ["reviews", "reviews_resolved"].includes(x.t.metric)).map((x) => targetRow(x.t, x.required)));
 
   const monthly = (now, target) => (target === undefined ? `${now}` : `${now}/${target}`);
   document.getElementById("review-tiles").replaceChildren(...Object.entries(summary.projects).filter(([, p]) => p.role !== "auxiliary").map(([key, p]) =>
     numberTile(p.name, `https://github.com/${p.repo}/pulls?q=is%3Apr+reviewed-by%3A${summary_user(summary)}`, p.reviews, "則",
-      [["本月", monthly(p.month.reviews, p.month.targets.reviews)], ["待確認", p.pending_reviews.length]], PROJECT_COLOR[key])));
+      [["本月", monthly(p.month.reviews, p.month.targets.reviews)], ["已結案", p.reviews_resolved ?? 0], ["待確認", p.pending_reviews.length]], PROJECT_COLOR[key])));
 
   const rows = Object.entries(summary.projects).flatMap(([key, p]) => p.review_list.map((r) => ({ ...r, key, project: p.name })));
   const filter = { project: "", kind: "" };
@@ -382,7 +390,7 @@ function renderReview(summary) {
       .filter((r) => !filter.project || r.key === filter.project)
       .filter((r) => !filter.kind || (filter.kind === "pending") === r.pending)
       .sort((a, b) => b.date.localeCompare(a.date))
-      .map((r) => [r.project, link(`#${r.number}`, r.url), r.title, r.date.slice(5), r.pending ? "待確認" : "計入"]);
+      .map((r) => [r.project, link(`#${r.number}`, r.url), r.title, r.date.slice(5), reviewState(r)]);
     document.getElementById("reviews").replaceChildren(
       shown.length ? table([{ label: "專案" }, { label: "PR" }, { label: "標題" }, { label: "日期" }, { label: "狀態" }], shown) : el("p", { class: "empty", text: "還沒有 review" }),
       el("div", { class: "count", text: `${shown.length} 筆` }),

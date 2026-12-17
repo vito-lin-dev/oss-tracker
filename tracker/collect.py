@@ -21,8 +21,9 @@ AUTHORED_PR_FIELDS = """
 
 REVIEWED_PR_FIELDS = """
 ... on PullRequest {
-  number title url state createdAt
+  number title url state createdAt mergedAt closedAt
   author { login }
+  files(first: 100) { nodes { path } }
   reviews(first: 30, author: $user) { nodes { state body submittedAt comments { totalCount } } }
 }
 """
@@ -122,6 +123,9 @@ def normalize_reviewed_pr(node):
         "url": node["url"],
         "state": node["state"],
         "author": (node["author"] or {}).get("login"),
+        "merged_at": node["mergedAt"],
+        "closed_at": node["closedAt"],
+        "files": [f["path"] for f in node["files"]["nodes"]],
         "reviews": [
             {
                 "state": r["state"],
