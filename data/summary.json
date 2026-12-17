@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-16T09:49:46+00:00",
-  "today": "2026-12-16",
+  "generated_at": "2026-12-17T02:21:30+00:00",
+  "today": "2026-12-17",
   "period": {
     "start": "2026-11-01",
     "end": "2027-12-31"
@@ -795,7 +795,7 @@
       "role": "maintainer",
       "goal": "CODEOWNERS 的一個目錄列入本人",
       "merged": 8,
-      "open": 0,
+      "open": 1,
       "reviews": 4,
       "pending_reviews": [],
       "owner": false,
@@ -812,6 +812,16 @@
       "stale_claims": [],
       "issues_commented": 7,
       "prs": [
+        {
+          "number": 5418,
+          "title": "fix(datastore): release and recreate an endpoint whose address changes",
+          "url": "https://github.com/llm-d/llm-d-router/pull/5418",
+          "state": "OPEN",
+          "created": "2026-12-16",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        },
         {
           "number": 5006,
           "title": "fix(predictedlatency): divide TPOT by completion tokens instead of chunks",
@@ -987,7 +997,16 @@
           "merged": 1
         }
       },
-      "waiting": [],
+      "waiting": [
+        {
+          "kind": "reply",
+          "number": 64991,
+          "title": "[Bugfix][Core] Abort requests still running at the --shutdown-timeout drain deadline",
+          "url": "https://github.com/vllm-project/vllm/pull/64991",
+          "since": "2026-12-17T01:50:20Z",
+          "who": "njhill"
+        }
+      ],
       "stale_claims": [],
       "issues_commented": 7,
       "prs": [
