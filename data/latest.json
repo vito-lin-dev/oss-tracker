@@ -1,10 +1,31 @@
 {
-  "generated_at": "2026-12-18T01:28:55+00:00",
+  "generated_at": "2026-12-18T16:38:10+00:00",
   "user": "vito-lin-dev",
   "projects": {
     "lmcache": {
       "repo": "LMCache/LMCache",
       "authored_prs": [
+        {
+          "number": 7618,
+          "title": "[Bugfix][MP] Reserve the leading keys that fit when L1 is nearly full",
+          "url": "https://github.com/LMCache/LMCache/pull/7618",
+          "state": "OPEN",
+          "is_draft": false,
+          "created_at": "2026-12-18T16:12:05Z",
+          "merged_at": null,
+          "closed_at": null,
+          "files": [
+            "lmcache/v1/distributed/l1_manager/base.py",
+            "tests/v1/distributed/l1_manager/test_l1_manager.py",
+            "tests/v1/distributed/l2_adapters/p2p/test_p2p_l2_adapter_integration.py",
+            "tests/v1/distributed/storage_controllers/test_prefetch_controller.py",
+            "tests/v1/distributed/test_multi_l1.py"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-12-18T16:29:20Z",
+          "others_last_at": null,
+          "others_last_login": null
+        },
         {
           "number": 7462,
           "title": "[MP] Report EventBus overflow in cache-event dropped_events",
@@ -342,6 +363,33 @@
               "submitted_at": "2026-12-13T04:11:25Z",
               "has_body": true,
               "inline_comments": 0
+            }
+          ]
+        },
+        {
+          "number": 5094,
+          "title": "fix(kvevents): skip stores chained mid canonical block and map larger misaligned engine blocks by token position",
+          "url": "https://github.com/llm-d/llm-d-router/pull/5094",
+          "state": "OPEN",
+          "author": "ptimizeroracle",
+          "merged_at": null,
+          "closed_at": null,
+          "files": [
+            "pkg/kvcache/kvblock/in_memory.go",
+            "pkg/kvcache/kvblock/index.go",
+            "pkg/kvcache/kvblock/index_internal_test.go",
+            "pkg/kvcache/kvblock/index_test.go",
+            "pkg/kvcache/kvblock/redis.go",
+            "pkg/kvcache/kvblock/set_engine_mappings_internal_test.go",
+            "pkg/kvevents/pool.go",
+            "pkg/kvevents/pool_test.go"
+          ],
+          "reviews": [
+            {
+              "state": "CHANGES_REQUESTED",
+              "submitted_at": "2026-12-18T12:29:29Z",
+              "has_body": false,
+              "inline_comments": 2
             }
           ]
         },

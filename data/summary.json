@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T01:28:55+00:00",
-  "today": "2026-12-18",
+  "generated_at": "2026-12-18T16:38:10+00:00",
+  "today": "2026-12-19",
   "period": {
     "start": "2026-11-01",
     "end": "2027-12-31"
@@ -57,9 +57,10 @@
       "project": "llm-d-router",
       "metric": "reviews",
       "label": "review 累計 70 則",
-      "value": 4,
+      "value": 5,
       "detail": [
         5239,
+        5094,
         5037,
         5002,
         4982
@@ -68,7 +69,7 @@
       "start": 0,
       "target": 70,
       "expected": 7.6,
-      "status": "off_track"
+      "status": "behind"
     },
     {
       "project": "vllm",
@@ -136,9 +137,10 @@
           "project": "llm-d-router",
           "metric": "reviews",
           "label": "llm-d-router review 累計 20 則",
-          "value": 4,
+          "value": 5,
           "detail": [
             5239,
+            5094,
             5037,
             5002,
             4982
@@ -147,7 +149,7 @@
           "start": 0,
           "target": 20,
           "expected": 8.1,
-          "status": "off_track",
+          "status": "behind",
           "required": true
         },
         {
@@ -269,17 +271,18 @@
           "project": "llm-d-router",
           "metric": "reviews",
           "label": "llm-d-router review 累計 45 則",
-          "value": 4,
+          "value": 5,
           "detail": [
             5239,
+            5094,
             5037,
             5002,
             4982
           ],
           "on_fail": null,
-          "start": 4,
+          "start": 5,
           "target": 45,
-          "expected": 4.0,
+          "expected": 5.0,
           "status": "upcoming",
           "required": false
         },
@@ -385,17 +388,18 @@
           "project": "llm-d-router",
           "metric": "reviews",
           "label": "llm-d-router review 累計 70 則",
-          "value": 4,
+          "value": 5,
           "detail": [
             5239,
+            5094,
             5037,
             5002,
             4982
           ],
           "on_fail": null,
-          "start": 4,
+          "start": 5,
           "target": 70,
-          "expected": 4.0,
+          "expected": 5.0,
           "status": "upcoming",
           "required": false
         },
@@ -556,9 +560,10 @@
         "project": "llm-d-router",
         "metric": "reviews",
         "label": "llm-d-router review 累計 20 則",
-        "value": 4,
+        "value": 5,
         "detail": [
           5239,
+          5094,
           5037,
           5002,
           4982
@@ -567,7 +572,7 @@
         "start": 0,
         "target": 20,
         "expected": 8.1,
-        "status": "off_track"
+        "status": "behind"
       }
     ],
     "milestones": [
@@ -655,7 +660,7 @@
       {
         "text": "llm-d-router review 2 則",
         "ok": false,
-        "note": "0/2"
+        "note": "1/2（#5094）"
       },
       {
         "text": "在 datalayer 範圍開第 1 個 issue（附重現步驟）",
@@ -688,7 +693,7 @@
       "role": "maintainer",
       "goal": "名字列入 MAINTAINERS.md",
       "merged": 4,
-      "open": 1,
+      "open": 2,
       "reviews": 0,
       "reviews_resolved": 0,
       "has_focus": false,
@@ -707,6 +712,16 @@
       "stale_claims": [],
       "issues_commented": 1,
       "prs": [
+        {
+          "number": 7618,
+          "title": "[Bugfix][MP] Reserve the leading keys that fit when L1 is nearly full",
+          "url": "https://github.com/LMCache/LMCache/pull/7618",
+          "state": "OPEN",
+          "created": "2026-12-19",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        },
         {
           "number": 7462,
           "title": "[MP] Report EventBus overflow in cache-event dropped_events",
@@ -790,7 +805,7 @@
       "goal": "CODEOWNERS 的一個目錄列入本人",
       "merged": 8,
       "open": 1,
-      "reviews": 4,
+      "reviews": 5,
       "reviews_resolved": 3,
       "has_focus": false,
       "pending_reviews": [],
@@ -798,7 +813,7 @@
       "owner_hits": {},
       "month": {
         "merged": 2,
-        "reviews": 4,
+        "reviews": 5,
         "targets": {
           "merged": 1,
           "reviews": 8
@@ -922,6 +937,16 @@
           "date": "2026-12-13",
           "pending": false,
           "resolved": true,
+          "focus": false
+        },
+        {
+          "number": 5094,
+          "title": "fix(kvevents): skip stores chained mid canonical block and map larger misaligned engine blocks by token position",
+          "url": "https://github.com/llm-d/llm-d-router/pull/5094",
+          "author": "ptimizeroracle",
+          "date": "2026-12-18",
+          "pending": false,
+          "resolved": false,
           "focus": false
         },
         {
