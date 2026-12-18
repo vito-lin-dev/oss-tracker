@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T13:38:55+00:00",
+  "generated_at": "2026-12-18T01:28:55+00:00",
   "user": "vito-lin-dev",
   "projects": {
     "lmcache": {
@@ -25,7 +25,7 @@
           "closes_issues": [
             7461
           ],
-          "my_last_at": "2026-12-15T14:00:18Z",
+          "my_last_at": "2026-12-17T13:42:55Z",
           "others_last_at": "2026-12-15T12:45:57Z",
           "others_last_login": "maobaolong"
         },
@@ -144,7 +144,7 @@
       "authored_prs": [
         {
           "number": 5418,
-          "title": "fix(datastore): release and recreate an endpoint whose address changes",
+          "title": "fix(datastore): release and recreate an endpoint whose address or port changes",
           "url": "https://github.com/llm-d/llm-d-router/pull/5418",
           "state": "OPEN",
           "is_draft": false,
@@ -158,9 +158,9 @@
           "closes_issues": [
             5246
           ],
-          "my_last_at": "2026-12-16T12:59:45Z",
-          "others_last_at": null,
-          "others_last_login": null
+          "my_last_at": "2026-12-17T23:33:24Z",
+          "others_last_at": "2026-12-17T13:46:56Z",
+          "others_last_login": "ahg-g"
         },
         {
           "number": 5006,
@@ -619,7 +619,7 @@
             "docs/deployment/k8s.md"
           ],
           "closes_issues": [],
-          "my_last_at": "2026-12-08T13:53:07Z",
+          "my_last_at": "2026-12-17T13:53:00Z",
           "others_last_at": "2026-11-12T16:10:02Z",
           "others_last_login": "EricYang801"
         },
@@ -627,11 +627,11 @@
           "number": 64991,
           "title": "[Bugfix][Core] Abort requests still running at the --shutdown-timeout drain deadline",
           "url": "https://github.com/vllm-project/vllm/pull/64991",
-          "state": "OPEN",
+          "state": "MERGED",
           "is_draft": false,
           "created_at": "2026-11-01T13:29:14Z",
-          "merged_at": null,
-          "closed_at": null,
+          "merged_at": "2026-12-17T16:35:25Z",
+          "closed_at": "2026-12-17T16:35:25Z",
           "files": [
             "tests/entrypoints/e2e/launchers/test_shutdown.py",
             "vllm/config/vllm.py",
@@ -641,8 +641,8 @@
             "vllm/v1/engine/core.py"
           ],
           "closes_issues": [],
-          "my_last_at": "2026-12-17T06:44:09Z",
-          "others_last_at": "2026-12-17T05:09:23Z",
+          "my_last_at": "2026-12-17T15:51:39Z",
+          "others_last_at": "2026-12-17T15:51:44Z",
           "others_last_login": "njhill"
         },
         {

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T13:38:55+00:00",
-  "today": "2026-12-17",
+  "generated_at": "2026-12-18T01:28:55+00:00",
+  "today": "2026-12-18",
   "period": {
     "start": "2026-11-01",
     "end": "2027-12-31"
@@ -74,8 +74,9 @@
       "project": "vllm",
       "metric": "merged",
       "label": "merged PR 累計 10 個",
-      "value": 1,
+      "value": 2,
       "detail": [
+        64991,
         63580
       ],
       "on_fail": null,
@@ -184,7 +185,6 @@
           "value": false,
           "detail": [
             64069,
-            64991,
             64995,
             68709
           ],
@@ -196,8 +196,9 @@
           "project": "vllm",
           "metric": "merged",
           "label": "vLLM merged 累計 4 個",
-          "value": 1,
+          "value": 2,
           "detail": [
+            64991,
             63580
           ],
           "on_fail": null,
@@ -304,14 +305,15 @@
           "project": "vllm",
           "metric": "merged",
           "label": "vLLM merged 累計 6 個",
-          "value": 1,
+          "value": 2,
           "detail": [
+            64991,
             63580
           ],
           "on_fail": null,
-          "start": 1,
+          "start": 2,
           "target": 6,
-          "expected": 1.0,
+          "expected": 2.0,
           "status": "upcoming",
           "required": false
         },
@@ -401,14 +403,15 @@
           "project": "vllm",
           "metric": "merged",
           "label": "vLLM merged 累計 8 個",
-          "value": 1,
+          "value": 2,
           "detail": [
+            64991,
             63580
           ],
           "on_fail": null,
-          "start": 1,
+          "start": 2,
           "target": 8,
-          "expected": 1.0,
+          "expected": 2.0,
           "status": "upcoming",
           "required": false
         },
@@ -457,14 +460,15 @@
           "project": "vllm",
           "metric": "merged",
           "label": "vLLM merged 累計 10 個",
-          "value": 1,
+          "value": 2,
           "detail": [
+            64991,
             63580
           ],
           "on_fail": null,
-          "start": 1,
+          "start": 2,
           "target": 10,
-          "expected": 1.0,
+          "expected": 2.0,
           "status": "upcoming",
           "required": false
         },
@@ -600,7 +604,6 @@
         "value": false,
         "detail": [
           64069,
-          64991,
           64995,
           68709
         ],
@@ -611,8 +614,9 @@
         "project": "vllm",
         "metric": "merged",
         "label": "vLLM merged 累計 4 個",
-        "value": 1,
+        "value": 2,
         "detail": [
+          64991,
           63580
         ],
         "on_fail": null,
@@ -661,7 +665,7 @@
       {
         "text": "推進 vLLM #64991",
         "ok": true,
-        "note": "本週有動作"
+        "note": "已merge"
       },
       {
         "text": "推進 vLLM #68709",
@@ -806,7 +810,7 @@
       "prs": [
         {
           "number": 5418,
-          "title": "fix(datastore): release and recreate an endpoint whose address changes",
+          "title": "fix(datastore): release and recreate an endpoint whose address or port changes",
           "url": "https://github.com/llm-d/llm-d-router/pull/5418",
           "state": "OPEN",
           "created": "2026-12-16",
@@ -984,8 +988,8 @@
       "repo": "vllm-project/vllm",
       "role": "depth",
       "goal": "列入 Active Reviewers 名單（engine 關閉流程與 Rust frontend）",
-      "merged": 1,
-      "open": 6,
+      "merged": 2,
+      "open": 5,
       "reviews": 0,
       "reviews_resolved": 0,
       "has_focus": true,
@@ -993,7 +997,7 @@
       "owner": false,
       "owner_hits": {},
       "month": {
-        "merged": 0,
+        "merged": 1,
         "reviews": 0,
         "targets": {
           "merged": 1,
@@ -1058,9 +1062,9 @@
           "number": 64991,
           "title": "[Bugfix][Core] Abort requests still running at the --shutdown-timeout drain deadline",
           "url": "https://github.com/vllm-project/vllm/pull/64991",
-          "state": "OPEN",
+          "state": "MERGED",
           "created": "2026-11-01",
-          "merged": null,
+          "merged": "2026-12-18",
           "dirs": [],
           "docs_dirs": []
         },
