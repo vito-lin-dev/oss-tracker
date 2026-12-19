@@ -681,7 +681,7 @@
     "manual": [
       {
         "text": "LMCache 新題目的 PR 完成 self-review 並標為 ready",
-        "done": false
+        "done": true
       }
     ],
     "issue_url": "https://github.com/vito-lin-dev/oss-tracker/issues/5"
