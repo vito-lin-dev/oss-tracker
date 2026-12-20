@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-19T01:15:00+00:00",
-  "today": "2026-12-19",
+  "generated_at": "2026-12-20T00:54:18+00:00",
+  "today": "2026-12-20",
   "period": {
     "start": "2026-11-01",
     "end": "2027-12-31"
@@ -674,8 +674,8 @@
       },
       {
         "text": "推進 vLLM #68709",
-        "ok": false,
-        "note": "本週尚無 commit 或留言"
+        "ok": true,
+        "note": "本週有動作"
       }
     ],
     "manual": [
@@ -1067,7 +1067,7 @@
           "number": 68709,
           "title": "[Bugfix][Rust Frontend] Abort in-flight requests at the drain deadline",
           "url": "https://github.com/vllm-project/vllm/pull/68709",
-          "state": "DRAFT",
+          "state": "OPEN",
           "created": "2026-11-19",
           "merged": null,
           "dirs": [],

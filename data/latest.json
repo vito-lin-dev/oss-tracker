@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T01:15:00+00:00",
+  "generated_at": "2026-12-20T00:54:18+00:00",
   "user": "vito-lin-dev",
   "projects": {
     "lmcache": {
@@ -22,7 +22,7 @@
             "tests/v1/distributed/test_multi_l1.py"
           ],
           "closes_issues": [],
-          "my_last_at": "2026-12-18T16:29:20Z",
+          "my_last_at": "2026-12-19T09:50:54Z",
           "others_last_at": null,
           "others_last_login": null
         },
@@ -46,7 +46,7 @@
           "closes_issues": [
             7461
           ],
-          "my_last_at": "2026-12-17T13:42:55Z",
+          "my_last_at": "2026-12-19T11:13:20Z",
           "others_last_at": "2026-12-15T12:45:57Z",
           "others_last_login": "maobaolong"
         },
@@ -139,7 +139,7 @@
           "number": 7382,
           "title": "[CI] XPU unit tests fail in test_unfull_chunk_accepts_align_mode_mamba_with_draft_tokens",
           "url": "https://github.com/LMCache/LMCache/issues/7382",
-          "state": "OPEN",
+          "state": "CLOSED",
           "created_at": "2026-12-11T13:26:14Z"
         },
         {
@@ -630,27 +630,16 @@
           "title": "[Bugfix][Rust Frontend] Abort in-flight requests at the drain deadline",
           "url": "https://github.com/vllm-project/vllm/pull/68709",
           "state": "OPEN",
-          "is_draft": true,
+          "is_draft": false,
           "created_at": "2026-11-19T14:06:33Z",
           "merged_at": null,
           "closed_at": null,
           "files": [
-            "docs/deployment/k8s.md",
-            "rust/README.md",
-            "rust/src/cmd/src/cli.rs",
-            "rust/src/cmd/src/cli/tests.rs",
-            "rust/src/cmd/src/cli/timeouts.rs",
-            "rust/src/cmd/src/main.rs",
-            "rust/src/server/src/grpc/health.rs",
-            "rust/src/server/src/grpc/mod.rs",
-            "rust/src/server/src/grpc/tests.rs",
             "rust/src/server/src/lib.rs",
-            "rust/src/server/src/render.rs",
-            "rust/src/server/src/serving.rs",
-            "rust/src/server/src/tls_tests.rs"
+            "rust/src/server/src/serve_tests.rs"
           ],
           "closes_issues": [],
-          "my_last_at": "2026-11-19T11:00:52Z",
+          "my_last_at": "2026-12-19T09:41:42Z",
           "others_last_at": null,
           "others_last_login": null
         },
