@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T19:58:35+00:00",
+  "generated_at": "2026-12-20T23:39:54+00:00",
   "today": "2026-12-21",
   "period": {
     "start": "2026-11-01",
@@ -800,8 +800,8 @@
       "repo": "llm-d/llm-d-router",
       "role": "maintainer",
       "goal": "CODEOWNERS 的一個目錄列入本人",
-      "merged": 8,
-      "open": 1,
+      "merged": 9,
+      "open": 0,
       "reviews": 5,
       "reviews_resolved": 3,
       "has_focus": false,
@@ -809,7 +809,7 @@
       "owner": false,
       "owner_hits": {},
       "month": {
-        "merged": 2,
+        "merged": 3,
         "reviews": 5,
         "targets": {
           "merged": 1,
@@ -824,9 +824,9 @@
           "number": 5418,
           "title": "fix(datastore): release and recreate an endpoint whose address or port changes",
           "url": "https://github.com/llm-d/llm-d-router/pull/5418",
-          "state": "OPEN",
+          "state": "MERGED",
           "created": "2026-12-16",
-          "merged": null,
+          "merged": "2026-12-21",
           "dirs": [],
           "docs_dirs": []
         },
