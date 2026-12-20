@@ -1,0 +1,44 @@
+{
+  "id": "2026-W51",
+  "label": "W7",
+  "start": "2026-12-14",
+  "end": "2026-12-20",
+  "reduced": false,
+  "auto": [
+    {
+      "text": "vLLM review 2 則",
+      "ok": false,
+      "note": "0/2"
+    },
+    {
+      "text": "llm-d-router review 2 則",
+      "ok": false,
+      "note": "1/2（#5094）"
+    },
+    {
+      "text": "在 datalayer 範圍開第 1 個 issue（附重現步驟）",
+      "ok": true,
+      "note": "1/1（#5309）"
+    },
+    {
+      "text": "推進 vLLM #64991",
+      "ok": true,
+      "note": "已merge"
+    },
+    {
+      "text": "推進 vLLM #68709",
+      "ok": true,
+      "note": "本週有動作"
+    }
+  ],
+  "manual": {
+    "LMCache 新題目的 PR 完成 self-review 並標為 ready": true
+  },
+  "hours": null,
+  "done": 4,
+  "total": 6,
+  "completion": 0.667,
+  "unfinished_manual": [],
+  "settled_on": "2026-12-21",
+  "settled_late": false
+}
