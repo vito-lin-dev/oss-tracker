@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T01:14:07+00:00",
+  "generated_at": "2026-12-22T03:19:06+00:00",
   "user": "vito-lin-dev",
   "projects": {
     "lmcache": {
@@ -420,10 +420,10 @@
           "number": 5002,
           "title": "fix(predictedlatency): leave the unstated SLO unconstrained when a request sets only one",
           "url": "https://github.com/llm-d/llm-d-router/pull/5002",
-          "state": "OPEN",
+          "state": "MERGED",
           "author": "ZeXi0308",
-          "merged_at": null,
-          "closed_at": null,
+          "merged_at": "2026-12-21T13:07:22Z",
+          "closed_at": "2026-12-21T13:07:22Z",
           "files": [
             "pkg/epp/framework/plugins/requesthandling/dataproducer/predictedlatency/README.md",
             "pkg/epp/framework/plugins/requesthandling/dataproducer/predictedlatency/dataproducer_hooks_test.go",
@@ -472,8 +472,39 @@
         }
       ],
       "review_requests": [],
-      "assigned_issues": [],
+      "assigned_issues": [
+        {
+          "number": 5687,
+          "title": "kvevents: vLLM partial-block stores from --prefix-match-unit cannot be indexed, so the router under-predicts fine-grained hits",
+          "url": "https://github.com/llm-d/llm-d-router/issues/5687",
+          "created_at": "2026-12-21T04:22:59Z",
+          "assigned_at": "2026-12-21T04:23:28Z",
+          "linked_prs": []
+        },
+        {
+          "number": 5686,
+          "title": "precise prefix cache: vLLM <= 0.34 drops the trailing block on a prefix hit with EAGLE/MTP, so the router predicts one engine block too many",
+          "url": "https://github.com/llm-d/llm-d-router/issues/5686",
+          "created_at": "2026-12-21T04:16:39Z",
+          "assigned_at": "2026-12-21T04:17:16Z",
+          "linked_prs": []
+        }
+      ],
       "authored_issues": [
+        {
+          "number": 5687,
+          "title": "kvevents: vLLM partial-block stores from --prefix-match-unit cannot be indexed, so the router under-predicts fine-grained hits",
+          "url": "https://github.com/llm-d/llm-d-router/issues/5687",
+          "state": "OPEN",
+          "created_at": "2026-12-21T04:22:59Z"
+        },
+        {
+          "number": 5686,
+          "title": "precise prefix cache: vLLM <= 0.34 drops the trailing block on a prefix hit with EAGLE/MTP, so the router predicts one engine block too many",
+          "url": "https://github.com/llm-d/llm-d-router/issues/5686",
+          "state": "OPEN",
+          "created_at": "2026-12-21T04:16:39Z"
+        },
         {
           "number": 5309,
           "title": "[Feature][MP] Report EventBus overflow in cache-event dropped_events",
@@ -503,7 +534,7 @@
           "created_at": "2026-11-14T04:26:32Z"
         }
       ],
-      "issues_commented": 7,
+      "issues_commented": 9,
       "owner_files": {
         "CODEOWNERS": {
           "lines": []
@@ -514,6 +545,42 @@
     "vllm": {
       "repo": "vllm-project/vllm",
       "authored_prs": [
+        {
+          "number": 76470,
+          "title": "[ROCm][Test] Don't assume aiter or MI3xx in two ROCm tests",
+          "url": "https://github.com/vllm-project/vllm/pull/76470",
+          "state": "OPEN",
+          "is_draft": false,
+          "created_at": "2026-12-21T17:18:28Z",
+          "merged_at": null,
+          "closed_at": null,
+          "files": [
+            "tests/kernels/ir/test_layernorm.py",
+            "tests/v1/attention/test_rocm_attention_backends_selection.py"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-12-21T16:41:04Z",
+          "others_last_at": null,
+          "others_last_login": null
+        },
+        {
+          "number": 76375,
+          "title": "[ROCm][Docs] Install requirements/rocm.txt with uv",
+          "url": "https://github.com/vllm-project/vllm/pull/76375",
+          "state": "OPEN",
+          "is_draft": false,
+          "created_at": "2026-12-21T14:14:46Z",
+          "merged_at": null,
+          "closed_at": null,
+          "files": [
+            "docs/getting_started/installation/gpu.rocm.inc.md",
+            "setup.py"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-12-21T14:08:28Z",
+          "others_last_at": null,
+          "others_last_login": null
+        },
         {
           "number": 75132,
           "title": "[Chore] Burn down the ty baseline: Phase 2, PR 9a (vllm/v1/attention/)",
@@ -959,8 +1026,8 @@
           "closes_issues": [
             2502
           ],
-          "my_last_at": "2026-12-16T07:06:44Z",
-          "others_last_at": "2026-12-20T18:25:27Z",
+          "my_last_at": "2026-12-21T10:11:41Z",
+          "others_last_at": "2026-12-21T05:50:26Z",
           "others_last_login": "ericmariasis"
         },
         {
@@ -984,7 +1051,7 @@
             3079
           ],
           "my_last_at": "2026-12-16T07:03:54Z",
-          "others_last_at": "2026-12-01T01:06:02Z",
+          "others_last_at": "2026-12-21T13:16:05Z",
           "others_last_login": "ericmariasis"
         }
       ],

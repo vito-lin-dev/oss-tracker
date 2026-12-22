@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-21T01:14:07+00:00",
-  "today": "2026-12-21",
+  "generated_at": "2026-12-22T03:19:06+00:00",
+  "today": "2026-12-22",
   "period": {
     "start": "2026-11-01",
     "end": "2027-12-31"
@@ -803,7 +803,7 @@
       "merged": 9,
       "open": 0,
       "reviews": 5,
-      "reviews_resolved": 3,
+      "reviews_resolved": 4,
       "has_focus": false,
       "pending_reviews": [],
       "owner": false,
@@ -818,7 +818,7 @@
       },
       "waiting": [],
       "stale_claims": [],
-      "issues_commented": 7,
+      "issues_commented": 9,
       "prs": [
         {
           "number": 5418,
@@ -963,7 +963,7 @@
           "author": "ZeXi0308",
           "date": "2026-12-06",
           "pending": false,
-          "resolved": false,
+          "resolved": true,
           "focus": false
         },
         {
@@ -1011,7 +1011,7 @@
       "role": "depth",
       "goal": "列入 Active Reviewers 名單（engine 關閉流程與 Rust frontend）",
       "merged": 2,
-      "open": 5,
+      "open": 7,
       "reviews": 0,
       "reviews_resolved": 0,
       "has_focus": true,
@@ -1030,6 +1030,26 @@
       "stale_claims": [],
       "issues_commented": 7,
       "prs": [
+        {
+          "number": 76470,
+          "title": "[ROCm][Test] Don't assume aiter or MI3xx in two ROCm tests",
+          "url": "https://github.com/vllm-project/vllm/pull/76470",
+          "state": "OPEN",
+          "created": "2026-12-22",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        },
+        {
+          "number": 76375,
+          "title": "[ROCm][Docs] Install requirements/rocm.txt with uv",
+          "url": "https://github.com/vllm-project/vllm/pull/76375",
+          "state": "OPEN",
+          "created": "2026-12-21",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        },
         {
           "number": 75132,
           "title": "[Chore] Burn down the ty baseline: Phase 2, PR 9a (vllm/v1/attention/)",
@@ -1229,10 +1249,10 @@
       "waiting": [
         {
           "kind": "reply",
-          "number": 3142,
-          "title": "fix: honor InferencePool failureMode FailOpen when the endpoint picker is unavailable",
-          "url": "https://github.com/theagentrouter/agent-router/pull/3142",
-          "since": "2026-12-20T18:25:27Z",
+          "number": 3080,
+          "title": "feat: add InferencePool annotation to enable HTTP/2 keepalive to the endpoint picker",
+          "url": "https://github.com/theagentrouter/agent-router/pull/3080",
+          "since": "2026-12-21T13:16:05Z",
           "who": "ericmariasis"
         }
       ],
