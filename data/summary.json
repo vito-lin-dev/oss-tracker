@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-22T03:19:06+00:00",
-  "today": "2026-12-22",
+  "generated_at": "2026-12-23T02:16:02+00:00",
+  "today": "2026-12-23",
   "period": {
     "start": "2026-11-01",
     "end": "2027-12-31"
@@ -1054,7 +1054,7 @@
           "number": 75132,
           "title": "[Chore] Burn down the ty baseline: Phase 2, PR 9a (vllm/v1/attention/)",
           "url": "https://github.com/vllm-project/vllm/pull/75132",
-          "state": "DRAFT",
+          "state": "OPEN",
           "created": "2026-12-17",
           "merged": null,
           "dirs": [],
