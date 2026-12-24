@@ -1470,7 +1470,35 @@
     "vllm": {
       "merged": 2,
       "reviews": 0,
-      "open": 7
+      "open": 8
+    },
+    "nvsentinel": {
+      "merged": 5,
+      "reviews": 0,
+      "open": 0
+    },
+    "agent-router": {
+      "merged": 0,
+      "reviews": 0,
+      "open": 2
+    }
+  },
+  {
+    "date": "2026-12-24",
+    "lmcache": {
+      "merged": 4,
+      "reviews": 0,
+      "open": 2
+    },
+    "llm-d-router": {
+      "merged": 9,
+      "reviews": 5,
+      "open": 0
+    },
+    "vllm": {
+      "merged": 2,
+      "reviews": 0,
+      "open": 9
     },
     "nvsentinel": {
       "merged": 5,

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23T02:16:02+00:00",
-  "today": "2026-12-23",
+  "generated_at": "2026-12-24T02:34:07+00:00",
+  "today": "2026-12-24",
   "period": {
     "start": "2026-11-01",
     "end": "2027-12-31"
@@ -1011,7 +1011,7 @@
       "role": "depth",
       "goal": "列入 Active Reviewers 名單（engine 關閉流程與 Rust frontend）",
       "merged": 2,
-      "open": 7,
+      "open": 9,
       "reviews": 0,
       "reviews_resolved": 0,
       "has_focus": true,
@@ -1030,6 +1030,26 @@
       "stale_claims": [],
       "issues_commented": 7,
       "prs": [
+        {
+          "number": 77276,
+          "title": "[ROCm][Test] Skip three kernel tests that need aiter or CDNA",
+          "url": "https://github.com/vllm-project/vllm/pull/77276",
+          "state": "DRAFT",
+          "created": "2026-12-24",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        },
+        {
+          "number": 77090,
+          "title": "[ROCm][Test] Apply the Blackwell MoE constraints only on CUDA in test_equiv",
+          "url": "https://github.com/vllm-project/vllm/pull/77090",
+          "state": "OPEN",
+          "created": "2026-12-23",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        },
         {
           "number": 76470,
           "title": "[ROCm][Test] Don't assume aiter or MI3xx in two ROCm tests",
