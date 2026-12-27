@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-26T02:18:23+00:00",
-  "today": "2026-12-26",
+  "generated_at": "2026-12-27T01:28:30+00:00",
+  "today": "2026-12-27",
   "period": {
     "start": "2026-11-01",
     "end": "2027-12-31"
@@ -817,7 +817,26 @@
         }
       },
       "waiting": [],
-      "stale_claims": [],
+      "stale_claims": [
+        {
+          "number": 5687,
+          "title": "kvevents: vLLM partial-block stores from --prefix-match-unit cannot be indexed, so the router under-predicts fine-grained hits",
+          "url": "https://github.com/llm-d/llm-d-router/issues/5687",
+          "created_at": "2026-12-21T04:22:59Z",
+          "assigned_at": "2026-12-21T04:23:28Z",
+          "linked_prs": [],
+          "days": 6
+        },
+        {
+          "number": 5686,
+          "title": "precise prefix cache: vLLM <= 0.34 drops the trailing block on a prefix hit with EAGLE/MTP, so the router predicts one engine block too many",
+          "url": "https://github.com/llm-d/llm-d-router/issues/5686",
+          "created_at": "2026-12-21T04:16:39Z",
+          "assigned_at": "2026-12-21T04:17:16Z",
+          "linked_prs": [],
+          "days": 6
+        }
+      ],
       "issues_commented": 9,
       "prs": [
         {
