@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T01:28:30+00:00",
+  "generated_at": "2026-12-27T11:33:35+00:00",
   "user": "vito-lin-dev",
   "projects": {
     "lmcache": {
@@ -547,20 +547,26 @@
       "authored_prs": [
         {
           "number": 77276,
-          "title": "[ROCm][Test] Skip three kernel tests that need aiter or CDNA",
+          "title": "[ROCm][Test] Fix tests that assume aiter, FlyDSL, CDNA or CUDA",
           "url": "https://github.com/vllm-project/vllm/pull/77276",
           "state": "OPEN",
-          "is_draft": true,
+          "is_draft": false,
           "created_at": "2026-12-23T16:43:58Z",
           "merged_at": null,
           "closed_at": null,
           "files": [
             "tests/kernels/attention/test_indexer_msa.py",
+            "tests/kernels/ir/test_layernorm.py",
             "tests/kernels/mhc/test_mhc_kernels.py",
-            "tests/kernels/test_muse_spark_router_bf16x3.py"
+            "tests/kernels/moe/test_gpt_oss_triton_kernels.py",
+            "tests/kernels/moe/test_ocp_mx_moe.py",
+            "tests/kernels/quantization/test_rocm_mxfp4.py",
+            "tests/kernels/test_muse_spark_router_bf16x3.py",
+            "tests/models/glm5next/test_sparse_indexer_topk_dispatch.py",
+            "tests/v1/attention/test_rocm_attention_backends_selection.py"
           ],
           "closes_issues": [],
-          "my_last_at": "2026-12-23T16:27:32Z",
+          "my_last_at": "2026-12-27T09:43:29Z",
           "others_last_at": null,
           "others_last_login": null
         },
@@ -568,11 +574,11 @@
           "number": 77090,
           "title": "[ROCm][Test] Apply the Blackwell MoE constraints only on CUDA in test_equiv",
           "url": "https://github.com/vllm-project/vllm/pull/77090",
-          "state": "OPEN",
+          "state": "CLOSED",
           "is_draft": false,
           "created_at": "2026-12-23T04:58:09Z",
           "merged_at": null,
-          "closed_at": null,
+          "closed_at": "2026-12-27T09:44:31Z",
           "files": [
             "tests/kernels/moe/test_gpt_oss_triton_kernels.py"
           ],
@@ -585,11 +591,11 @@
           "number": 76470,
           "title": "[ROCm][Test] Don't assume aiter or MI3xx in two ROCm tests",
           "url": "https://github.com/vllm-project/vllm/pull/76470",
-          "state": "OPEN",
+          "state": "CLOSED",
           "is_draft": false,
           "created_at": "2026-12-21T17:18:28Z",
           "merged_at": null,
-          "closed_at": null,
+          "closed_at": "2026-12-27T09:44:29Z",
           "files": [
             "tests/kernels/ir/test_layernorm.py",
             "tests/v1/attention/test_rocm_attention_backends_selection.py"
@@ -750,7 +756,7 @@
             "docs/deployment/k8s.md"
           ],
           "closes_issues": [],
-          "my_last_at": "2026-12-17T13:53:00Z",
+          "my_last_at": "2026-12-27T10:56:56Z",
           "others_last_at": "2026-11-12T16:10:02Z",
           "others_last_login": "EricYang801"
         },
@@ -853,6 +859,28 @@
       ],
       "reviewed_prs": [
         {
+          "number": 73874,
+          "title": "[Bugfix][Attention] Cast max_query_len to Python int and window_segme…",
+          "url": "https://github.com/vllm-project/vllm/pull/73874",
+          "state": "OPEN",
+          "author": "Banana889",
+          "merged_at": null,
+          "closed_at": null,
+          "files": [
+            "tests/v1/attention/test_chunked_local_attention.py",
+            "vllm/v1/attention/backends/utils.py",
+            "vllm/v1/attention/ops/triton_unified_attention.py"
+          ],
+          "reviews": [
+            {
+              "state": "COMMENTED",
+              "submitted_at": "2026-12-27T10:47:42Z",
+              "has_body": true,
+              "inline_comments": 0
+            }
+          ]
+        },
+        {
           "number": 59368,
           "title": "[Bugfix][MRV2] Flush warmup cache before sampling FULL graph memory",
           "url": "https://github.com/vllm-project/vllm/pull/59368",
@@ -892,7 +920,7 @@
           "created_at": "2026-10-25T14:45:57Z"
         }
       ],
-      "issues_commented": 7,
+      "issues_commented": 8,
       "owner_files": {
         "docs/community/reviewers.md": {
           "lines": []

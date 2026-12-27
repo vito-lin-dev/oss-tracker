@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T01:28:30+00:00",
+  "generated_at": "2026-12-27T11:33:35+00:00",
   "today": "2026-12-27",
   "period": {
     "start": "2026-11-01",
@@ -653,7 +653,7 @@
       {
         "text": "vLLM review 2 則",
         "ok": false,
-        "note": "0/2"
+        "note": "1/2（#73874）"
       },
       {
         "text": "LMCache PR 上的 review 意見都已回覆",
@@ -1030,8 +1030,8 @@
       "role": "depth",
       "goal": "列入 Active Reviewers 名單（engine 關閉流程與 Rust frontend）",
       "merged": 2,
-      "open": 9,
-      "reviews": 0,
+      "open": 7,
+      "reviews": 1,
       "reviews_resolved": 0,
       "has_focus": true,
       "pending_reviews": [],
@@ -1039,7 +1039,7 @@
       "owner_hits": {},
       "month": {
         "merged": 1,
-        "reviews": 0,
+        "reviews": 1,
         "targets": {
           "merged": 1,
           "reviews": 8
@@ -1047,13 +1047,13 @@
       },
       "waiting": [],
       "stale_claims": [],
-      "issues_commented": 7,
+      "issues_commented": 8,
       "prs": [
         {
           "number": 77276,
-          "title": "[ROCm][Test] Skip three kernel tests that need aiter or CDNA",
+          "title": "[ROCm][Test] Fix tests that assume aiter, FlyDSL, CDNA or CUDA",
           "url": "https://github.com/vllm-project/vllm/pull/77276",
-          "state": "DRAFT",
+          "state": "OPEN",
           "created": "2026-12-24",
           "merged": null,
           "dirs": [],
@@ -1063,7 +1063,7 @@
           "number": 77090,
           "title": "[ROCm][Test] Apply the Blackwell MoE constraints only on CUDA in test_equiv",
           "url": "https://github.com/vllm-project/vllm/pull/77090",
-          "state": "OPEN",
+          "state": "CLOSED",
           "created": "2026-12-23",
           "merged": null,
           "dirs": [],
@@ -1073,7 +1073,7 @@
           "number": 76470,
           "title": "[ROCm][Test] Don't assume aiter or MI3xx in two ROCm tests",
           "url": "https://github.com/vllm-project/vllm/pull/76470",
-          "state": "OPEN",
+          "state": "CLOSED",
           "created": "2026-12-22",
           "merged": null,
           "dirs": [],
@@ -1190,7 +1190,18 @@
           "docs_dirs": []
         }
       ],
-      "review_list": []
+      "review_list": [
+        {
+          "number": 73874,
+          "title": "[Bugfix][Attention] Cast max_query_len to Python int and window_segme…",
+          "url": "https://github.com/vllm-project/vllm/pull/73874",
+          "author": "Banana889",
+          "date": "2026-12-27",
+          "pending": false,
+          "resolved": false,
+          "focus": false
+        }
+      ]
     },
     "nvsentinel": {
       "name": "NVSentinel",

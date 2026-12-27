@@ -1581,8 +1581,8 @@
     },
     "vllm": {
       "merged": 2,
-      "reviews": 0,
-      "open": 9
+      "reviews": 1,
+      "open": 7
     },
     "nvsentinel": {
       "merged": 5,
