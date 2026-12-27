@@ -1,0 +1,43 @@
+{
+  "id": "2026-W52",
+  "label": "W8",
+  "start": "2026-12-21",
+  "end": "2026-12-27",
+  "reduced": false,
+  "auto": [
+    {
+      "text": "vLLM review 2 則",
+      "ok": false,
+      "note": "1/2（#73874）"
+    },
+    {
+      "text": "LMCache PR 上的 review 意見都已回覆",
+      "ok": true,
+      "note": "沒有待回覆"
+    },
+    {
+      "text": "llm-d-router review 2 則",
+      "ok": false,
+      "note": "0/2"
+    },
+    {
+      "text": "datalayer 第 1 個 PR 送出",
+      "ok": false,
+      "note": "0/1"
+    }
+  ],
+  "manual": {
+    "在 Slack 詢問 important feature 的認定方式，列出 3 個候選功能": false,
+    "llm-d 系列第 2 篇文章的大綱": false
+  },
+  "hours": null,
+  "done": 1,
+  "total": 6,
+  "completion": 0.167,
+  "unfinished_manual": [
+    "在 Slack 詢問 important feature 的認定方式，列出 3 個候選功能",
+    "llm-d 系列第 2 篇文章的大綱"
+  ],
+  "settled_on": "2026-12-28",
+  "settled_late": false
+}
