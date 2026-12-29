@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-28T02:06:53+00:00",
-  "today": "2026-12-28",
+  "generated_at": "2026-12-29T04:12:47+00:00",
+  "today": "2026-12-29",
   "period": {
     "start": "2026-11-01",
     "end": "2027-12-31"
@@ -99,8 +99,10 @@
       "project": "vllm",
       "metric": "reviews_resolved",
       "label": "reviewed PR 累計 45 個",
-      "value": 0,
-      "detail": [],
+      "value": 1,
+      "detail": [
+        73874
+      ],
       "on_fail": null,
       "start": 0,
       "target": 45,
@@ -214,8 +216,10 @@
           "project": "vllm",
           "metric": "reviews_resolved",
           "label": "vLLM reviewed PR 累計 10 個（檢查節奏）",
-          "value": 0,
-          "detail": [],
+          "value": 1,
+          "detail": [
+            73874
+          ],
           "on_fail": null,
           "start": 0,
           "target": 10,
@@ -324,12 +328,14 @@
           "project": "vllm",
           "metric": "reviews_resolved",
           "label": "vLLM reviewed PR 累計 25 個",
-          "value": 0,
-          "detail": [],
+          "value": 1,
+          "detail": [
+            73874
+          ],
           "on_fail": null,
-          "start": 0,
+          "start": 1,
           "target": 25,
-          "expected": 0.0,
+          "expected": 1.0,
           "status": "upcoming",
           "required": false
         },
@@ -423,12 +429,14 @@
           "project": "vllm",
           "metric": "reviews_resolved",
           "label": "vLLM reviewed PR 累計 45 個",
-          "value": 0,
-          "detail": [],
+          "value": 1,
+          "detail": [
+            73874
+          ],
           "on_fail": null,
-          "start": 0,
+          "start": 1,
           "target": 45,
-          "expected": 0.0,
+          "expected": 1.0,
           "status": "upcoming",
           "required": false
         }
@@ -635,8 +643,10 @@
         "project": "vllm",
         "metric": "reviews_resolved",
         "label": "vLLM reviewed PR 累計 10 個（檢查節奏）",
-        "value": 0,
-        "detail": [],
+        "value": 1,
+        "detail": [
+          73874
+        ],
         "on_fail": null,
         "start": 0,
         "target": 10,
@@ -656,7 +666,7 @@
       {
         "text": "降載週：只回覆 PR 上的意見",
         "ok": false,
-        "note": "還有 1 個待回覆"
+        "note": "還有 2 個待回覆"
       },
       {
         "text": "llm-d-router review 2 則",
@@ -698,7 +708,16 @@
           "reviews": 2
         }
       },
-      "waiting": [],
+      "waiting": [
+        {
+          "kind": "reply",
+          "number": 7462,
+          "title": "[MP] Report EventBus overflow in cache-event dropped_events",
+          "url": "https://github.com/LMCache/LMCache/pull/7462",
+          "since": "2026-12-28T07:37:49Z",
+          "who": "nihar777"
+        }
+      ],
       "stale_claims": [],
       "issues_commented": 1,
       "prs": [
@@ -818,7 +837,7 @@
           "created_at": "2026-12-21T04:22:59Z",
           "assigned_at": "2026-12-21T04:23:28Z",
           "linked_prs": [],
-          "days": 7
+          "days": 8
         },
         {
           "number": 5686,
@@ -827,7 +846,7 @@
           "created_at": "2026-12-21T04:16:39Z",
           "assigned_at": "2026-12-21T04:17:16Z",
           "linked_prs": [],
-          "days": 7
+          "days": 8
         }
       ],
       "issues_commented": 9,
@@ -1023,9 +1042,9 @@
       "role": "depth",
       "goal": "列入 Active Reviewers 名單（engine 關閉流程與 Rust frontend）",
       "merged": 2,
-      "open": 7,
+      "open": 8,
       "reviews": 1,
-      "reviews_resolved": 0,
+      "reviews_resolved": 1,
       "has_focus": true,
       "pending_reviews": [],
       "owner": false,
@@ -1042,6 +1061,16 @@
       "stale_claims": [],
       "issues_commented": 8,
       "prs": [
+        {
+          "number": 78515,
+          "title": "[Bugfix][ROCm] Do not treat gfx1201 as SM120 in get_paged_mqa_page_sizes",
+          "url": "https://github.com/vllm-project/vllm/pull/78515",
+          "state": "OPEN",
+          "created": "2026-12-28",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        },
         {
           "number": 77276,
           "title": "[ROCm][Test] Fix tests that assume aiter, FlyDSL, CDNA or CUDA",
@@ -1191,7 +1220,7 @@
           "author": "Banana889",
           "date": "2026-12-27",
           "pending": false,
-          "resolved": false,
+          "resolved": true,
           "focus": false
         }
       ]
