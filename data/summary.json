@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29T04:12:47+00:00",
-  "today": "2026-12-29",
+  "generated_at": "2026-12-30T02:39:59+00:00",
+  "today": "2026-12-30",
   "period": {
     "start": "2026-11-01",
     "end": "2027-12-31"
@@ -666,7 +666,7 @@
       {
         "text": "降載週：只回覆 PR 上的意見",
         "ok": false,
-        "note": "還有 2 個待回覆"
+        "note": "還有 1 個待回覆"
       },
       {
         "text": "llm-d-router review 2 則",
@@ -708,16 +708,7 @@
           "reviews": 2
         }
       },
-      "waiting": [
-        {
-          "kind": "reply",
-          "number": 7462,
-          "title": "[MP] Report EventBus overflow in cache-event dropped_events",
-          "url": "https://github.com/LMCache/LMCache/pull/7462",
-          "since": "2026-12-28T07:37:49Z",
-          "who": "nihar777"
-        }
-      ],
+      "waiting": [],
       "stale_claims": [],
       "issues_commented": 1,
       "prs": [
@@ -813,7 +804,7 @@
       "role": "maintainer",
       "goal": "CODEOWNERS 的一個目錄列入本人",
       "merged": 9,
-      "open": 0,
+      "open": 1,
       "reviews": 5,
       "reviews_resolved": 4,
       "has_focus": false,
@@ -837,20 +828,23 @@
           "created_at": "2026-12-21T04:22:59Z",
           "assigned_at": "2026-12-21T04:23:28Z",
           "linked_prs": [],
-          "days": 8
-        },
-        {
-          "number": 5686,
-          "title": "precise prefix cache: vLLM <= 0.34 drops the trailing block on a prefix hit with EAGLE/MTP, so the router predicts one engine block too many",
-          "url": "https://github.com/llm-d/llm-d-router/issues/5686",
-          "created_at": "2026-12-21T04:16:39Z",
-          "assigned_at": "2026-12-21T04:17:16Z",
-          "linked_prs": [],
-          "days": 8
+          "days": 9
         }
       ],
       "issues_commented": 9,
       "prs": [
+        {
+          "number": 6378,
+          "title": "feat(preciseprefixcache): add an option for the EAGLE/MTP trailing block drop of vLLM <= 0.34",
+          "url": "https://github.com/llm-d/llm-d-router/pull/6378",
+          "state": "OPEN",
+          "created": "2026-12-29",
+          "merged": null,
+          "dirs": [
+            "B"
+          ],
+          "docs_dirs": []
+        },
         {
           "number": 5418,
           "title": "fix(datastore): release and recreate an endpoint whose address or port changes",
@@ -1057,7 +1051,16 @@
           "reviews": 8
         }
       },
-      "waiting": [],
+      "waiting": [
+        {
+          "kind": "reply",
+          "number": 64995,
+          "title": "[Docs] Add drain shutdown section to Kubernetes deployment guide",
+          "url": "https://github.com/vllm-project/vllm/pull/64995",
+          "since": "2026-12-29T16:47:30Z",
+          "who": "cjackal"
+        }
+      ],
       "stale_claims": [],
       "issues_commented": 8,
       "prs": [
@@ -1318,16 +1321,7 @@
         "reviews": 0,
         "targets": {}
       },
-      "waiting": [
-        {
-          "kind": "reply",
-          "number": 3080,
-          "title": "feat: add InferencePool annotation to enable HTTP/2 keepalive to the endpoint picker",
-          "url": "https://github.com/theagentrouter/agent-router/pull/3080",
-          "since": "2026-12-21T13:16:05Z",
-          "who": "ericmariasis"
-        }
-      ],
+      "waiting": [],
       "stale_claims": [],
       "issues_commented": 1,
       "prs": [

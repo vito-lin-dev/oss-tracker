@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T04:12:47+00:00",
+  "generated_at": "2026-12-30T02:39:59+00:00",
   "user": "vito-lin-dev",
   "projects": {
     "lmcache": {
@@ -46,7 +46,7 @@
           "closes_issues": [
             7461
           ],
-          "my_last_at": "2026-12-19T11:13:20Z",
+          "my_last_at": "2026-12-29T04:19:39Z",
           "others_last_at": "2026-12-28T07:37:49Z",
           "others_last_login": "nihar777"
         },
@@ -163,6 +163,29 @@
     "llm-d-router": {
       "repo": "llm-d/llm-d-router",
       "authored_prs": [
+        {
+          "number": 6378,
+          "title": "feat(preciseprefixcache): add an option for the EAGLE/MTP trailing block drop of vLLM <= 0.34",
+          "url": "https://github.com/llm-d/llm-d-router/pull/6378",
+          "state": "OPEN",
+          "is_draft": false,
+          "created_at": "2026-12-29T12:04:52Z",
+          "merged_at": null,
+          "closed_at": null,
+          "files": [
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/preciseprefixcache/README.md",
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/preciseprefixcache/blockkeys.go",
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/preciseprefixcache/blockkeys_test.go",
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/preciseprefixcache/producer.go",
+            "pkg/epp/framework/plugins/requesthandling/dataproducer/preciseprefixcache/producer_test.go"
+          ],
+          "closes_issues": [
+            5686
+          ],
+          "my_last_at": "2026-12-29T11:57:17Z",
+          "others_last_at": null,
+          "others_last_login": null
+        },
         {
           "number": 5418,
           "title": "fix(datastore): release and recreate an endpoint whose address or port changes",
@@ -559,9 +582,9 @@
             "vllm/utils/deep_gemm.py"
           ],
           "closes_issues": [],
-          "my_last_at": "2026-12-28T14:07:01Z",
-          "others_last_at": null,
-          "others_last_login": null
+          "my_last_at": "2026-12-29T15:29:38Z",
+          "others_last_at": "2026-12-29T15:29:23Z",
+          "others_last_login": "fxmarty-amd"
         },
         {
           "number": 77276,
@@ -756,7 +779,7 @@
             "rust/src/server/src/serve_tests.rs"
           ],
           "closes_issues": [],
-          "my_last_at": "2026-12-19T09:41:42Z",
+          "my_last_at": "2026-12-29T12:10:06Z",
           "others_last_at": null,
           "others_last_login": null
         },
@@ -774,8 +797,8 @@
           ],
           "closes_issues": [],
           "my_last_at": "2026-12-27T10:56:56Z",
-          "others_last_at": "2026-11-12T16:10:02Z",
-          "others_last_login": "EricYang801"
+          "others_last_at": "2026-12-29T16:47:30Z",
+          "others_last_login": "cjackal"
         },
         {
           "number": 64991,
@@ -1107,7 +1130,7 @@
           "closes_issues": [
             2502
           ],
-          "my_last_at": "2026-12-21T10:11:41Z",
+          "my_last_at": "2026-12-29T11:57:47Z",
           "others_last_at": "2026-12-21T05:50:26Z",
           "others_last_login": "ericmariasis"
         },
@@ -1124,14 +1147,13 @@
             "internal/extensionserver/extensionserver_test.go",
             "internal/extensionserver/inferencepool.go",
             "internal/extensionserver/inferencepool_test.go",
-            "internal/extensionserver/post_cluster_modify.go",
             "site/docs/capabilities/inference/aigatewayroute-inferencepool.md",
             "site/docs/capabilities/inference/httproute-inferencepool.md"
           ],
           "closes_issues": [
             3079
           ],
-          "my_last_at": "2026-12-16T07:03:54Z",
+          "my_last_at": "2026-12-29T11:57:45Z",
           "others_last_at": "2026-12-21T13:16:05Z",
           "others_last_login": "ericmariasis"
         }
