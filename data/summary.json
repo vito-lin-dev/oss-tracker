@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-30T02:39:59+00:00",
-  "today": "2026-12-30",
+  "generated_at": "2026-12-31T02:37:08+00:00",
+  "today": "2026-12-31",
   "period": {
     "start": "2026-11-01",
     "end": "2027-12-31"
@@ -75,8 +75,9 @@
       "project": "vllm",
       "metric": "merged",
       "label": "merged PR 累計 10 個",
-      "value": 2,
+      "value": 3,
       "detail": [
+        64995,
         64991,
         63580
       ],
@@ -189,7 +190,6 @@
           "value": false,
           "detail": [
             64069,
-            64995,
             68709
           ],
           "on_fail": null,
@@ -200,8 +200,9 @@
           "project": "vllm",
           "metric": "merged",
           "label": "vLLM merged 累計 4 個",
-          "value": 2,
+          "value": 3,
           "detail": [
+            64995,
             64991,
             63580
           ],
@@ -312,15 +313,16 @@
           "project": "vllm",
           "metric": "merged",
           "label": "vLLM merged 累計 6 個",
-          "value": 2,
+          "value": 3,
           "detail": [
+            64995,
             64991,
             63580
           ],
           "on_fail": null,
-          "start": 2,
+          "start": 3,
           "target": 6,
-          "expected": 2.0,
+          "expected": 3.0,
           "status": "upcoming",
           "required": false
         },
@@ -413,15 +415,16 @@
           "project": "vllm",
           "metric": "merged",
           "label": "vLLM merged 累計 8 個",
-          "value": 2,
+          "value": 3,
           "detail": [
+            64995,
             64991,
             63580
           ],
           "on_fail": null,
-          "start": 2,
+          "start": 3,
           "target": 8,
-          "expected": 2.0,
+          "expected": 3.0,
           "status": "upcoming",
           "required": false
         },
@@ -472,15 +475,16 @@
           "project": "vllm",
           "metric": "merged",
           "label": "vLLM merged 累計 10 個",
-          "value": 2,
+          "value": 3,
           "detail": [
+            64995,
             64991,
             63580
           ],
           "on_fail": null,
-          "start": 2,
+          "start": 3,
           "target": 10,
-          "expected": 2.0,
+          "expected": 3.0,
           "status": "upcoming",
           "required": false
         },
@@ -618,7 +622,6 @@
         "value": false,
         "detail": [
           64069,
-          64995,
           68709
         ],
         "on_fail": null,
@@ -628,8 +631,9 @@
         "project": "vllm",
         "metric": "merged",
         "label": "vLLM merged 累計 4 個",
-        "value": 2,
+        "value": 3,
         "detail": [
+          64995,
           64991,
           63580
         ],
@@ -665,8 +669,8 @@
     "auto": [
       {
         "text": "降載週：只回覆 PR 上的意見",
-        "ok": false,
-        "note": "還有 1 個待回覆"
+        "ok": true,
+        "note": "沒有待回覆"
       },
       {
         "text": "llm-d-router review 2 則",
@@ -828,7 +832,7 @@
           "created_at": "2026-12-21T04:22:59Z",
           "assigned_at": "2026-12-21T04:23:28Z",
           "linked_prs": [],
-          "days": 9
+          "days": 10
         }
       ],
       "issues_commented": 9,
@@ -1035,7 +1039,7 @@
       "repo": "vllm-project/vllm",
       "role": "depth",
       "goal": "列入 Active Reviewers 名單（engine 關閉流程與 Rust frontend）",
-      "merged": 2,
+      "merged": 3,
       "open": 8,
       "reviews": 1,
       "reviews_resolved": 1,
@@ -1044,26 +1048,27 @@
       "owner": false,
       "owner_hits": {},
       "month": {
-        "merged": 1,
+        "merged": 2,
         "reviews": 1,
         "targets": {
           "merged": 1,
           "reviews": 8
         }
       },
-      "waiting": [
-        {
-          "kind": "reply",
-          "number": 64995,
-          "title": "[Docs] Add drain shutdown section to Kubernetes deployment guide",
-          "url": "https://github.com/vllm-project/vllm/pull/64995",
-          "since": "2026-12-29T16:47:30Z",
-          "who": "cjackal"
-        }
-      ],
+      "waiting": [],
       "stale_claims": [],
       "issues_commented": 8,
       "prs": [
+        {
+          "number": 79092,
+          "title": "[Bugfix][ROCm] Fix UltraQuant continuation prefill without flash_attn",
+          "url": "https://github.com/vllm-project/vllm/pull/79092",
+          "state": "OPEN",
+          "created": "2026-12-30",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        },
         {
           "number": 78515,
           "title": "[Bugfix][ROCm] Do not treat gfx1201 as SM120 in get_paged_mqa_page_sizes",
@@ -1158,9 +1163,9 @@
           "number": 64995,
           "title": "[Docs] Add drain shutdown section to Kubernetes deployment guide",
           "url": "https://github.com/vllm-project/vllm/pull/64995",
-          "state": "OPEN",
+          "state": "MERGED",
           "created": "2026-11-01",
-          "merged": null,
+          "merged": "2026-12-30",
           "dirs": [],
           "docs_dirs": []
         },

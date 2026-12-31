@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T02:39:59+00:00",
+  "generated_at": "2026-12-31T02:37:08+00:00",
   "user": "vito-lin-dev",
   "projects": {
     "lmcache": {
@@ -182,9 +182,9 @@
           "closes_issues": [
             5686
           ],
-          "my_last_at": "2026-12-29T11:57:17Z",
-          "others_last_at": null,
-          "others_last_login": null
+          "my_last_at": "2026-12-30T11:04:47Z",
+          "others_last_at": "2026-12-30T07:14:56Z",
+          "others_last_login": "paolo-perrone"
         },
         {
           "number": 5418,
@@ -569,6 +569,24 @@
       "repo": "vllm-project/vllm",
       "authored_prs": [
         {
+          "number": 79092,
+          "title": "[Bugfix][ROCm] Fix UltraQuant continuation prefill without flash_attn",
+          "url": "https://github.com/vllm-project/vllm/pull/79092",
+          "state": "OPEN",
+          "is_draft": false,
+          "created_at": "2026-12-30T13:55:24Z",
+          "merged_at": null,
+          "closed_at": null,
+          "files": [
+            "tests/kernels/ultraquant/test_continuation_prefill.py",
+            "vllm/v1/attention/backends/ultraquant_attn.py"
+          ],
+          "closes_issues": [],
+          "my_last_at": "2026-12-30T13:34:39Z",
+          "others_last_at": null,
+          "others_last_login": null
+        },
+        {
           "number": 78515,
           "title": "[Bugfix][ROCm] Do not treat gfx1201 as SM120 in get_paged_mqa_page_sizes",
           "url": "https://github.com/vllm-project/vllm/pull/78515",
@@ -582,9 +600,9 @@
             "vllm/utils/deep_gemm.py"
           ],
           "closes_issues": [],
-          "my_last_at": "2026-12-29T15:29:38Z",
-          "others_last_at": "2026-12-29T15:29:23Z",
-          "others_last_login": "fxmarty-amd"
+          "my_last_at": "2026-12-30T16:09:30Z",
+          "others_last_at": "2026-12-30T16:09:13Z",
+          "others_last_login": "mgoin"
         },
         {
           "number": 77276,
@@ -787,17 +805,17 @@
           "number": 64995,
           "title": "[Docs] Add drain shutdown section to Kubernetes deployment guide",
           "url": "https://github.com/vllm-project/vllm/pull/64995",
-          "state": "OPEN",
+          "state": "MERGED",
           "is_draft": false,
           "created_at": "2026-11-01T14:45:50Z",
-          "merged_at": null,
-          "closed_at": null,
+          "merged_at": "2026-12-30T06:04:18Z",
+          "closed_at": "2026-12-30T06:04:18Z",
           "files": [
             "docs/deployment/k8s.md"
           ],
           "closes_issues": [],
-          "my_last_at": "2026-12-27T10:56:56Z",
-          "others_last_at": "2026-12-29T16:47:30Z",
+          "my_last_at": "2026-12-30T06:02:03Z",
+          "others_last_at": "2026-12-30T06:01:46Z",
           "others_last_login": "cjackal"
         },
         {
