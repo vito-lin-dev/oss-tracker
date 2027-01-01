@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T02:37:08+00:00",
+  "generated_at": "2027-01-01T02:42:43+00:00",
   "user": "vito-lin-dev",
   "projects": {
     "lmcache": {
@@ -15,16 +15,15 @@
           "merged_at": null,
           "closed_at": null,
           "files": [
-            "lmcache/v1/distributed/l1_manager/base.py",
-            "tests/v1/distributed/l1_manager/test_l1_manager.py",
+            "lmcache/v1/distributed/storage_manager.py",
             "tests/v1/distributed/l2_adapters/p2p/test_p2p_l2_adapter_integration.py",
             "tests/v1/distributed/storage_controllers/test_prefetch_controller.py",
             "tests/v1/distributed/test_multi_l1.py"
           ],
           "closes_issues": [],
-          "my_last_at": "2026-12-19T09:50:54Z",
-          "others_last_at": null,
-          "others_last_login": null
+          "my_last_at": "2027-01-01T01:02:56Z",
+          "others_last_at": "2027-01-01T00:09:54Z",
+          "others_last_login": "maobaolong"
         },
         {
           "number": 7462,
@@ -183,7 +182,7 @@
             5686
           ],
           "my_last_at": "2026-12-30T11:04:47Z",
-          "others_last_at": "2026-12-30T07:14:56Z",
+          "others_last_at": "2026-12-31T07:52:59Z",
           "others_last_login": "paolo-perrone"
         },
         {
@@ -573,7 +572,7 @@
           "title": "[Bugfix][ROCm] Fix UltraQuant continuation prefill without flash_attn",
           "url": "https://github.com/vllm-project/vllm/pull/79092",
           "state": "OPEN",
-          "is_draft": false,
+          "is_draft": true,
           "created_at": "2026-12-30T13:55:24Z",
           "merged_at": null,
           "closed_at": null,
@@ -590,11 +589,11 @@
           "number": 78515,
           "title": "[Bugfix][ROCm] Do not treat gfx1201 as SM120 in get_paged_mqa_page_sizes",
           "url": "https://github.com/vllm-project/vllm/pull/78515",
-          "state": "OPEN",
+          "state": "MERGED",
           "is_draft": false,
           "created_at": "2026-12-28T14:26:08Z",
-          "merged_at": null,
-          "closed_at": null,
+          "merged_at": "2026-12-31T04:33:17Z",
+          "closed_at": "2026-12-31T04:33:17Z",
           "files": [
             "tests/v1/attention/test_glm5next_indexer_block_sizes.py",
             "vllm/utils/deep_gemm.py"
@@ -625,7 +624,7 @@
             "tests/v1/attention/test_rocm_attention_backends_selection.py"
           ],
           "closes_issues": [],
-          "my_last_at": "2026-12-27T09:43:29Z",
+          "my_last_at": "2026-12-31T05:32:07Z",
           "others_last_at": null,
           "others_last_login": null
         },
@@ -678,7 +677,7 @@
             "setup.py"
           ],
           "closes_issues": [],
-          "my_last_at": "2026-12-21T14:08:28Z",
+          "my_last_at": "2026-12-31T05:57:42Z",
           "others_last_at": null,
           "others_last_login": null
         },

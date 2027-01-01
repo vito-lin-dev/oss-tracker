@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31T02:37:08+00:00",
-  "today": "2026-12-31",
+  "generated_at": "2027-01-01T02:42:43+00:00",
+  "today": "2027-01-01",
   "period": {
     "start": "2026-11-01",
     "end": "2027-12-31"
@@ -75,8 +75,9 @@
       "project": "vllm",
       "metric": "merged",
       "label": "merged PR 累計 10 個",
-      "value": 3,
+      "value": 4,
       "detail": [
+        78515,
         64995,
         64991,
         63580
@@ -200,8 +201,9 @@
           "project": "vllm",
           "metric": "merged",
           "label": "vLLM merged 累計 4 個",
-          "value": 3,
+          "value": 4,
           "detail": [
+            78515,
             64995,
             64991,
             63580
@@ -210,7 +212,7 @@
           "start": 0,
           "target": 4,
           "expected": 2.1,
-          "status": "on_track",
+          "status": "done",
           "required": false
         },
         {
@@ -313,16 +315,17 @@
           "project": "vllm",
           "metric": "merged",
           "label": "vLLM merged 累計 6 個",
-          "value": 3,
+          "value": 4,
           "detail": [
+            78515,
             64995,
             64991,
             63580
           ],
           "on_fail": null,
-          "start": 3,
+          "start": 4,
           "target": 6,
-          "expected": 3.0,
+          "expected": 4.0,
           "status": "upcoming",
           "required": false
         },
@@ -415,16 +418,17 @@
           "project": "vllm",
           "metric": "merged",
           "label": "vLLM merged 累計 8 個",
-          "value": 3,
+          "value": 4,
           "detail": [
+            78515,
             64995,
             64991,
             63580
           ],
           "on_fail": null,
-          "start": 3,
+          "start": 4,
           "target": 8,
-          "expected": 3.0,
+          "expected": 4.0,
           "status": "upcoming",
           "required": false
         },
@@ -475,16 +479,17 @@
           "project": "vllm",
           "metric": "merged",
           "label": "vLLM merged 累計 10 個",
-          "value": 3,
+          "value": 4,
           "detail": [
+            78515,
             64995,
             64991,
             63580
           ],
           "on_fail": null,
-          "start": 3,
+          "start": 4,
           "target": 10,
-          "expected": 3.0,
+          "expected": 4.0,
           "status": "upcoming",
           "required": false
         },
@@ -631,8 +636,9 @@
         "project": "vllm",
         "metric": "merged",
         "label": "vLLM merged 累計 4 個",
-        "value": 3,
+        "value": 4,
         "detail": [
+          78515,
           64995,
           64991,
           63580
@@ -641,7 +647,7 @@
         "start": 0,
         "target": 4,
         "expected": 2.1,
-        "status": "on_track"
+        "status": "done"
       },
       {
         "project": "vllm",
@@ -669,8 +675,8 @@
     "auto": [
       {
         "text": "降載週：只回覆 PR 上的意見",
-        "ok": true,
-        "note": "沒有待回覆"
+        "ok": false,
+        "note": "還有 1 個待回覆"
       },
       {
         "text": "llm-d-router review 2 則",
@@ -705,7 +711,7 @@
       "owner": false,
       "owner_hits": {},
       "month": {
-        "merged": 4,
+        "merged": 0,
         "reviews": 0,
         "targets": {
           "merged": 1,
@@ -816,14 +822,23 @@
       "owner": false,
       "owner_hits": {},
       "month": {
-        "merged": 3,
-        "reviews": 5,
+        "merged": 0,
+        "reviews": 0,
         "targets": {
           "merged": 1,
           "reviews": 8
         }
       },
-      "waiting": [],
+      "waiting": [
+        {
+          "kind": "reply",
+          "number": 6378,
+          "title": "feat(preciseprefixcache): add an option for the EAGLE/MTP trailing block drop of vLLM <= 0.34",
+          "url": "https://github.com/llm-d/llm-d-router/pull/6378",
+          "since": "2026-12-31T07:52:59Z",
+          "who": "paolo-perrone"
+        }
+      ],
       "stale_claims": [
         {
           "number": 5687,
@@ -832,7 +847,7 @@
           "created_at": "2026-12-21T04:22:59Z",
           "assigned_at": "2026-12-21T04:23:28Z",
           "linked_prs": [],
-          "days": 10
+          "days": 11
         }
       ],
       "issues_commented": 9,
@@ -1039,8 +1054,8 @@
       "repo": "vllm-project/vllm",
       "role": "depth",
       "goal": "列入 Active Reviewers 名單（engine 關閉流程與 Rust frontend）",
-      "merged": 3,
-      "open": 8,
+      "merged": 4,
+      "open": 7,
       "reviews": 1,
       "reviews_resolved": 1,
       "has_focus": true,
@@ -1048,8 +1063,8 @@
       "owner": false,
       "owner_hits": {},
       "month": {
-        "merged": 2,
-        "reviews": 1,
+        "merged": 0,
+        "reviews": 0,
         "targets": {
           "merged": 1,
           "reviews": 8
@@ -1063,7 +1078,7 @@
           "number": 79092,
           "title": "[Bugfix][ROCm] Fix UltraQuant continuation prefill without flash_attn",
           "url": "https://github.com/vllm-project/vllm/pull/79092",
-          "state": "OPEN",
+          "state": "DRAFT",
           "created": "2026-12-30",
           "merged": null,
           "dirs": [],
@@ -1073,9 +1088,9 @@
           "number": 78515,
           "title": "[Bugfix][ROCm] Do not treat gfx1201 as SM120 in get_paged_mqa_page_sizes",
           "url": "https://github.com/vllm-project/vllm/pull/78515",
-          "state": "OPEN",
+          "state": "MERGED",
           "created": "2026-12-28",
-          "merged": null,
+          "merged": "2026-12-31",
           "dirs": [],
           "docs_dirs": []
         },
