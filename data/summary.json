@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T02:42:43+00:00",
-  "today": "2027-01-01",
+  "generated_at": "2027-01-02T02:40:46+00:00",
+  "today": "2027-01-02",
   "period": {
     "start": "2026-11-01",
     "end": "2027-12-31"
@@ -847,7 +847,7 @@
           "created_at": "2026-12-21T04:22:59Z",
           "assigned_at": "2026-12-21T04:23:28Z",
           "linked_prs": [],
-          "days": 11
+          "days": 12
         }
       ],
       "issues_commented": 9,
@@ -1055,7 +1055,7 @@
       "role": "depth",
       "goal": "列入 Active Reviewers 名單（engine 關閉流程與 Rust frontend）",
       "merged": 4,
-      "open": 7,
+      "open": 10,
       "reviews": 1,
       "reviews_resolved": 1,
       "has_focus": true,
@@ -1075,10 +1075,40 @@
       "issues_commented": 8,
       "prs": [
         {
-          "number": 79092,
-          "title": "[Bugfix][ROCm] Fix UltraQuant continuation prefill without flash_attn",
-          "url": "https://github.com/vllm-project/vllm/pull/79092",
+          "number": 79501,
+          "title": "[Test] Fix the test_indexer_k tolerance where RoPE cancels",
+          "url": "https://github.com/vllm-project/vllm/pull/79501",
+          "state": "OPEN",
+          "created": "2027-01-01",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        },
+        {
+          "number": 79494,
+          "title": "[ROCm][Test] Fix test_mla_backends collection on gfx12 without flashinfer",
+          "url": "https://github.com/vllm-project/vllm/pull/79494",
           "state": "DRAFT",
+          "created": "2027-01-01",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        },
+        {
+          "number": 79479,
+          "title": "[Core] Add Platform.is_cuda_capability_family for SM120 checks",
+          "url": "https://github.com/vllm-project/vllm/pull/79479",
+          "state": "OPEN",
+          "created": "2027-01-01",
+          "merged": null,
+          "dirs": [],
+          "docs_dirs": []
+        },
+        {
+          "number": 79092,
+          "title": "[Bugfix][ROCm] Fix TurboQuant and UltraQuant continuation prefill without flash_attn",
+          "url": "https://github.com/vllm-project/vllm/pull/79092",
+          "state": "OPEN",
           "created": "2026-12-30",
           "merged": null,
           "dirs": [],
@@ -1168,7 +1198,7 @@
           "number": 68709,
           "title": "[Bugfix][Rust Frontend] Abort in-flight requests at the drain deadline",
           "url": "https://github.com/vllm-project/vllm/pull/68709",
-          "state": "OPEN",
+          "state": "DRAFT",
           "created": "2026-11-19",
           "merged": null,
           "dirs": [],
